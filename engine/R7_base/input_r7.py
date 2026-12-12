@@ -1,0 +1,94 @@
+"""Strict native ADTS text input. Deliberately not a general ORCA parser."""
+import shlex,json,hashlib,math
+from pathlib import Path
+import numpy as np
+from basis_r7 import Z,BASES,load_bse,PROVENANCE,basis
+A=.529177210903
+
+def read_xyz(p):
+ lines=Path(p).read_text().splitlines();n=int(lines[0]);rows=[r.split() for r in lines[2:] if r.strip()]
+ if n<1 or len(rows)!=n:raise ValueError('Single XYZ structure required')
+ return coords(rows)
+def coords(rows):
+ if not rows:raise ValueError('Empty geometry')
+ if any(len(r)!=4 for r in rows):raise ValueError('Expected element x y z')
+ e=[r[0].capitalize() for r in rows];x=np.array([[float(v) for v in r[1:]] for r in rows])/A
+ if any(a not in Z for a in e) or not np.isfinite(x).all():raise ValueError('Invalid element or coordinates')
+ return e,x
+
+def write_xyz(p,e,x,comment):
+ Path(p).write_text(xyz_text(e,x,comment))
+def xyz_text(e,x,comment):return f'{len(e)}\n{comment}\n'+''.join(f'{a:2s} '+ ' '.join(f'{v*A:.12f}' for v in r)+'\n' for a,r in zip(e,x))
+def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
+DEFAULT=dict(backend='packed',grid=[30,12,24],memory_mib=None,threads=1,block=256,budget=1000,maxiter=160,geom_maxiter=30,gtol=1e-5,ctol=1e-6,fd_step=.001,hess_step=.003,chol_tol=1e-8,dielectric=None,surface_n=200,solver='auto',dispersion_s6=None,unrestricted=False,ax=.25,omega=.3,branch_step=.12,branch_maxiter=80,branch_displacement=.10)
+TYPES={'resources':{'memory_mib':int,'threads':int,'block':int,'budget':int},'scf':{'maxiter':int,'chol_tol':float,'ax':float,'omega':float,'unrestricted':lambda s:{'true':True,'false':False}[s.lower()]},'grid':{'grid':lambda s:[int(v) for v in s.split(',')]},'solvent':{'dielectric':float,'surface_n':int,'solver':str,'radii_file':str},'geom':{'geom_maxiter':int,'gtol':float,'ctol':float,'fd_step':float,'hess_step':float,'branch_step':float,'branch_maxiter':int,'branch_displacement':float,'masses_file':str},'method':{'backend':str,'dispersion_s6':float,'basis_file':str}}
+def parse(p):
+ p=Path(p).resolve();d=DEFAULT.copy();head=None;geom=None;refs={};block=None;seen=set();files={str(p):sha(p)}
+ lines=p.read_text().splitlines();i=0
+ while i<len(lines):
+  a=shlex.split(lines[i],comments=True);i+=1
+  if not a:continue
+  k=a[0].lower()
+  if block:
+   if a==['end']:block=None;continue
+   if len(a)!=2 or k not in TYPES[block] or k in seen:raise ValueError('Unknown/duplicate setting: '+str(a))
+   d[k]=TYPES[block][k](a[1]);seen.add(k);continue
+  if k=='!':
+   if head or len(a)!=4:raise ValueError('Use ! METHOD BASIS TASK exactly once')
+   head=[v.lower() for v in a[1:]]
+  elif k.startswith('%'):
+   block=k[1:]
+   if block not in TYPES or len(a)!=1:raise ValueError('Unknown block '+k)
+  elif k=='*':
+   if geom is not None or len(a)<4:raise ValueError('Exactly one geometry required')
+   q,m=int(a[2]),int(a[3]);kind=a[1].lower()
+   if kind=='xyzfile' and len(a)==5:
+    f=(p.parent/a[4]).resolve();geom=read_xyz(f);files[str(f)]=sha(f)
+   elif kind=='xyz' and len(a)==4:
+    rows=[]
+    while i<len(lines) and lines[i].strip()!='*':
+     v=shlex.split(lines[i],comments=True);i+=1
+     if v:rows.append(v)
+    if i==len(lines):raise ValueError('Missing geometry terminator')
+    i+=1;geom=coords(rows)
+   else:raise ValueError('Unknown coordinate specification')
+  elif k=='endpoint' and len(a)==3 and a[1] in ('reactant','product'):
+   if a[1] in refs:raise ValueError('Duplicate endpoint')
+   f=(p.parent/a[2]).resolve();refs[a[1]]=read_xyz(f);files[str(f)]=sha(f)
+  else:raise ValueError('Unknown input: '+str(a))
+ if block or not head or geom is None:raise ValueError('Incomplete input')
+ method,ba,task=head
+ if method not in ('hf','pbe','pbe0','lda','mp2','lc-lda-pbec','cndo-g') or task not in ('sp','engrad','freq','opt','optts','optts-connect','connect','plan'):raise ValueError('Unsupported method or task')
+ if 'basis_file' in d:
+  f=(p.parent/d['basis_file']).resolve();ba=load_bse(f);files[str(f)]=sha(f);d['basis_provenance']=PROVENANCE[ba]
+ if method=='cndo-g':
+  if ba!='valence' or d['backend']!='semi' or d['dielectric'] is not None:raise ValueError('CNDO-G requires valence basis, semi backend, gas phase')
+ elif ba not in BASES or d['backend'] not in ('packed','legacy'):raise ValueError('Unsupported basis/backend')
+ if d['backend']=='legacy' and (ba.startswith('bse-') or any(el not in __import__('basis_data').BASES.get(ba,{}) for el in geom[0])):raise ValueError('External basis only in packed backend')
+ if d['backend']=='packed' and method in ('mp2','lc-lda-pbec'):raise ValueError('Select legacy explicitly for MP2 or LC')
+ if d['backend']=='legacy' and d['dielectric'] is not None and task in ('optts','optts-connect','connect','freq'):raise ValueError('Legacy continuum Hessian/TS not approved')
+ if d['dielectric'] is not None and task in ('optts','optts-connect','connect','freq'):raise ValueError('Continuum TS certification still blocked: mesh and physical validation pending')
+ if d['dispersion_s6'] is not None and method=='cndo-g':raise ValueError('No D2 parametrization for CNDO-G')
+ if d['dielectric'] is not None and d['dielectric']<1:raise ValueError('Dielectric must be >=1')
+ if d['solver'] not in ('auto','dense','cg'):raise ValueError('Unknown solvent solver')
+ for k in ['budget','maxiter','geom_maxiter','branch_maxiter','block','threads','surface_n','gtol','ctol','fd_step','hess_step','chol_tol','omega','branch_step','branch_displacement']:
+  if not math.isfinite(d[k]) or d[k]<=0:raise ValueError('Nonpositive '+k)
+ for k in ['ax','dispersion_s6','dielectric','memory_mib']:
+  if d[k] is not None and not math.isfinite(d[k]):raise ValueError('Invalid '+k)
+ if not 0<=d['ax']<=1 or (d['dispersion_s6'] is not None and d['dispersion_s6']<0) or (d['memory_mib'] is not None and d['memory_mib']<1):raise ValueError('Invalid parameters')
+ if len(d['grid'])!=3 or min(d['grid'])<4 or m<1:raise ValueError('Invalid grid or multiplicity')
+ e,x=geom
+ d['radii']=None;d['masses']=None
+ for setting,key in [('radii_file','radii'),('masses_file','masses')]:
+  if setting in d:
+   f=(p.parent/d[setting]).resolve();v=json.loads(f.read_text());files[str(f)]=sha(f)
+   if key=='radii':
+    if not isinstance(v,dict) or any(a not in v or not math.isfinite(float(v[a])) or float(v[a])<=0 for a in e):raise ValueError('Positive radius in angstrom required for every element')
+    d[key]={a:float(v[a]) for a in e}
+   else:
+    if not isinstance(v,list) or len(v)!=len(e) or any(not math.isfinite(float(t)) or float(t)<=0 for t in v):raise ValueError('Positive isotope mass in amu required for each atom')
+    d[key]=[float(t) for t in v]
+ if d['radii'] is not None and (d['backend']!='packed' or d['dielectric'] is None):raise ValueError('Custom radii require packed continuum')
+ if any(v[0]!=e for v in refs.values()):raise ValueError('Endpoints must have exactly the same explicit atom mapping/order')
+ d.update(method=method,basis=ba,task=task,charge=q,mult=m,elements=e,files=files,coordinate_units='angstrom input; bohr internal',geometry=x.tolist(),endpoints={k:v[1].tolist() for k,v in refs.items()})
+ return d

@@ -1,0 +1,77 @@
+"""Compact SCF gradient: fixed-pivot Cholesky adjoint; blocked XC and continuum.
+Analytic for s/p/d; finite differences remain separate. Not SMD.
+"""
+import numpy as np
+from numba import njit,prange
+from gradient_integrals_r5 import one_derivative,two_derivative
+from chol_adjoint_r9 import energy_adjoint
+from engine_r11 import scf
+from basis_r7 import basis,Z
+from resources_r7 import Resources
+@njit(cache=False)
+def onebody(x,z,A,L,ex,co,ns,P,W):
+    D=P.sum(axis=0);G=np.zeros_like(x)
+    for i in range(len(A)):
+        for j in range(i+1):
+            f=1 if i==j else 2
+            for a in range(ns[i]):
+                for b in range(ns[j]):
+                    weight=f*co[i,a]*co[j,b]
+                    for which in range(2):
+                        atom=A[i] if which==0 else A[j]
+                        for k in range(3):
+                            s,t,v=one_derivative(ex[i,a],ex[j,b],L[i],L[j],x[A[i]],x[A[j]],x,z,which,k)
+                            G[atom,k]+=weight*(D[i,j]*(t+np.sum(v))-W[i,j]*s)
+                            for c in range(len(x)):G[c,k]-=weight*D[i,j]*v[c]
+    for a in range(len(x)):
+        for b in range(a):
+            d=x[a]-x[b];v=-z[a]*z[b]*d/np.linalg.norm(d)**3;G[a]+=v;G[b]-=v
+    return G
+@njit(cache=False,parallel=True)
+def two_body(x,A,L,ex,co,ns,ij,pivots,U):
+    gs=np.zeros((len(pivots),len(x),3))
+    for p in prange(len(pivots)):
+        k,l=ij[pivots[p]]
+        for u in range(len(ij)):
+            i,j=ij[u];wt=U[p,u]
+            if wt==0.:continue
+            ids=np.array([i,j,k,l]);atoms=A[ids]
+            if atoms[0]==atoms[1] and atoms[0]==atoms[2] and atoms[0]==atoms[3]:continue
+            ang=L[ids].copy();cent=x[atoms]
+            for a in range(ns[i]):
+                for b in range(ns[j]):
+                    for c in range(ns[k]):
+                        for d in range(ns[l]):
+                            ee=np.array([ex[i,a],ex[j,b],ex[k,c],ex[l,d]]);w=wt*co[i,a]*co[j,b]*co[k,c]*co[l,d]
+                            for side in range(3):
+                                if atoms[side]==atoms[3]:continue
+                                for axis in range(3):
+                                    v=w*two_derivative(ee,ang,cent,side,axis);gs[p,atoms[side],axis]+=v;gs[p,atoms[3],axis]-=v
+    return gs.sum(axis=0)
+
+def gradient(els,x,charge=0,mult=1,name='sto-3g',method='pbe0',**kw):
+    if method not in ('hf','pbe','pbe0'):raise ValueError('R9 gradient supports HF/PBE/PBE0')
+    if kw.get('ghost') is not None:raise ValueError('Ghost gradients not supported')
+    b=basis(tuple(els),name);x=np.asarray(x,float).reshape(-1,3);z=np.array([Z[e] for e in els],float)
+    if np.max(b[1].sum(1))>2:raise ValueError('s/p/d gradient domain')
+    res=kw.get('res') or Resources();kw['res']=res
+    out,d=scf(els,x,charge,mult,name,method,details=True,**kw)
+    try:
+        W=sum((C[:,:n]*e[:n])@C[:,:n].T for C,e,n in zip(d['C'],d['eps'],(out['na'],out['nb'])))
+        res.check(out['eri_meta']['factor_bytes']*5+8*len(d['g'].pivots)*x.size,'Cholesky gradient adjoints')
+        U=energy_adjoint(d['g'],d['P'],1. if method=='hf' else kw.get('ax',.25) if method=='pbe0' else 0.)
+        if kw.get('fast',False):raise ValueError('Fast derivative prototype not released')
+        G=onebody(x,z,*b,d['P'],W)+two_body(x,*b,d['g'].ij,np.array(d['g'].pivots),U)
+        if method!='hf':
+            from grid_derivative_r9 import grid_gradient
+            res.check(8*res.block*(4*len(x)**2+30*len(b[0]))+5*out['eri_meta']['factor_bytes'],'Blocked XC derivative')
+            D=d['P'] if kw.get('unrestricted',False) else d['P'].sum(0)
+            exc,g=grid_gradient(x,b,D,kw.get('grid',(45,14,28)),method,kw.get('omega',.3),kw.get('ax',.25),kw.get('unrestricted',False),block=res.block)
+            if abs(exc-d['xc'].compute(D)[0])>1e-8:raise RuntimeError('Blocked XC mismatch')
+            G+=g
+        if d['field'] is not None:
+            from solvent_derivative_r11 import explicit_gradient
+            G+=explicit_gradient(els,x,b,z,d['field'],d['P'].sum(0),kw.get('surface_n',74))
+        out['gradient_kind']='analytic_fixed_pivot_cholesky_with_Pulay';out['gradient_norm']=float(np.linalg.norm(G));return out,G
+    finally:
+        if d['field'] is not None:d['field'].close()

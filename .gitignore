@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.venv/
+.adts-python
+.adts_work/
+*.npy
+*.npz
+*.tmp
+*.tar.gz
+*.zip
+.env
+*.pem
+*.key

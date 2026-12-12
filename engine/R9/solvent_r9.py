@@ -1,0 +1,59 @@
+"""R4 smooth continuum, blocked matrix and packed AO potentials. Not SMD.
+Cavity operator can use dense Cholesky or matrix-free Jacobi-preconditioned CG.
+"""
+import numpy as np
+from scipy.special import erf
+from scipy.linalg import cho_factor,cho_solve
+from scipy.sparse.linalg import LinearOperator,cg
+from solvent import RAD,BOHR,ao_potential
+from smooth_solvent_r4 import unit_surface
+import tempfile, pathlib
+
+def kernel(p,s,q,t):
+    r=np.linalg.norm(p[:,None]-q[None,:],axis=-1);w=np.sqrt(s[:,None]**2+t[None,:]**2);return np.divide(erf(r/(np.sqrt(2)*w)),r,out=np.sqrt(2/np.pi)/w,where=r>1e-14)
+class Cavity:
+    def __init__(self,x,r,n,res,solver='auto',tol=1e-10):
+        if n<24 or np.any(r<=0) or not 0<tol<1:raise ValueError('Invalid cavity parameters')
+        self.res=res;self.tol=tol;self.r=np.asarray(r);self.n=n;M=len(x)*n;B=min(res.block,M)
+        res.check(8*(12*n*n+B*M*12+M*len(x)*6+M*20),'Cavity work blocks and sphere normalization')
+        u,s,shift=unit_surface(n);self.shift=shift;self.p=(x[:,None,:]+r[:,None,None]*u).reshape(-1,3);self.s=(r[:,None]*s).ravel();self.owner=np.repeat(np.arange(len(x)),n)
+        w=[]
+        for k in range(0,M,B):
+            p=self.p[k:k+B];d=np.linalg.norm(p[:,None]-x[None,:],axis=-1);t=np.clip(.5+(d-r[None,:])/.5,0,1);a=t**3*(10-15*t+6*t*t);a[np.arange(len(p)),self.owner[k:k+len(p)]]=1.;w.extend(np.maximum(np.prod(a,axis=1),1e-10))
+        self.w=np.array(w);self.diag0=1/(np.sqrt(np.pi)*self.s);self.diag=(self.diag0+shift/r[self.owner])/self.w;self.correction=self.diag-self.diag0
+        if np.any(self.diag<=0):raise RuntimeError('Nonpositive cavity diagonal')
+        if solver=='auto':solver='dense' if 8*M*M*3<res.limit*.40 else 'cg'
+        self.solver=solver;self.cf=None
+        if solver=='dense':
+            res.check(8*(3*M*M+12*B*M),'Dense cavity factorization');A=np.empty((M,M),order='F')
+            for k in range(0,M,B):A[k:k+B]=kernel(self.p[k:k+B],self.s[k:k+B],self.p,self.s)
+            A[np.diag_indices(M)]+=self.correction;self.cf=cho_factor(A,lower=True,overwrite_a=True,check_finite=False)
+        elif solver!='cg':raise ValueError('Unknown cavity solver')
+    def matvec(self,v):
+        out=self.correction*v
+        for k in range(0,len(v),self.res.block):out[k:k+self.res.block]+=kernel(self.p[k:k+self.res.block],self.s[k:k+self.res.block],self.p,self.s)@v
+        return out
+    def solve(self,rhs):
+        if self.cf is not None:q=cho_solve(self.cf,rhs,check_finite=False);info=0
+        else:
+            n=len(rhs);op=LinearOperator((n,n),matvec=self.matvec,dtype=float);pre=LinearOperator((n,n),matvec=lambda x:x/self.diag,dtype=float);q,info=cg(op,rhs,M=pre,rtol=self.tol*.1,atol=1e-13,maxiter=4*n)
+        residual=float(np.linalg.norm(self.matvec(q)-rhs));bound=max(1e-10,self.tol*np.linalg.norm(rhs));
+        if info or not np.isfinite(residual) or residual>bound:raise RuntimeError(f'Cavity solution residual {residual:.3e}, target {bound:.3e}, info={info}')
+        return q,residual
+class BlockField:
+    def __init__(self,els,x,b,z,eps,n,res,solver='auto',radii=None):
+        if not np.isfinite(eps) or eps<1:raise ValueError('Invalid dielectric')
+        self.f=1-1/eps;self.res=res;rad=RAD if radii is None else radii;self.cav=Cavity(x,np.array([rad[e]/BOHR for e in els]),n,res,solver);self.p=self.cav.p;self.s=self.cav.s;self.w=self.cav.w
+        N=len(b[0]);self.i,self.j=np.tril_indices(N);P=len(self.i);M=len(self.p);res.check(8*(res.block*N*N+res.block*P+M*len(x)*3+N*N*30),'AO potential blocks');res.disk(8*M*P);self.tmp=tempfile.TemporaryDirectory(dir=res.scratch,prefix='adts_W_');self.W=np.memmap(pathlib.Path(self.tmp.name)/'potential.bin',mode='w+',shape=(M,P),dtype='float64');self.Vn=np.empty(M)
+        for k in range(0,M,res.block):
+            p=self.p[k:k+res.block];s=self.s[k:k+len(p)];self.W[k:k+len(p)]=ao_potential(x,*b,p,s)[:,self.i,self.j];r=np.linalg.norm(p[:,None]-x[None,:],axis=-1);self.Vn[k:k+len(p)]=np.divide(erf(r/(np.sqrt(2)*s[:,None])),r,out=np.sqrt(2/np.pi)/s[:,None]*np.ones_like(r),where=r>1e-14)@z
+        self.W.flush()
+    def compute(self,D):
+        d=D[self.i,self.j]*(1+(self.i!=self.j));v=self.Vn.copy();B=self.res.block
+        for k in range(0,len(v),B):v[k:k+B]+=self.W[k:k+B]@d
+        q,err=self.cav.solve(-self.f*v);m=np.zeros(len(d))
+        for k in range(0,len(v),B):m+=q[k:k+B]@self.W[k:k+B]
+        V=np.empty_like(D);V[self.i,self.j]=V[self.j,self.i]=m
+        return .5*float(v@q),V,dict(surface_points=len(q),induced_charge=float(q.sum()),surface_residual=err,solver=self.cav.solver,packed_potential_bytes=self.W.nbytes,exposure_sum=float(sum(self.w)))
+    def close(self):
+        self.W.flush();self.W._mmap.close();self.tmp.cleanup()

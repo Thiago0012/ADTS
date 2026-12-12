@@ -1,0 +1,441 @@
+{
+  "libraries": {
+    "ld-linux-x86-64.so.2": {
+      "origin": "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2",
+      "package": "libc6:amd64",
+      "debian_metadata": [
+        "libc6:amd64",
+        "2.41-12+deb13u3",
+        "glibc",
+        "2.41-12+deb13u3"
+      ]
+    },
+    "libX11.so.6": {
+      "origin": "/lib/x86_64-linux-gnu/libX11.so.6",
+      "package": "libx11-6:amd64",
+      "debian_metadata": [
+        "libx11-6:amd64",
+        "2:1.8.12-1",
+        "libx11",
+        "2:1.8.12-1"
+      ]
+    },
+    "libXau.so.6": {
+      "origin": "/lib/x86_64-linux-gnu/libXau.so.6",
+      "package": "libxau6:amd64",
+      "debian_metadata": [
+        "libxau6:amd64",
+        "1:1.0.11-1",
+        "libxau",
+        "1:1.0.11-1"
+      ]
+    },
+    "libXdmcp.so.6": {
+      "origin": "/lib/x86_64-linux-gnu/libXdmcp.so.6",
+      "package": "libxdmcp6:amd64",
+      "debian_metadata": [
+        "libxdmcp6:amd64",
+        "1:1.1.5-1",
+        "libxdmcp",
+        "1:1.1.5-1"
+      ]
+    },
+    "libXext.so.6": {
+      "origin": "/lib/x86_64-linux-gnu/libXext.so.6",
+      "package": "libxext6:amd64",
+      "debian_metadata": [
+        "libxext6:amd64",
+        "2:1.3.4-1+b3",
+        "libxext",
+        "2:1.3.4-1"
+      ]
+    },
+    "libXft.so.2": {
+      "origin": "/lib/x86_64-linux-gnu/libXft.so.2",
+      "package": "libxft2:amd64",
+      "debian_metadata": [
+        "libxft2:amd64",
+        "2.3.6-1+b4",
+        "xft",
+        "2.3.6-1"
+      ]
+    },
+    "libXrender.so.1": {
+      "origin": "/lib/x86_64-linux-gnu/libXrender.so.1",
+      "package": "libxrender1:amd64",
+      "debian_metadata": [
+        "libxrender1:amd64",
+        "1:0.9.12-1",
+        "libxrender",
+        "1:0.9.12-1"
+      ]
+    },
+    "libXss.so.1": {
+      "origin": "/lib/x86_64-linux-gnu/libXss.so.1",
+      "package": "libxss1:amd64",
+      "debian_metadata": [
+        "libxss1:amd64",
+        "1:1.2.3-1+b3",
+        "libxss",
+        "1:1.2.3-1"
+      ]
+    },
+    "libbrotlicommon.so.1": {
+      "origin": "/lib/x86_64-linux-gnu/libbrotlicommon.so.1",
+      "package": "libbrotli1:amd64",
+      "debian_metadata": [
+        "libbrotli1:amd64",
+        "1.1.0-2+b7",
+        "brotli",
+        "1.1.0-2"
+      ]
+    },
+    "libbrotlidec.so.1": {
+      "origin": "/lib/x86_64-linux-gnu/libbrotlidec.so.1",
+      "package": "libbrotli1:amd64",
+      "debian_metadata": [
+        "libbrotli1:amd64",
+        "1.1.0-2+b7",
+        "brotli",
+        "1.1.0-2"
+      ]
+    },
+    "libbz2.so.1.0": {
+      "origin": "/lib/x86_64-linux-gnu/libbz2.so.1.0",
+      "package": "libbz2-1.0:amd64",
+      "debian_metadata": [
+        "libbz2-1.0:amd64",
+        "1.0.8-6",
+        "bzip2",
+        "1.0.8-6"
+      ]
+    },
+    "libc.so.6": {
+      "origin": "/lib/x86_64-linux-gnu/libc.so.6",
+      "package": "libc6:amd64",
+      "debian_metadata": [
+        "libc6:amd64",
+        "2.41-12+deb13u3",
+        "glibc",
+        "2.41-12+deb13u3"
+      ]
+    },
+    "libcrypto.so.3": {
+      "origin": "/lib/x86_64-linux-gnu/libcrypto.so.3",
+      "package": "libssl3t64:amd64",
+      "debian_metadata": [
+        "libssl3t64:amd64",
+        "3.5.7-1~deb13u2",
+        "openssl",
+        "3.5.7-1~deb13u2"
+      ]
+    },
+    "libdb-5.3.so": {
+      "origin": "/lib/x86_64-linux-gnu/libdb-5.3.so",
+      "package": "libdb5.3t64:amd64",
+      "debian_metadata": [
+        "libdb5.3t64:amd64",
+        "5.3.28+dfsg2-9",
+        "db5.3",
+        "5.3.28+dfsg2-9"
+      ]
+    },
+    "libdl.so.2": {
+      "origin": "/lib/x86_64-linux-gnu/libdl.so.2",
+      "package": "libc6:amd64",
+      "debian_metadata": [
+        "libc6:amd64",
+        "2.41-12+deb13u3",
+        "glibc",
+        "2.41-12+deb13u3"
+      ]
+    },
+    "libexpat.so.1": {
+      "origin": "/lib/x86_64-linux-gnu/libexpat.so.1",
+      "package": "libexpat1:amd64",
+      "debian_metadata": [
+        "libexpat1:amd64",
+        "2.8.3-1~deb13u1",
+        "expat",
+        "2.8.3-1~deb13u1"
+      ]
+    },
+    "libffi.so.8": {
+      "origin": "/lib/x86_64-linux-gnu/libffi.so.8",
+      "package": "libffi8:amd64",
+      "debian_metadata": [
+        "libffi8:amd64",
+        "3.4.8-2",
+        "libffi",
+        "3.4.8-2"
+      ]
+    },
+    "libfontconfig.so.1": {
+      "origin": "/lib/x86_64-linux-gnu/libfontconfig.so.1",
+      "package": "libfontconfig1:amd64",
+      "debian_metadata": [
+        "libfontconfig1:amd64",
+        "2.15.0-2.3",
+        "fontconfig",
+        "2.15.0-2.3"
+      ]
+    },
+    "libfreetype.so.6": {
+      "origin": "/lib/x86_64-linux-gnu/libfreetype.so.6",
+      "package": "libfreetype6:amd64",
+      "debian_metadata": [
+        "libfreetype6:amd64",
+        "2.13.3+dfsg-1",
+        "freetype",
+        "2.13.3+dfsg-1"
+      ]
+    },
+    "libgcc_s.so.1": {
+      "origin": "/lib/x86_64-linux-gnu/libgcc_s.so.1",
+      "package": "libgcc-s1:amd64",
+      "debian_metadata": [
+        "libgcc-s1:amd64",
+        "14.2.0-19",
+        "gcc-14",
+        "14.2.0-19"
+      ]
+    },
+    "libgomp.so.1": {
+      "origin": "/usr/lib/x86_64-linux-gnu/libgomp.so.1",
+      "package": "libgomp1:amd64",
+      "debian_metadata": [
+        "libgomp1:amd64",
+        "14.2.0-19",
+        "gcc-14",
+        "14.2.0-19"
+      ]
+    },
+    "libgomp.so.1.0.0": {
+      "origin": "/lib/x86_64-linux-gnu/libgomp.so.1.0.0",
+      "package": "libgomp1:amd64",
+      "debian_metadata": [
+        "libgomp1:amd64",
+        "14.2.0-19",
+        "gcc-14",
+        "14.2.0-19"
+      ]
+    },
+    "liblzma.so.5": {
+      "origin": "/lib/x86_64-linux-gnu/liblzma.so.5",
+      "package": "liblzma5:amd64",
+      "debian_metadata": [
+        "liblzma5:amd64",
+        "5.8.1-1+deb13u1",
+        "xz-utils",
+        "5.8.1-1+deb13u1"
+      ]
+    },
+    "libm.so.6": {
+      "origin": "/lib/x86_64-linux-gnu/libm.so.6",
+      "package": "libc6:amd64",
+      "debian_metadata": [
+        "libc6:amd64",
+        "2.41-12+deb13u3",
+        "glibc",
+        "2.41-12+deb13u3"
+      ]
+    },
+    "libncursesw.so.6": {
+      "origin": "/lib/x86_64-linux-gnu/libncursesw.so.6",
+      "package": "libncursesw6:amd64",
+      "debian_metadata": [
+        "libncursesw6:amd64",
+        "6.5+20250216-2",
+        "ncurses",
+        "6.5+20250216-2"
+      ]
+    },
+    "libnss_dns.so.2": {
+      "origin": "/usr/lib/x86_64-linux-gnu/libnss_dns.so.2",
+      "package": "libc6:amd64",
+      "debian_metadata": [
+        "libc6:amd64",
+        "2.41-12+deb13u3",
+        "glibc",
+        "2.41-12+deb13u3"
+      ]
+    },
+    "libnss_files.so.2": {
+      "origin": "/usr/lib/x86_64-linux-gnu/libnss_files.so.2",
+      "package": "libc6:amd64",
+      "debian_metadata": [
+        "libc6:amd64",
+        "2.41-12+deb13u3",
+        "glibc",
+        "2.41-12+deb13u3"
+      ]
+    },
+    "libpanelw.so.6": {
+      "origin": "/lib/x86_64-linux-gnu/libpanelw.so.6",
+      "package": "libncursesw6:amd64",
+      "debian_metadata": [
+        "libncursesw6:amd64",
+        "6.5+20250216-2",
+        "ncurses",
+        "6.5+20250216-2"
+      ]
+    },
+    "libpng16.so.16": {
+      "origin": "/lib/x86_64-linux-gnu/libpng16.so.16",
+      "package": "libpng16-16t64:amd64",
+      "debian_metadata": [
+        "libpng16-16t64:amd64",
+        "1.6.48-1+deb13u5",
+        "libpng1.6",
+        "1.6.48-1+deb13u5"
+      ]
+    },
+    "libpthread.so.0": {
+      "origin": "/lib/x86_64-linux-gnu/libpthread.so.0",
+      "package": "libc6:amd64",
+      "debian_metadata": [
+        "libc6:amd64",
+        "2.41-12+deb13u3",
+        "glibc",
+        "2.41-12+deb13u3"
+      ]
+    },
+    "libreadline.so.8": {
+      "origin": "/lib/x86_64-linux-gnu/libreadline.so.8",
+      "package": "libreadline8t64:amd64",
+      "debian_metadata": [
+        "libreadline8t64:amd64",
+        "8.2-6",
+        "readline",
+        "8.2-6"
+      ]
+    },
+    "libresolv.so.2": {
+      "origin": "/usr/lib/x86_64-linux-gnu/libresolv.so.2",
+      "package": "libc6:amd64",
+      "debian_metadata": [
+        "libc6:amd64",
+        "2.41-12+deb13u3",
+        "glibc",
+        "2.41-12+deb13u3"
+      ]
+    },
+    "librt.so.1": {
+      "origin": "/lib/x86_64-linux-gnu/librt.so.1",
+      "package": "libc6:amd64",
+      "debian_metadata": [
+        "libc6:amd64",
+        "2.41-12+deb13u3",
+        "glibc",
+        "2.41-12+deb13u3"
+      ]
+    },
+    "libsqlite3.so.0": {
+      "origin": "/lib/x86_64-linux-gnu/libsqlite3.so.0",
+      "package": "libsqlite3-0:amd64",
+      "debian_metadata": [
+        "libsqlite3-0:amd64",
+        "3.46.1-7+deb13u1",
+        "sqlite3",
+        "3.46.1-7+deb13u1"
+      ]
+    },
+    "libssl.so.3": {
+      "origin": "/lib/x86_64-linux-gnu/libssl.so.3",
+      "package": "libssl3t64:amd64",
+      "debian_metadata": [
+        "libssl3t64:amd64",
+        "3.5.7-1~deb13u2",
+        "openssl",
+        "3.5.7-1~deb13u2"
+      ]
+    },
+    "libstdc++.so.6": {
+      "origin": "/lib/x86_64-linux-gnu/libstdc++.so.6",
+      "package": "libstdc++6:amd64",
+      "debian_metadata": [
+        "libstdc++6:amd64",
+        "14.2.0-19",
+        "gcc-14",
+        "14.2.0-19"
+      ]
+    },
+    "libtcl8.6.so": {
+      "origin": "/lib/x86_64-linux-gnu/libtcl8.6.so",
+      "package": "libtcl8.6:amd64",
+      "debian_metadata": [
+        "libtcl8.6:amd64",
+        "8.6.16+dfsg-1",
+        "tcl8.6",
+        "8.6.16+dfsg-1"
+      ]
+    },
+    "libtinfo.so.6": {
+      "origin": "/lib/x86_64-linux-gnu/libtinfo.so.6",
+      "package": "libtinfo6:amd64",
+      "debian_metadata": [
+        "libtinfo6:amd64",
+        "6.5+20250216-2",
+        "ncurses",
+        "6.5+20250216-2"
+      ]
+    },
+    "libtk8.6.so": {
+      "origin": "/lib/x86_64-linux-gnu/libtk8.6.so",
+      "package": "libtk8.6:amd64",
+      "debian_metadata": [
+        "libtk8.6:amd64",
+        "8.6.16-1",
+        "tk8.6",
+        "8.6.16-1"
+      ]
+    },
+    "libuuid.so.1": {
+      "origin": "/lib/x86_64-linux-gnu/libuuid.so.1",
+      "package": "libuuid1:amd64",
+      "debian_metadata": [
+        "libuuid1:amd64",
+        "2.41.5-0+deb13u1",
+        "util-linux",
+        "2.41.5-0+deb13u1"
+      ]
+    },
+    "libxcb.so.1": {
+      "origin": "/lib/x86_64-linux-gnu/libxcb.so.1",
+      "package": "libxcb1:amd64",
+      "debian_metadata": [
+        "libxcb1:amd64",
+        "1.17.0-2+b1",
+        "libxcb",
+        "1.17.0-2"
+      ]
+    },
+    "libz.so.1": {
+      "origin": "/lib/x86_64-linux-gnu/libz.so.1",
+      "package": "zlib1g:amd64",
+      "debian_metadata": [
+        "zlib1g:amd64",
+        "1:1.3.dfsg+really1.3.1-1+b1",
+        "zlib",
+        "1:1.3.dfsg+really1.3.1-1"
+      ]
+    },
+    "libzstd.so.1": {
+      "origin": "/lib/x86_64-linux-gnu/libzstd.so.1",
+      "package": "libzstd1:amd64",
+      "debian_metadata": [
+        "libzstd1:amd64",
+        "1.5.7+dfsg-1",
+        "libzstd",
+        "1.5.7+dfsg-1"
+      ]
+    }
+  },
+  "optional_unresolved": [
+    {
+      "file": "runtime/lib/python3.13/dist-packages/numba/np/ufunc/tbbpool.cpython-313-x86_64-linux-gnu.so",
+      "dependency": "libtbb.so.12",
+      "reason": "Not used: ADTS selects OpenMP threading layer."
+    }
+  ]
+}

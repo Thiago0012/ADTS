@@ -1,0 +1,3 @@
+# Benchmarks
+
+Aggregated numerical data extracted from the user-provided NPAD output snapshot (12 December 2026). No coordinates, host names or personal paths included. PBE0/6-31+G(d,p)-6d, ADTS water model (not SMD), 233 basis functions, 17 atoms, 32 requested threads, MaxCore 3000 MiB/thread. First gradient complete at 11675.46 s; notebook R13 first gradient at 11164.70 s with 4 threads and MaxCore 700. Cross-hardware comparison, not a controlled scaling measurement. No complete endpoint optimization or validated TS for this reaction at the snapshot. Values indicate internal reproducibility, not independent accuracy.

@@ -1,0 +1,11 @@
+ADTS — Adaptive Transition State Search
+Release: 0.26 (R14)
+Distribution: Linux x86_64 / Standalone build 1 / Research preview
+Electronic engine: original R14 (unaltered scientific code)
+Runtime: CPython 3.13.5, Debian 3.13.5-2+deb13u4
+Private dynamic loader and glibc: Debian 2.41-12+deb13u3
+NumPy 2.3.5 / SciPy 1.17.0 / Numba 0.65.1 / llvmlite 0.47.0 / threadpoolctl 3.6.0
+Threading: bundled OpenMP; bundled OpenBLAS via NumPy/SciPy
+Supported deployment candidate: Linux x86_64 with executable user directory, /proc, Bash and basic Unix tools. Host/kernel/CPU compatibility must be tested.
+Install: extract; use the top-level adts executable. No pip, virtual environment, root, internet or compiler required at installation.
+Validation: local host only; see release_tests and docs. NPAD not yet tested. No claim of universal scientific validation.

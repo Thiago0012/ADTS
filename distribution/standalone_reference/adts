@@ -1,0 +1,24 @@
+#!/bin/bash
+# ADTS 0.26 (R14) -- offline, relocatable Linux launcher
+set -euo pipefail
+ROOT="$(cd -- "$(dirname -- "$(readlink -f -- "$0")")" && pwd -P)"
+[[ $(uname -s) == Linux && $(uname -m) == x86_64 ]] || { echo 'ADTS: Linux x86_64 required.' >&2; exit 2; }
+[[ "$ROOT" != *:* && "$ROOT" != *$'\n'* ]] || { echo 'ADTS: installation path cannot contain colon or newline.' >&2; exit 2; }
+if [[ "${1:-}" == --build-info ]]; then cat "$ROOT/BUILD_INFO.txt"; exit 0; fi
+PY="$ROOT/runtime/bin/python3.13"
+NATIVE="$ROOT/runtime/lib/native"
+LDR="$NATIVE/ld-linux-x86-64.so.2"
+PKG="$ROOT/runtime/lib/python3.13/dist-packages"
+[[ -x "$PY" && -x "$LDR" ]] || { echo 'ADTS: incomplete runtime. Re-extract the complete release.' >&2; exit 2; }
+# The caller's modules/venvs must not override the bundled numerical stack.
+unset PYTHONHOME PYTHONPATH PYTHONSTARTUP PYTHONUSERBASE VIRTUAL_ENV CONDA_PREFIX LD_LIBRARY_PATH LD_PRELOAD LD_AUDIT
+# Select a bundled, supported Numba threading backend; TBB is not required.
+export NUMBA_THREADING_LAYER=omp
+if [[ "${1:-}" == doctor ]]; then
+    shift; SCRIPT="$ROOT/engine/R12/doctor_r14.py"
+elif [[ "${1:-}" == selftest ]]; then
+    shift; SCRIPT="$ROOT/selftest.py"
+else
+    SCRIPT="$ROOT/engine/R12/run_r14.py"
+fi
+exec "$LDR" --inhibit-cache --library-path "$NATIVE:$PKG/numpy.libs:$PKG/scipy.libs" --argv0 "$PY" "$PY" -E -s -B -u "$SCRIPT" "$@"
