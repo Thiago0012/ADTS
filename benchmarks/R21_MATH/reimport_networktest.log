@@ -1,0 +1,21 @@
+{
+  "status": "nuclear_network",
+  "nodes": 2,
+  "edges": 1,
+  "evaluations": 122,
+  "TS_energy": 0.0625,
+  "audit": {
+    "accepted": true,
+    "scope": "nuclear downhill branch agreement, not certified IRC",
+    "path_agreement_tolerance_sqrt_amu_bohr": 0.02,
+    "path_errors_sqrt_amu_bohr": [
+      1.9531250000311038e-05,
+      1.9531250000311038e-05
+    ],
+    "matched_endpoints": true,
+    "distinct_endpoints": true,
+    "independent_discretizations": true
+  },
+  "manifest_files": 89,
+  "max_output_width": 98
+}

@@ -1,0 +1,2 @@
+# ADTS 0.34 — R22-MATH
+Desenvolvimento principal da etapa 4. Motor eletrônico R20; não release pública 0.27. Execute `./adts mathtest` e `./adts networktest`. Para cálculo molecular copie `examples/R22_MATH/NH3_CONN.inp` para diretório novo. Consulte ADTS_MATH_R22.md e R22_validation. `adts-r21` preserva a interface anterior. Atualização cumulativa Standalone requer R14 original verificada. Sem certificação de produção para Rota C.
