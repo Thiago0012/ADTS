@@ -1,0 +1,21 @@
+{
+  "scope": "dimensionless scalar Boys factors only; no molecular ERI/gradient/SCF validation",
+  "cases": 504,
+  "max_absolute_error": {
+    "quadrature": 1.582067810090848e-15,
+    "complement": 1.9984014443252818e-15,
+    "derivative_t": 2.1656232362943229e-10,
+    "derivative_omega": 1.967774831967972e-9,
+    "omega_zero": 0,
+    "large_omega": 6.661338147750939e-16
+  },
+  "thresholds": {
+    "quadrature": 1e-12,
+    "complement": 1e-12,
+    "derivative_t": 1e-8,
+    "derivative_omega": 1e-7,
+    "omega_zero": 0,
+    "large_omega": 1e-12
+  },
+  "passed": true
+}
