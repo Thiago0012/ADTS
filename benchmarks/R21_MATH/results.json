@@ -1,0 +1,434 @@
+{
+  "revision": "0.33 R21-MATH",
+  "previous_python_preserved": 280,
+  "new_python": 14,
+  "cases": {
+    "legacy/NH3_TS": {
+      "status": "index1_nuclear",
+      "new_evaluations": 63,
+      "wall_seconds": 31.948261554000055,
+      "E": -55.437665310210875,
+      "classification": "index1",
+      "gradient_norm": 7.560294050443195e-07,
+      "frequencies_cm1": [
+        -1081.3776262338163,
+        1866.4449188343008,
+        1866.4502377157596,
+        4023.6126107754835,
+        4363.448515893753,
+        4363.449238257312
+      ],
+      "connectivity_audit": null,
+      "branches": []
+    },
+    "verified/H2_OPT": {
+      "status": "minimum_nuclear",
+      "new_evaluations": 12,
+      "wall_seconds": 25.762016060998576,
+      "E": -1.1175058851573252,
+      "classification": "minimum",
+      "gradient_norm": 1.3614807032270802e-08,
+      "frequencies_cm1": [
+        5481.265039598902
+      ],
+      "connectivity_audit": null,
+      "branches": []
+    },
+    "verified/H2_LIMIT": {
+      "status": "inconclusive",
+      "new_evaluations": 2,
+      "wall_seconds": 24.403020662000927,
+      "E": -1.1078168868395202,
+      "classification": "unconfirmed",
+      "gradient_norm": 0.12142592246310584,
+      "frequencies_cm1": null,
+      "connectivity_audit": null,
+      "branches": []
+    },
+    "verified/NH3_CONN": {
+      "status": "nuclear_connectivity",
+      "new_evaluations": 729,
+      "wall_seconds": 86.41819856499933,
+      "E": -55.43766531021238,
+      "classification": "index1",
+      "gradient_norm": 1.202697310858928e-06,
+      "frequencies_cm1": [
+        -1081.3768283275322,
+        1866.4452188570542,
+        1866.4505436226605,
+        4023.6112439463104,
+        4363.447107218393,
+        4363.447833508879
+      ],
+      "connectivity_audit": null,
+      "branches": [
+        {
+          "sign": -1,
+          "step": 0.18,
+          "frames": 51,
+          "status": "minimum_recovered",
+          "E": -55.45541978753178,
+          "trial_evaluations": null
+        },
+        {
+          "sign": 1,
+          "step": 0.18,
+          "frames": 51,
+          "status": "minimum_recovered",
+          "E": -55.455419787531824,
+          "trial_evaluations": null
+        },
+        {
+          "sign": -1,
+          "step": 0.04,
+          "frames": 89,
+          "status": "minimum_recovered",
+          "E": -55.45541978753186,
+          "trial_evaluations": null
+        },
+        {
+          "sign": 1,
+          "step": 0.04,
+          "frames": 89,
+          "status": "minimum_recovered",
+          "E": -55.45541978753192,
+          "trial_evaluations": null
+        }
+      ]
+    },
+    "path_ref/NH3_CONNECT": {
+      "status": "nuclear_connectivity",
+      "new_evaluations": 716,
+      "wall_seconds": 80.11924846399961,
+      "E": -55.437665310212395,
+      "classification": "index1",
+      "gradient_norm": 1.203644551354101e-06,
+      "frequencies_cm1": [
+        -1081.3768283268832,
+        1866.4452188609087,
+        1866.4505436240663,
+        4023.611243933756,
+        4363.447107225603,
+        4363.447833513628
+      ],
+      "connectivity_audit": null,
+      "branches": [
+        {
+          "sign": -1,
+          "step": 0.18,
+          "frames": 51,
+          "status": "minimum_recovered",
+          "E": -55.45541978753167,
+          "trial_evaluations": null
+        },
+        {
+          "sign": 1,
+          "step": 0.18,
+          "frames": 51,
+          "status": "minimum_recovered",
+          "E": -55.45541978753178,
+          "trial_evaluations": null
+        },
+        {
+          "sign": -1,
+          "step": 0.04,
+          "frames": 89,
+          "status": "minimum_recovered",
+          "E": -55.45541978753201,
+          "trial_evaluations": null
+        },
+        {
+          "sign": 1,
+          "step": 0.04,
+          "frames": 89,
+          "status": "minimum_recovered",
+          "E": -55.4554197875319,
+          "trial_evaluations": null
+        }
+      ]
+    },
+    "path_trial/NH3_CONNECT": {
+      "status": "nuclear_connectivity",
+      "new_evaluations": 502,
+      "wall_seconds": 69.40039009000066,
+      "E": -55.437665310212395,
+      "classification": "index1",
+      "gradient_norm": 1.203644551354101e-06,
+      "frequencies_cm1": [
+        -1081.3768283268832,
+        1866.4452188609087,
+        1866.4505436240663,
+        4023.611243933756,
+        4363.447107225603,
+        4363.447833513628
+      ],
+      "connectivity_audit": null,
+      "branches": [
+        {
+          "sign": -1,
+          "step": 0.18,
+          "frames": 77,
+          "status": "minimum_recovered",
+          "E": -55.45541978753177,
+          "trial_evaluations": 88
+        },
+        {
+          "sign": 1,
+          "step": 0.18,
+          "frames": 77,
+          "status": "minimum_recovered",
+          "E": -55.45541978753174,
+          "trial_evaluations": 88
+        },
+        {
+          "sign": -1,
+          "step": 0.04,
+          "frames": 76,
+          "status": "minimum_recovered",
+          "E": -55.45541978753197,
+          "trial_evaluations": 91
+        },
+        {
+          "sign": 1,
+          "step": 0.04,
+          "frames": 76,
+          "status": "minimum_recovered",
+          "E": -55.45541978753207,
+          "trial_evaluations": 91
+        }
+      ]
+    },
+    "release/NH3_CONN": {
+      "status": "nuclear_connectivity",
+      "new_evaluations": 515,
+      "wall_seconds": 65.26870466499895,
+      "E": -55.43766531021238,
+      "classification": "index1",
+      "gradient_norm": 1.202697310858928e-06,
+      "frequencies_cm1": [
+        -1081.3768283275322,
+        1866.4452188570542,
+        1866.4505436226605,
+        4023.6112439463104,
+        4363.447107218393,
+        4363.447833508879
+      ],
+      "connectivity_audit": {
+        "accepted": true,
+        "scope": "nuclear downhill branch agreement, not certified IRC",
+        "path_agreement_tolerance_sqrt_amu_bohr": 0.02,
+        "path_errors_sqrt_amu_bohr": [
+          0.002279976565501367,
+          0.002286814025247443
+        ],
+        "matched_endpoints": true,
+        "distinct_endpoints": true,
+        "independent_discretizations": true
+      },
+      "branches": [
+        {
+          "sign": -1,
+          "step": 0.18,
+          "frames": 77,
+          "status": "minimum_recovered",
+          "E": -55.45541978753183,
+          "trial_evaluations": 88
+        },
+        {
+          "sign": 1,
+          "step": 0.18,
+          "frames": 77,
+          "status": "minimum_recovered",
+          "E": -55.45541978753157,
+          "trial_evaluations": 88
+        },
+        {
+          "sign": -1,
+          "step": 0.04,
+          "frames": 76,
+          "status": "minimum_recovered",
+          "E": -55.45541978753192,
+          "trial_evaluations": 91
+        },
+        {
+          "sign": 1,
+          "step": 0.04,
+          "frames": 76,
+          "status": "minimum_recovered",
+          "E": -55.45541978753216,
+          "trial_evaluations": 91
+        }
+      ]
+    }
+  },
+  "report": {
+    "manifest_files": 73,
+    "manifest_verified": true,
+    "max_width": 98,
+    "engrad_records": 515,
+    "scf_records": 515,
+    "independent_optimizer_dirs": 5
+  },
+  "analytic": {
+    "double": {
+      "False": {
+        "status": "gradient_converged",
+        "kind": "index1",
+        "total_evaluations": 19,
+        "root_error": 3.686385939811674e-08
+      },
+      "True": {
+        "status": "gradient_converged",
+        "kind": "index1",
+        "total_evaluations": 17,
+        "root_error": 3.4498584892168954e-08
+      },
+      "legacy": 18
+    },
+    "muller1": {
+      "False": {
+        "status": "gradient_converged",
+        "kind": "index1",
+        "total_evaluations": 18,
+        "root_error": 4.059150021672737e-08
+      },
+      "True": {
+        "status": "gradient_converged",
+        "kind": "index1",
+        "total_evaluations": 18,
+        "root_error": 4.3291310736436325e-08
+      },
+      "legacy": 18
+    },
+    "muller2": {
+      "False": {
+        "status": "gradient_converged",
+        "kind": "index1",
+        "total_evaluations": 30,
+        "root_error": 3.020257196755802e-08
+      },
+      "True": {
+        "status": "gradient_converged",
+        "kind": "index1",
+        "total_evaluations": 28,
+        "root_error": 3.3285716472209407e-08
+      },
+      "legacy": 24
+    },
+    "muller_distant": {
+      "False": {
+        "status": "gradient_converged",
+        "kind": "index1",
+        "total_evaluations": 51,
+        "root_error": 1.086251201129039
+      },
+      "True": {
+        "status": "gradient_converged",
+        "kind": "index1",
+        "total_evaluations": 49,
+        "root_error": 1.086251209302996
+      },
+      "legacy": 73
+    },
+    "quadratic24": {
+      "search_evaluations": 44,
+      "total_evaluations": 140,
+      "legacy": 146,
+      "kind": "index1"
+    },
+    "minimum": {
+      "kind": "minimum",
+      "calls": 17
+    },
+    "gate": {
+      "calls": 1,
+      "classification": {
+        "E": 0.493554375,
+        "gradient_norm": 1.892381489188953,
+        "index": null,
+        "near_zero": null,
+        "stationary": false,
+        "kind": "unconfirmed",
+        "hessian_audits": [],
+        "certification": "not_performed_nonstationary",
+        "projected_gradient_norm": 1.892381489188953
+      }
+    },
+    "gp": {
+      "fd_error": 3.2749812584054183e-10,
+      "posterior_sigma": [
+        0.0030857026905849257,
+        0.03702289321977462,
+        0.11299154046700052
+      ]
+    },
+    "higher_index": {
+      "E": -0.0,
+      "gradient_norm": 0.0,
+      "index": 2,
+      "near_zero": 0,
+      "stationary": true,
+      "kind": "higher_index",
+      "hessian_audits": [
+        {
+          "step": 0.003,
+          "asymmetry": 0.0
+        },
+        {
+          "step": 0.0015,
+          "asymmetry": 0.0,
+          "delta": 0.0,
+          "cut": 1e-06
+        }
+      ],
+      "certification": "two_step_numerical_hessian",
+      "projected_gradient_norm": 0.0,
+      "eigenvalues": [
+        -2.0,
+        -2.0
+      ],
+      "projected_hessian": [
+        [
+          -2.0,
+          0.0
+        ],
+        [
+          0.0,
+          -2.0
+        ]
+      ],
+      "cut": 1e-06,
+      "hessian_step_error": 0.0,
+      "asymmetry": 0.0,
+      "hessian_evaluations_requested": 8
+    }
+  },
+  "network": {
+    "status": "nuclear_network",
+    "nodes": 2,
+    "edges": 1,
+    "evaluations": 122,
+    "TS_energy": 0.0625,
+    "audit": {
+      "accepted": true,
+      "scope": "nuclear downhill branch agreement, not certified IRC",
+      "path_agreement_tolerance_sqrt_amu_bohr": 0.02,
+      "path_errors_sqrt_amu_bohr": [
+        1.9531250000311038e-05,
+        1.9531250000311038e-05
+      ],
+      "matched_endpoints": true,
+      "distinct_endpoints": true,
+      "independent_discretizations": true
+    },
+    "manifest_files": 89,
+    "max_output_width": 98
+  },
+  "standalone_validation": {
+    "installation": "passed",
+    "version": "ADTS 0.33 (R21-MATH)",
+    "mathtest": "passed",
+    "networktest": "passed",
+    "H2_OPT": "interrupted by environment timeout; not qualified"
+  }
+}
