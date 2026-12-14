@@ -25,3 +25,6 @@ Additive energy ledger and separately versioned executable introduced; four gas-
 
 ## R24-DISP / R25 research (14 December 2026)
 R24 v0.36 experimental: seven STO-3G molecular cases and three additional diffuse/solvated cases pass directional E/g check; three angular tests fail 1e-5 Eh/bohr target. PBE-D2 E/g water/dimer and native CLI validated in tested cases; NH3 HF and transferred PBE-D2 index-1 saddles confirmed (no IRC). D3 backend unavailable, no silent fallback. R25 prototype contracted LR ERIs tested against internal historical reference and FD; no SCF integration. 325 engine Python sources, original 316 preserved. Stage 5 remains open. See docs/R24_DISP.md.
+
+## R27 candidate (14 December 2026)
+340 cumulative engine Python sources. R25/R26 LR E/g verified internally on H2/H2O, R27 Si(OH)4 33-AO LC ENGRAD and directional FD pass, NH3 HF OPTTS regression passes. PBE0 angular pilot improved, sampled preflight implemented; LC angular qualification open. NH3 cross-model displaced endpoints correspond (not IRC). AE H2 within-family interpolation only, disabled. D3 and integrated scientific qualification pending. Stage 5 not closed. BFE/APR deferred.

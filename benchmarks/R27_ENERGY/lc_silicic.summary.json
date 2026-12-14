@@ -1,0 +1,98 @@
+{
+  "version": "0.39",
+  "task": "engrad",
+  "status": "gradient_computed",
+  "warning": "Nuclear evidence on approximate PES only; no claim of global coverage, electronic stability or solvent convergence.",
+  "plan": {
+    "eri_control": {
+      "adjoint": "reverse",
+      "derivative_budget": 0.0,
+      "pivot_policy": "adaptive",
+      "fixed_rank": null
+    },
+    "scf_mode": "adaptive",
+    "xc_cache": {
+      "points": 135900,
+      "bytes": 144597600,
+      "budget": 167772160,
+      "mode": "memory"
+    },
+    "atoms": 9,
+    "electrons": 50,
+    "orbitals": 33,
+    "pairs": 561,
+    "primitive_pairs": 5049,
+    "surface_points": 0,
+    "grid_points": 135900,
+    "requested_memory_bytes": 838860800,
+    "effective_memory_bytes": 838860800,
+    "eri_work_bytes": 3234272,
+    "gradient_work_upper_bound_bytes": 4237768,
+    "gradient_tile": 16,
+    "solvation": null,
+    "solvent_gradient_work_bytes": 0,
+    "nonpolar_work_bytes": 0,
+    "solvent_potential_bytes": 0,
+    "solvent_work_bytes": 0,
+    "xc_work_bytes": 6273504,
+    "ao_potential_work_bytes": 0,
+    "rank_unknown": true,
+    "disk_factor_plus_adjoint_worst_case_bytes": 5035536,
+    "free_disk_bytes": 31903514624
+  },
+  "E": -580.4990659921758,
+  "gradient": [
+    [
+      -6.777534283894528e-10,
+      -1.981897600273313e-10,
+      -1.8487598799698012e-10
+    ],
+    [
+      0.042507262912629705,
+      0.0425072621733689,
+      0.04250726217048928
+    ],
+    [
+      0.04250726289851605,
+      -0.042507262208086316,
+      -0.04250726220832687
+    ],
+    [
+      -0.04250726245271473,
+      0.042507262552478456,
+      -0.042507262387345285
+    ],
+    [
+      -0.04250726245703011,
+      -0.04250726238429398,
+      0.04250726254366334
+    ],
+    [
+      -0.00441849654266669,
+      -0.004418496116755544,
+      -0.004418496115361922
+    ],
+    [
+      -0.00441849646776854,
+      0.004418496146731565,
+      0.004418496144029532
+    ],
+    [
+      0.004418496393992347,
+      -0.0044184963541283526,
+      0.00441849638938506
+    ],
+    [
+      0.004418496392741153,
+      0.004418496388813545,
+      -0.0044184963517317835
+    ]
+  ],
+  "seconds": 24.118427022000105,
+  "peak_RSS_MiB": 626.48046875,
+  "new_evaluations": 1,
+  "reused": 0,
+  "scf_checkpoints": 1,
+  "gradient_checkpoints": 1,
+  "exit_code": 0
+}

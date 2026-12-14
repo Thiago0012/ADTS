@@ -1,0 +1,169 @@
+[
+  {
+    "case": "H2",
+    "elements": [
+      "H",
+      "H"
+    ],
+    "x": [
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.4
+      ]
+    ],
+    "grid": [
+      40,
+      23,
+      1
+    ],
+    "omega": 0.3,
+    "energy": -1.1135941705393337,
+    "ledger": {
+      "model": {
+        "schema": "adts-energy-v3",
+        "label": "LC-LDAx/PBEc experimental",
+        "method": "lc-lda-pbec",
+        "exact_exchange_fraction": "100% long range",
+        "range_separation": {
+          "omega": 0.3,
+          "operator": "erf"
+        },
+        "dispersion": "none",
+        "own_method": "not_implemented"
+      },
+      "units": "Eh",
+      "terms": {
+        "one_electron": -2.505594125216379,
+        "coulomb": 1.3491881715097926,
+        "nuclear_repulsion": 0.7142857142857143,
+        "exact_exchange": -0.2992120790447745,
+        "semilocal_xc": -0.3722618520736874,
+        "dispersion": 0.0,
+        "solvation": 0.0
+      },
+      "total": -1.1135941705393337,
+      "recomposed": -1.1135941705393337,
+      "closure_error": 0.0,
+      "closure_tolerance": 1e-10,
+      "scope": "signed additive SCF energy; not a physical accuracy certificate"
+    },
+    "residual": 1.7537887395012783e-16,
+    "gradient": [
+      [
+        -1.2956251124852587e-19,
+        1.8037252254748563e-19,
+        -0.004190175853366368
+      ],
+      [
+        4.762235320549266e-20,
+        -9.522028804646013e-20,
+        0.004190175853366396
+      ]
+    ],
+    "fd_errors": [
+      4.35343418406578e-08,
+      1.0882904731036869e-08
+    ],
+    "repeat_E_error": 0.0,
+    "repeat_g_error": 0.0,
+    "rotation_g_error": 1.786460160286326e-07,
+    "cold_s": 47.774893949000216,
+    "warm_s": 0.0991628710007717,
+    "passed": true
+  },
+  {
+    "case": "H2O",
+    "elements": [
+      "O",
+      "H",
+      "H"
+    ],
+    "x": [
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        1.43,
+        0.0,
+        1.1
+      ],
+      [
+        -1.43,
+        0.0,
+        1.1
+      ]
+    ],
+    "grid": [
+      40,
+      23,
+      1
+    ],
+    "omega": 0.3,
+    "energy": -74.53010937726883,
+    "ledger": {
+      "model": {
+        "schema": "adts-energy-v3",
+        "label": "LC-LDAx/PBEc experimental",
+        "method": "lc-lda-pbec",
+        "exact_exchange_fraction": "100% long range",
+        "range_separation": {
+          "omega": 0.3,
+          "operator": "erf"
+        },
+        "dispersion": "none",
+        "own_method": "not_implemented"
+      },
+      "units": "Eh",
+      "terms": {
+        "one_electron": -122.44785700088686,
+        "coulomb": 47.37604094822117,
+        "nuclear_repulsion": 9.218170507464057,
+        "exact_exchange": -1.6018952444640762,
+        "semilocal_xc": -7.074568587603112,
+        "dispersion": 0.0,
+        "solvation": 0.0
+      },
+      "total": -74.53010937726883,
+      "recomposed": -74.53010937726881,
+      "closure_error": 1.4210854715202004e-14,
+      "closure_tolerance": 1e-10,
+      "scope": "signed additive SCF energy; not a physical accuracy certificate"
+    },
+    "residual": 3.751287807161181e-09,
+    "gradient": [
+      [
+        -1.907114818615324e-15,
+        -8.272102601447133e-17,
+        0.10526789429885118
+      ],
+      [
+        -0.047924967979611176,
+        1.1879160298044056e-16,
+        -0.052633947149426326
+      ],
+      [
+        0.047924967979615596,
+        -5.2154313986351485e-17,
+        -0.05263394714942617
+      ]
+    ],
+    "fd_errors": [
+      5.799989382382353e-07,
+      1.4455703348237314e-07
+    ],
+    "repeat_E_error": 0.0,
+    "repeat_g_error": 0.0,
+    "rotation_g_error": 0.00010074517006782024,
+    "cold_s": 0.5296382160004214,
+    "warm_s": 0.5168390649996581,
+    "passed": true
+  }
+]

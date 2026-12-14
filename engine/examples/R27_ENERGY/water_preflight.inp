@@ -1,0 +1,16 @@
+! PBE0 STO-3G ENGRAD
+%pal
+ nprocs 2
+end
+%maxcore 400
+%resources
+ block 256
+end
+%scf
+ chol_tol 1e-10
+end
+* xyz 0 1
+O 0 0 0
+H 0.75672341159 0 0.58209493199
+H -0.75672341159 0 0.58209493199
+*

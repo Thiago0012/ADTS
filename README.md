@@ -28,3 +28,6 @@ Run `cd engine && ./adts-r23 input.inp` to test the additive energy ledger. R22 
 
 ## R24-DISP v0.36 experimental
 Native R23 energy plus geometry-only PBE-D2; D3(0)/D3(BJ) optional adapters **untested**, fail explicitly without dependency. `cd engine && ./adts-r24 examples/R24_DISP/water_d2.inp`. R22 remains default. See [development and tests](docs/R24_DISP.md), [molecular results](benchmarks/R24_DISP/qualification.json), [angular failures](benchmarks/R24_DISP/extended_results.json), [TS transfer](benchmarks/R24_DISP/transfer_results.json). R25 long-range integrals prototype is research-only, not integrated. No production qualification or standalone release.
+
+## R27-ENERGY v0.39 experimental candidate
+`cd engine && ./adts-r27 --version`. R25 direct and R26 Cholesky LR exchange, R27 sampled grid preflight (`qualify`), native LC ENGRAD in restricted gas-phase singlets up to 40 AOs, NH3 saddle regression, displaced-minimum equivalence and H2 delta-learning pilot. See [R27 development](docs/R27_ENERGY.md) and [benchmarks](benchmarks/R27_ENERGY). R22 remains default. D3 dependency unavailable; LC solvent, diffuse/large-system qualification and transferable AE not ready. No public release.

@@ -1,0 +1,121 @@
+{
+  "status": "sampled_protocol_passed",
+  "selected_grid": [
+    100,
+    65,
+    1
+  ],
+  "profiles": [
+    {
+      "grid": [
+        100,
+        65,
+        1
+      ],
+      "points_per_atom": 145400,
+      "max_rotation_gradient_error": 4.5682596026830335e-07,
+      "max_rotation_energy_error": 6.193616286509496e-09,
+      "max_reference_energy_difference": 0.0,
+      "max_reference_gradient_difference": 0.0,
+      "seconds": 42.52002500599974,
+      "evaluations": 2,
+      "passed": true
+    },
+    {
+      "grid": [
+        75,
+        41,
+        1
+      ],
+      "points_per_atom": 44250,
+      "max_rotation_gradient_error": 4.4096550785369115e-06,
+      "max_rotation_energy_error": 7.4247168413421605e-09,
+      "max_reference_energy_difference": 1.486544505269194e-07,
+      "max_reference_gradient_difference": 6.079036565770357e-06,
+      "seconds": 3.509293256000092,
+      "evaluations": 2,
+      "passed": false
+    },
+    {
+      "grid": [
+        50,
+        29,
+        1
+      ],
+      "points_per_atom": 15100,
+      "max_rotation_gradient_error": 2.7015600174574994e-05,
+      "max_rotation_energy_error": 2.1605600721841256e-06,
+      "max_reference_energy_difference": 3.4900937464499293e-06,
+      "max_reference_gradient_difference": 2.592393363773371e-05,
+      "seconds": 1.264968245000091,
+      "evaluations": 2,
+      "passed": false
+    }
+  ],
+  "reference_grid": [
+    100,
+    65,
+    1
+  ],
+  "rotations": [
+    [
+      [
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    [
+      [
+        -0.7522704150202559,
+        -0.5311343598809414,
+        -0.3898531960098758
+      ],
+      [
+        0.6489632265226852,
+        -0.4951910777721005,
+        -0.5776093204893525
+      ],
+      [
+        0.11373633239434948,
+        -0.687518791196843,
+        0.7172042654953426
+      ]
+    ]
+  ],
+  "geometries_bohr": [
+    [
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        1.4299999999975623,
+        0.0,
+        1.099999999993764
+      ],
+      [
+        -1.4299999999975623,
+        0.0,
+        1.099999999993764
+      ]
+    ]
+  ],
+  "thresholds": {
+    "rotation_gradient": 1e-05,
+    "energy": 2e-06,
+    "reference_gradient": 5e-06
+  },
+  "scope": "sampled fixed-grid preflight; solvent and electronic root continuity not certified; no grid change in subsequent search"
+}

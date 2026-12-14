@@ -1,0 +1,42 @@
+[
+  {
+    "case": "H2",
+    "energy": -1.1135941705393342,
+    "direct_energy": -1.1135941705393337,
+    "energy_error": 4.440892098500626e-16,
+    "gradient_error": 2.220446049250313e-16,
+    "fd_error": 2.3396539679601536e-08,
+    "lr": {
+      "rank": 3,
+      "pairs": 3,
+      "max_residual": 0.0,
+      "tolerance": 1e-10,
+      "seconds": 0.0002540460000091116,
+      "pivot_policy": "adaptive; fixed-pivot derivatives",
+      "kernel": "LR Hermite Cholesky"
+    },
+    "direct_warm_s": 0.10747224300030211,
+    "chol_warm_s": 0.10272874800011778,
+    "passed": true
+  },
+  {
+    "case": "H2O",
+    "energy": -74.53010937717661,
+    "direct_energy": -74.53010937726883,
+    "energy_error": 9.22142362469458e-11,
+    "gradient_error": 6.64567706420982e-11,
+    "fd_error": 6.1815815105559224e-09,
+    "lr": {
+      "rank": 24,
+      "pairs": 28,
+      "max_residual": 6.155174224243541e-11,
+      "tolerance": 1e-10,
+      "seconds": 0.012748283999826526,
+      "pivot_policy": "adaptive; fixed-pivot derivatives",
+      "kernel": "LR Hermite Cholesky"
+    },
+    "direct_warm_s": 0.6433338080005342,
+    "chol_warm_s": 0.5077219109998623,
+    "passed": true
+  }
+]

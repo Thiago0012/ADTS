@@ -1,0 +1,68 @@
+{
+  "version": "0.39",
+  "task": "engrad",
+  "status": "gradient_computed",
+  "warning": "Nuclear evidence on approximate PES only; no claim of global coverage, electronic stability or solvent convergence.",
+  "plan": {
+    "eri_control": {
+      "adjoint": "reverse",
+      "derivative_budget": 0.0,
+      "pivot_policy": "adaptive",
+      "fixed_rank": null
+    },
+    "scf_mode": "adaptive",
+    "xc_cache": {
+      "points": 132750,
+      "bytes": 30798000,
+      "budget": 167772160,
+      "mode": "memory"
+    },
+    "atoms": 3,
+    "electrons": 10,
+    "orbitals": 7,
+    "pairs": 28,
+    "primitive_pairs": 252,
+    "surface_points": 0,
+    "grid_points": 132750,
+    "requested_memory_bytes": 838860800,
+    "effective_memory_bytes": 838860800,
+    "eri_work_bytes": 157032,
+    "gradient_work_upper_bound_bytes": 454824,
+    "gradient_tile": 16,
+    "solvation": null,
+    "solvent_gradient_work_bytes": 0,
+    "nonpolar_work_bytes": 0,
+    "solvent_potential_bytes": 0,
+    "solvent_work_bytes": 0,
+    "xc_work_bytes": 1154016,
+    "ao_potential_work_bytes": 0,
+    "rank_unknown": true,
+    "disk_factor_plus_adjoint_worst_case_bytes": 12544,
+    "free_disk_bytes": 31903662080
+  },
+  "E": -74.53010642527643,
+  "gradient": [
+    [
+      1.9765624526479273e-16,
+      -2.0354036143651776e-16,
+      0.10533630918750743
+    ],
+    [
+      -0.04789927921009432,
+      -4.306203418895604e-17,
+      -0.052668154593750495
+    ],
+    [
+      0.047899279210095416,
+      2.42462474038338e-16,
+      -0.05266815459375581
+    ]
+  ],
+  "seconds": 40.82254967099925,
+  "peak_RSS_MiB": 486.73046875,
+  "new_evaluations": 1,
+  "reused": 0,
+  "scf_checkpoints": 1,
+  "gradient_checkpoints": 1,
+  "exit_code": 0
+}
