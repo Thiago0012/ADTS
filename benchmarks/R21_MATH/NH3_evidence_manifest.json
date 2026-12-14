@@ -1,0 +1,450 @@
+{
+  "schema_version": 1,
+  "session": "4c7556ca59754ee283cfcc9ab4c88116",
+  "status": "nuclear_connectivity",
+  "files": [
+    {
+      "path": "connectivity/BRANCH_01/downhill.trj.xyz",
+      "bytes": 20928,
+      "sha256": "9d3852f153884f1dd95d4ee584fa4cd676ef2bb5d64e740599abb5a440764127"
+    },
+    {
+      "path": "connectivity/BRANCH_01/endpoint.freq",
+      "bytes": 246,
+      "sha256": "234431fdda9cafd1cf78f52a680b9f22e83fb122666f7dd2e641c4457ac6e45c"
+    },
+    {
+      "path": "connectivity/BRANCH_01/endpoint.hess",
+      "bytes": 2886,
+      "sha256": "b2d289f4f3941214b3f2155fd1857b98c01698163be85623021d0516184b7cee"
+    },
+    {
+      "path": "connectivity/BRANCH_01/endpoint.modes.json",
+      "bytes": 3304,
+      "sha256": "145a04db71bfe99538769e55fa7e862e74617e9ff174bfbec041d12d7872a8e9"
+    },
+    {
+      "path": "connectivity/BRANCH_01/endpoint.xyz",
+      "bytes": 239,
+      "sha256": "51f6134b1efbe3fd168b87176df89a75be2e4975d4ac8185e6aaae32c7833ba2"
+    },
+    {
+      "path": "connectivity/BRANCH_01/profile.csv",
+      "bytes": 8840,
+      "sha256": "3d092596d3c539fe3f40da671e206d539309e733ec98c9b51c057068bd95e312"
+    },
+    {
+      "path": "connectivity/BRANCH_01/properties.json",
+      "bytes": 71068,
+      "sha256": "885b115882abd30bc7e14012318a46eb4461bffc43ae33b931a04f44a4c1748e"
+    },
+    {
+      "path": "connectivity/BRANCH_02/downhill.trj.xyz",
+      "bytes": 20737,
+      "sha256": "ad3c49b02a1344be05078d2ca614ca4a45212f4819873cfd0ce38a7fc4b0a4f6"
+    },
+    {
+      "path": "connectivity/BRANCH_02/endpoint.freq",
+      "bytes": 246,
+      "sha256": "6c89ede9fb01f7df92d144cc1594554b0a3f4746a512c3982c113e8101557e42"
+    },
+    {
+      "path": "connectivity/BRANCH_02/endpoint.hess",
+      "bytes": 2888,
+      "sha256": "8bc36f4022d36716c0da1f17baefc1ae526d7b7e96ded291a417add5e9b294da"
+    },
+    {
+      "path": "connectivity/BRANCH_02/endpoint.modes.json",
+      "bytes": 3309,
+      "sha256": "27bba56cd8a3f3b83066271de435509914a37fa1a6188502bc224ea6a79429c3"
+    },
+    {
+      "path": "connectivity/BRANCH_02/endpoint.xyz",
+      "bytes": 237,
+      "sha256": "7f28f8ca86b58b4d7efc1a51987bc404d4584bccfc5d7d0b98c555db87aa8e29"
+    },
+    {
+      "path": "connectivity/BRANCH_02/profile.csv",
+      "bytes": 8840,
+      "sha256": "46ecfdf9b64b299038978c0f9e8f14a708f91b2cc174bce66b2c8aa8cfdfca26"
+    },
+    {
+      "path": "connectivity/BRANCH_02/properties.json",
+      "bytes": 70872,
+      "sha256": "8a17bd36d030289b6ad7622eec69fad76aa8fa99315b8c98155d83f735316c53"
+    },
+    {
+      "path": "connectivity/BRANCH_03/downhill.trj.xyz",
+      "bytes": 20636,
+      "sha256": "ed0924ec656971e69279faf5a134620535fb3e55e75fba35dde5833a5b110e58"
+    },
+    {
+      "path": "connectivity/BRANCH_03/endpoint.freq",
+      "bytes": 246,
+      "sha256": "9bbef6456e2ea750880a81d402446e707ebd379eb7c3fa6f0c151e62792c775c"
+    },
+    {
+      "path": "connectivity/BRANCH_03/endpoint.hess",
+      "bytes": 2886,
+      "sha256": "8bafa42036628e785defd3e4a85abdcec1336a6ffd0f3ebcc3b48bb3e306d29f"
+    },
+    {
+      "path": "connectivity/BRANCH_03/endpoint.modes.json",
+      "bytes": 3312,
+      "sha256": "9437c0b95416b60f821cf808999aedffc8606c5575b41a0106f9d8b9f09eab63"
+    },
+    {
+      "path": "connectivity/BRANCH_03/endpoint.xyz",
+      "bytes": 238,
+      "sha256": "f895f69daf8bc5198541563ed2be121c53dc61bc939b91d492a3f6d1f1fc5588"
+    },
+    {
+      "path": "connectivity/BRANCH_03/profile.csv",
+      "bytes": 8715,
+      "sha256": "3079297fa3598050b8e9dae6d5c9a1001469893ab0c83812e3ed8a405c32b66a"
+    },
+    {
+      "path": "connectivity/BRANCH_03/properties.json",
+      "bytes": 70443,
+      "sha256": "27f42056ab4f430b39965c2d28836c44b8e9cdef5afbae7d8b542daa69edf6dd"
+    },
+    {
+      "path": "connectivity/BRANCH_04/downhill.trj.xyz",
+      "bytes": 20483,
+      "sha256": "94409b1fd09c3b59d66e0bfe14cb59606f05784a18fdd10c17f3d8e4cfb0629f"
+    },
+    {
+      "path": "connectivity/BRANCH_04/endpoint.freq",
+      "bytes": 246,
+      "sha256": "948e0da3d20cd7addd5b00d02df4472239af7006ffb1a8b3e55b23cf57b85a5f"
+    },
+    {
+      "path": "connectivity/BRANCH_04/endpoint.hess",
+      "bytes": 2888,
+      "sha256": "cd387e659469129c45f567357bbf155e8bcdbab5faf805e27e941d03b7bd2eaf"
+    },
+    {
+      "path": "connectivity/BRANCH_04/endpoint.modes.json",
+      "bytes": 3311,
+      "sha256": "b1a6eeb0e6825680c5747a9f1f1788a4df01883a45bc09fcd04d1711ede27f89"
+    },
+    {
+      "path": "connectivity/BRANCH_04/endpoint.xyz",
+      "bytes": 236,
+      "sha256": "d1e378755fd7cce207c7e4c0406a302666d4b5e7bfd8a2fa03da805aa4229bdb"
+    },
+    {
+      "path": "connectivity/BRANCH_04/profile.csv",
+      "bytes": 8707,
+      "sha256": "b76b0874dcfc603f209a4e76a80af3f04fd23f124fd1344751b041f5c636e8eb"
+    },
+    {
+      "path": "connectivity/BRANCH_04/properties.json",
+      "bytes": 70305,
+      "sha256": "ebcac3c77bef5f53c5e7dd988fa278136873270f0b9012d26aedd1e3af5d19bc"
+    },
+    {
+      "path": "connectivity/agreement.json",
+      "bytes": 326,
+      "sha256": "a2657ca741d5593cc991a4b408cea29a2077a41b696bd5ca63ff9597ef73569c"
+    },
+    {
+      "path": "connectivity/summary.json",
+      "bytes": 754,
+      "sha256": "51a71641f4ed91dae41c9c8eb00e92d27cc36e19d3b5fd0cf7b8409c9b52b3c5"
+    },
+    {
+      "path": "evaluations/engrad.jsonl",
+      "bytes": 2210752,
+      "sha256": "75394a5bc90de8ce45a63db97c1c9ea3f6dc6fdaaa31bbc9f8f03241b2d15dc7"
+    },
+    {
+      "path": "evaluations/scf.jsonl",
+      "bytes": 1037205,
+      "sha256": "c93c07b813b040760b40de6292a7cedc48ef1d21e7bb162c997c683fe0ca2283"
+    },
+    {
+      "path": "molecular/4c7556ca59754ee283cfcc9ab4c88116/OPT_0001/accepted.trj.xyz",
+      "bytes": 812,
+      "sha256": "1fa0d1b800cf9f761755baea4482ab17a72b6b1341eaef966df6177a73258983"
+    },
+    {
+      "path": "molecular/4c7556ca59754ee283cfcc9ab4c88116/OPT_0001/candidate.json",
+      "bytes": 2363,
+      "sha256": "6dd4838d34c692b1422cb1c82325dd6bbace40637b00ecd10df2e1a98528d72a"
+    },
+    {
+      "path": "molecular/4c7556ca59754ee283cfcc9ab4c88116/OPT_0001/candidate.xyz",
+      "bytes": 245,
+      "sha256": "f6b3d4be66ad9af5d0f1532e4ac62acecba8ffa87442f461f55f9f26d5ac013f"
+    },
+    {
+      "path": "molecular/4c7556ca59754ee283cfcc9ab4c88116/OPT_0001/final.xyz",
+      "bytes": 236,
+      "sha256": "cec22e4b5afa39e6cb6f57c29ccf17500644674a395081792ea56b970822434d"
+    },
+    {
+      "path": "molecular/4c7556ca59754ee283cfcc9ab4c88116/OPT_0001/initial.json",
+      "bytes": 440,
+      "sha256": "1f8e47f6e8a6e1329b801b016c0cc9db06532d1f9d3497e91f35368beee97d32"
+    },
+    {
+      "path": "molecular/4c7556ca59754ee283cfcc9ab4c88116/OPT_0001/optimizer.json",
+      "bytes": 10133,
+      "sha256": "b083791f585f79d3da7065dc8e82366e27e6ab0f14799c8695131ffa091bafcf"
+    },
+    {
+      "path": "molecular/4c7556ca59754ee283cfcc9ab4c88116/OPT_0001/steps.csv",
+      "bytes": 341,
+      "sha256": "f925221e3587e7a006c5a3978bfd8eec3f7a50be931a35ca7711ac5e47a2cdcd"
+    },
+    {
+      "path": "molecular/4c7556ca59754ee283cfcc9ab4c88116/OPT_0001/steps.jsonl",
+      "bytes": 2061,
+      "sha256": "dc15da552f32f1dda0ea2bb5185fb0bcc5d9450fcee52354cc1c7320dbb8b886"
+    },
+    {
+      "path": "molecular/4c7556ca59754ee283cfcc9ab4c88116/OPT_0002/accepted.trj.xyz",
+      "bytes": 1663,
+      "sha256": "99cddb5eaac40e90c78805ac22ae8bcaa87e13cfd501da7564f3f61e3e0a1160"
+    },
+    {
+      "path": "molecular/4c7556ca59754ee283cfcc9ab4c88116/OPT_0002/candidate.json",
+      "bytes": 4661,
+      "sha256": "1a635249e7c23d78edc2e718f880120f7518618fc6b361a92cb2c6581c97657e"
+    },
+    {
+      "path": "molecular/4c7556ca59754ee283cfcc9ab4c88116/OPT_0002/candidate.xyz",
+      "bytes": 248,
+      "sha256": "85e1b719d92dc4310633988550f24b4d17a80772c744d23c904c7d7d5528ef4a"
+    },
+    {
+      "path": "molecular/4c7556ca59754ee283cfcc9ab4c88116/OPT_0002/final.xyz",
+      "bytes": 240,
+      "sha256": "cf92f9db81832720339d7eb55120a44d1d53cc0f9324dc365bc5087d6ec3ca95"
+    },
+    {
+      "path": "molecular/4c7556ca59754ee283cfcc9ab4c88116/OPT_0002/initial.json",
+      "bytes": 549,
+      "sha256": "cf7166b213540d8d131776c8aaa5760f54efdf1f82d3b1bcb81280df61e1986e"
+    },
+    {
+      "path": "molecular/4c7556ca59754ee283cfcc9ab4c88116/OPT_0002/optimizer.json",
+      "bytes": 12360,
+      "sha256": "1a56582c5a1b0f1615f237355fc524d13ccb49db1210bbc91c2d7be69021d0c4"
+    },
+    {
+      "path": "molecular/4c7556ca59754ee283cfcc9ab4c88116/OPT_0002/steps.csv",
+      "bytes": 712,
+      "sha256": "612c507a45fa617b73cbc3a74e8096a4c0b877cd917ba92cefd7f518b4454925"
+    },
+    {
+      "path": "molecular/4c7556ca59754ee283cfcc9ab4c88116/OPT_0002/steps.jsonl",
+      "bytes": 5150,
+      "sha256": "a0618b334da00f16be32bd3d480b279466b0088c23f4fb9412c103ccfa989674"
+    },
+    {
+      "path": "molecular/4c7556ca59754ee283cfcc9ab4c88116/OPT_0003/accepted.trj.xyz",
+      "bytes": 1651,
+      "sha256": "1551de4607f0077923dbdff8c43f550649a31ab739c0390ef39411159d2c000a"
+    },
+    {
+      "path": "molecular/4c7556ca59754ee283cfcc9ab4c88116/OPT_0003/candidate.json",
+      "bytes": 4646,
+      "sha256": "52f4a62697383283744f57eb1e1ee8d0feaf710e34109e459858d70ce15ca27f"
+    },
+    {
+      "path": "molecular/4c7556ca59754ee283cfcc9ab4c88116/OPT_0003/candidate.xyz",
+      "bytes": 246,
+      "sha256": "630e0efff2b910c081e1000f0d004d09f0ae0de946b1711cf34e3b790b04fa51"
+    },
+    {
+      "path": "molecular/4c7556ca59754ee283cfcc9ab4c88116/OPT_0003/final.xyz",
+      "bytes": 238,
+      "sha256": "0d3fc90376398a5fa164bb6707acbcd6c229c4e5155f89159561645cefb1eaef"
+    },
+    {
+      "path": "molecular/4c7556ca59754ee283cfcc9ab4c88116/OPT_0003/initial.json",
+      "bytes": 543,
+      "sha256": "2ce00e8e8707ac5de7699a1dda40ccf669e1d823c5f4dea3f1e893bf6878e0c7"
+    },
+    {
+      "path": "molecular/4c7556ca59754ee283cfcc9ab4c88116/OPT_0003/optimizer.json",
+      "bytes": 12342,
+      "sha256": "fd65e21e9660752c17b99ce1006c69f88b4e26128e23c4a7e32844741110c9ce"
+    },
+    {
+      "path": "molecular/4c7556ca59754ee283cfcc9ab4c88116/OPT_0003/steps.csv",
+      "bytes": 713,
+      "sha256": "5e180572c4cd7cdf846821e97d3f895e3a8a1ab039bdadf73299cdd712feebfe"
+    },
+    {
+      "path": "molecular/4c7556ca59754ee283cfcc9ab4c88116/OPT_0003/steps.jsonl",
+      "bytes": 5128,
+      "sha256": "d972f4988cec7d959d5785b48a12b2bcef032526ad147997707389518714539d"
+    },
+    {
+      "path": "molecular/4c7556ca59754ee283cfcc9ab4c88116/OPT_0004/accepted.trj.xyz",
+      "bytes": 1662,
+      "sha256": "76cdeff7cdc9250e143cfd72090d9ee419bba4ceb6311f3c0a90f8403b76fce5"
+    },
+    {
+      "path": "molecular/4c7556ca59754ee283cfcc9ab4c88116/OPT_0004/candidate.json",
+      "bytes": 4661,
+      "sha256": "3c09453e643704d098f5038cf6aa420f5189d4a8514f906452bb7e45fd559e9e"
+    },
+    {
+      "path": "molecular/4c7556ca59754ee283cfcc9ab4c88116/OPT_0004/candidate.xyz",
+      "bytes": 247,
+      "sha256": "4248ceb449d0ca21c9d09883a300fe8cb6847b60264c0db4b83040686b43f162"
+    },
+    {
+      "path": "molecular/4c7556ca59754ee283cfcc9ab4c88116/OPT_0004/final.xyz",
+      "bytes": 239,
+      "sha256": "cee1d30581cba20912a0d4c0ef88791dd1a4613de24ea10aec070602cad9f100"
+    },
+    {
+      "path": "molecular/4c7556ca59754ee283cfcc9ab4c88116/OPT_0004/initial.json",
+      "bytes": 544,
+      "sha256": "9f4dcd8d36808e920c95cda0260a733adb25790252c547a28755b8afa17fa8a2"
+    },
+    {
+      "path": "molecular/4c7556ca59754ee283cfcc9ab4c88116/OPT_0004/optimizer.json",
+      "bytes": 12369,
+      "sha256": "9f30506296f0881a084aaa10be1ad8246d4b658021638128ec4e1c12ff78618e"
+    },
+    {
+      "path": "molecular/4c7556ca59754ee283cfcc9ab4c88116/OPT_0004/steps.csv",
+      "bytes": 717,
+      "sha256": "0d5bf725bddba5c6e0e7aa957bef255fd8da635513391f061b9ff916bef11fad"
+    },
+    {
+      "path": "molecular/4c7556ca59754ee283cfcc9ab4c88116/OPT_0004/steps.jsonl",
+      "bytes": 5146,
+      "sha256": "f735b20af948d955add97e3467f0459050d976ba369c48545fa732c3734830f4"
+    },
+    {
+      "path": "molecular/4c7556ca59754ee283cfcc9ab4c88116/OPT_0005/accepted.trj.xyz",
+      "bytes": 1653,
+      "sha256": "122cc3b5332716c7278e4854aef0cd8babfcbed3ef0b37a4428313239dddd95e"
+    },
+    {
+      "path": "molecular/4c7556ca59754ee283cfcc9ab4c88116/OPT_0005/candidate.json",
+      "bytes": 4650,
+      "sha256": "e84119f5ebedd433d57721060f3ea0c1f6d2f8849b1a801169104f0fee907431"
+    },
+    {
+      "path": "molecular/4c7556ca59754ee283cfcc9ab4c88116/OPT_0005/candidate.xyz",
+      "bytes": 245,
+      "sha256": "6b02c08b6e7d112b5fc640b00cc88c949a1323019e81f6c7cfb7f333b529c213"
+    },
+    {
+      "path": "molecular/4c7556ca59754ee283cfcc9ab4c88116/OPT_0005/final.xyz",
+      "bytes": 237,
+      "sha256": "79beb6b9615f696cefdc41276932cb8df2a00e0ce340079c89214c482a7e3ea0"
+    },
+    {
+      "path": "molecular/4c7556ca59754ee283cfcc9ab4c88116/OPT_0005/initial.json",
+      "bytes": 545,
+      "sha256": "63298c68cd37be69af3c87154e577b73b8dd06f8423b25efa9af445c6284e2c3"
+    },
+    {
+      "path": "molecular/4c7556ca59754ee283cfcc9ab4c88116/OPT_0005/optimizer.json",
+      "bytes": 12365,
+      "sha256": "870af96831774a5dbb7b4e6e7569c00e33d2a969ad694c9bb6614791b86f740c"
+    },
+    {
+      "path": "molecular/4c7556ca59754ee283cfcc9ab4c88116/OPT_0005/steps.csv",
+      "bytes": 719,
+      "sha256": "f31fff76ddd9bd9a4e3c7d54a40174e6b9062e75532b63308adce79905525fb6"
+    },
+    {
+      "path": "molecular/4c7556ca59754ee283cfcc9ab4c88116/OPT_0005/steps.jsonl",
+      "bytes": 5123,
+      "sha256": "19d03a519d54e17a9a2ee3c6ca0493b54f72393bb6c4e0869b528e6532762d11"
+    },
+    {
+      "path": "timing.json",
+      "bytes": 84858,
+      "sha256": "95f22be01b6e797ef427a92261bfd15e5b7a902d85cc3c3a8c2657dfba02456a"
+    }
+  ],
+  "root_files": [
+    {
+      "path": "NH3_CONN.branch1.trj.xyz",
+      "bytes": 18859,
+      "sha256": "727ed9863c9031357cad4ff2f390c1eda72993aa9366b49416d9e89d32986809"
+    },
+    {
+      "path": "NH3_CONN.branch2.trj.xyz",
+      "bytes": 18668,
+      "sha256": "c2a380f769531c6e616df2db020f8583bf5e91420b0027da4bd9c4953b820e07"
+    },
+    {
+      "path": "NH3_CONN.branch3.trj.xyz",
+      "bytes": 18594,
+      "sha256": "98c154b92535b29a47967b8b6f1babb563c009846d02523fef63c39c4db46821"
+    },
+    {
+      "path": "NH3_CONN.branch4.trj.xyz",
+      "bytes": 18441,
+      "sha256": "7cc6f22fa895a73f97af8a3983d26a7b634e9107dd05b6ed06d4684c7ef66884"
+    },
+    {
+      "path": "NH3_CONN.energies.csv",
+      "bytes": 115694,
+      "sha256": "6dba7597e9c336369762dff964bf6a88558190d57156b3c1163adc230feb9c32"
+    },
+    {
+      "path": "NH3_CONN.final.xyz",
+      "bytes": 259,
+      "sha256": "246fb05b32e36e554d8f87fcfacab0e177b722d98ded9a699a95c6a692dd44d3"
+    },
+    {
+      "path": "NH3_CONN.freq",
+      "bytes": 246,
+      "sha256": "21010a47c096ef8876033b86621df457e4f35acd3b32daceb685dd0567d91369"
+    },
+    {
+      "path": "NH3_CONN.grad",
+      "bytes": 382,
+      "sha256": "75c1e00e917278451fcce67f8c4c1b16511b832fef1b50dd911f7f9111decf47"
+    },
+    {
+      "path": "NH3_CONN.hess",
+      "bytes": 2888,
+      "sha256": "b9b6b83b84b35ffa93e9f8ee97d4299836b54f3443e985ca8569cda3c2ec0c83"
+    },
+    {
+      "path": "NH3_CONN.inp",
+      "bytes": 257,
+      "sha256": "e38c909ca6637739fdcff99735a0757b96b317086027c8a26dc000144edc995e"
+    },
+    {
+      "path": "NH3_CONN.json",
+      "bytes": 350865,
+      "sha256": "f839b066958f0a8c2b9d8738a41652703cbb727a74348e4ffaa5b7cc575377fe"
+    },
+    {
+      "path": "NH3_CONN.last_pivots.json",
+      "bytes": 1092,
+      "sha256": "b97f9f2e891f846a7a9aff5d89b12e599d1bbf3ab3b635b184c207912f26a602"
+    },
+    {
+      "path": "NH3_CONN.modes.json",
+      "bytes": 3366,
+      "sha256": "585cf4fdfc35d1763fee4556ce25898b1a5a58bcb3deaaafcf78e763d80223e6"
+    },
+    {
+      "path": "NH3_CONN.summary.json",
+      "bytes": 350883,
+      "sha256": "5bb2d9972150a10bde6e3263623e722f262639f85d81518a7e91e2b5e205fa38"
+    },
+    {
+      "path": "NH3_CONN.trj.xyz",
+      "bytes": 173210,
+      "sha256": "437ddb999292322b763c7008b301f2ec4b18dc3feaf58b622fb9e4773bd74691"
+    }
+  ],
+  "note": "Live out and event streams excluded; previous result sessions archived separately"
+}
