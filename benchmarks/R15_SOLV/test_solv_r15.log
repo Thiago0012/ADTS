@@ -1,0 +1,36 @@
+input PASS
+dense {'max_abs_delta': 7.105427357601002e-15, 'fd_error': 1.9736577427931223e-08, 'translation': 4.440892098500626e-16}
+cg {'max_abs_delta': 8.43769498715119e-15, 'fd_error': 1.9736062728537007e-08, 'translation': 3.3306690738754696e-16}
+H2O {'E': -75.25281558367993, 'energy_error': 0.0, 'gradient_error': 1.0928757898653885e-16, 'old_s': 23.23964283700002, 'new_s': 8.805015249999997}
+Rota C sample {'nbasis': 233, 'npoints': 24, 'threads': 4, 'gradient_error': 7.871307772244762e-17, 'thread_error': 0.0, 'serial_old_s': 13.144512147000057, 'new_1thread_s': 3.8450253530000964, 'new_parallel_s': 0.4424007540000048, 'speedup': 29.71177609475755}
+{
+  "input": "PASS",
+  "fixed_density_dense": {
+    "max_abs_delta": 7.105427357601002e-15,
+    "fd_error": 1.9736577427931223e-08,
+    "translation": 4.440892098500626e-16
+  },
+  "fixed_density_cg": {
+    "max_abs_delta": 8.43769498715119e-15,
+    "fd_error": 1.9736062728537007e-08,
+    "translation": 3.3306690738754696e-16
+  },
+  "h2o_pbe0": {
+    "E": -75.25281558367993,
+    "energy_error": 0.0,
+    "gradient_error": 1.0928757898653885e-16,
+    "old_s": 23.23964283700002,
+    "new_s": 8.805015249999997
+  },
+  "rota_c_sample": {
+    "nbasis": 233,
+    "npoints": 24,
+    "threads": 4,
+    "gradient_error": 7.871307772244762e-17,
+    "thread_error": 0.0,
+    "serial_old_s": 13.144512147000057,
+    "new_1thread_s": 3.8450253530000964,
+    "new_parallel_s": 0.4424007540000048,
+    "speedup": 29.71177609475755
+  }
+}

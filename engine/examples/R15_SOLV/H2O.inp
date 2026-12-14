@@ -1,0 +1,16 @@
+! PBE0 STO-3G ENGRAD ADTS-SOLV(Water)
+%pal
+ nprocs 4
+end
+%maxcore 300
+%resources
+ block 64
+end
+%grid
+ grid 24,10,16
+end
+* xyz 0 1
+O 0.000000 0.000000 0.000000
+H 0.952519 0.000000 0.000000
+H -0.238130 0.920768 0.000000
+*

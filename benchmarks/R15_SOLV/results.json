@@ -1,0 +1,56 @@
+{
+  "input": "PASS",
+  "fixed_density_dense": {
+    "max_abs_delta": 7.105427357601002e-15,
+    "fd_error": 1.9736577427931223e-08,
+    "translation": 4.440892098500626e-16
+  },
+  "fixed_density_cg": {
+    "max_abs_delta": 8.43769498715119e-15,
+    "fd_error": 1.9736062728537007e-08,
+    "translation": 3.3306690738754696e-16
+  },
+  "h2o_pbe0": {
+    "E": -75.25281558367993,
+    "energy_error": 0.0,
+    "gradient_error": 1.0928757898653885e-16,
+    "old_s": 23.23964283700002,
+    "new_s": 8.805015249999997
+  },
+  "rota_c_sample": {
+    "nbasis": 233,
+    "npoints": 24,
+    "threads": 4,
+    "gradient_error": 7.871307772244762e-17,
+    "thread_error": 0.0,
+    "serial_old_s": 13.144512147000057,
+    "new_1thread_s": 3.8450253530000964,
+    "new_parallel_s": 0.4424007540000048,
+    "speedup": 29.71177609475755
+  },
+  "standalone_water_200": {
+    "status": "gradient_computed",
+    "E": -75.25327268251212,
+    "gradient": [
+      [
+        0.062202225361148715,
+        0.08271699530037914,
+        2.9163577159304973e-05
+      ],
+      [
+        -0.06641164898927202,
+        -0.01292942546893337,
+        -1.4528030871673052e-05
+      ],
+      [
+        0.004209423628118998,
+        -0.06978756983145114,
+        -1.46355462876534e-05
+      ]
+    ],
+    "exit_code": 0,
+    "surface_points": 600,
+    "profile": "water-gc1-2026.1",
+    "out_sha256": "e45663367d24bfa37dab74dfa5ae36fc7f837c9f67e3dc470b1ac8b82d273efd"
+  }
+}
