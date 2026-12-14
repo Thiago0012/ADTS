@@ -13,3 +13,5 @@
 Planned public v0.27 after stage 5 is separate from internal version numbers. No public release or production certification now.
 
 The R22 source baseline has been restored and checked; see `docs/R22_SOURCE_IMPORT.md`. The R20 LaTeX manual remains a historical edition; the R22 editable source and PDF have been restored in docs/manual/r22. The original edition is preserved; use this roadmap and its addendum for the nine-stage plan.
+
+Stage 5 policy: ADTS independent energy description, with transferability of stationary points, barriers, derivative consistency and cost as criteria. Established functional names must retain published equations; ORCA is a reference, not an implementation target. Initial R23 energy ledger integrated experimentally; D3, range separation, and own parametrization remain pending.

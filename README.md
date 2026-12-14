@@ -22,3 +22,6 @@ The original R21/R22 executable Python sources have been restored from the resea
 Versions 0.27–0.34 identify internal development packages. The proposed public v0.27 after stage 5 is a separate future release designation. No release tag is created here.
 
 Publication note: public visibility is not a license. No new license is granted. Review ownership, permissions and third-party licensing before redistribution of binaries or third-party assets.
+
+## R23 experimental energy ledger
+Run `cd engine && ./adts-r23 input.inp` to test the additive energy ledger. R22 remains the default `./adts`; no previous Python source was modified. See [R23 ledger](docs/R23_ENERGY_LEDGER.md) and [regression results](benchmarks/R23_ENERGY/ledger_results.json). Four gas-phase H2 cases passed internal regression; continuum test interrupted, external qualification pending. This is not a new functional or public release.
