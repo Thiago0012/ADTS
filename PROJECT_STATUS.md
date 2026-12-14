@@ -8,7 +8,7 @@ The original R14 baseline remains available, with its NPAD results archived in `
 | 2. SCF and DFT | R17–R18 main development complete | Full diffuse-basis solvated reactive sequences, root tracking/stability, scaling, global gradient quadrature. |
 | 3. ERI and gradient | R19–R20 main development complete | Full 233-AO NPAD benchmarks, higher rank and pivots along paths; screening efficiency not demonstrated. |
 | 4. Molecular mathematics | R21–R22 source restored; main development complete in development tests | Exact IRC, larger systems, electronic continuity, solvent angular errors and NPAD scaling. |
-| 5. Energy models | Current: initial energy audit and R23 scalar reference; R22 source restored | Functional/dispersion development and independent tests. |
+| 5. Energy models | Current: initial energy audit and R23 scalar reference; R22 source and manual restored | Functional/dispersion development and independent tests. |
 | 6–8. BFE, integration, NPAD | Planned | Multiple paths under matched budget, validation and release. |
 | 9. ADTS-APR | Deferred research | Candidate selection and adaptive local PES reconstruction from low-cost ensembles; no implementation. |
 
@@ -18,4 +18,4 @@ R20 passes regression in a real 17-atom geometry at HF/STO-3G gas phase (65 AOs)
 
 The source tree in this branch is now R22 (v0.34 internal). The archived R21/R22 molecular documentation and JSONs report development builds v0.33/v0.34, not newly executed molecular tests. R22 preserves 294 earlier Python sources and adds 15 (309 cumulative). NH3 HF/STO-3G OPTTS-CONNECT standalone: 537 E/g evaluations, 60.062701 s including JIT, E=-55.43766531021239 Eh, norm(g)=1.202697314e-6 Eh/bohr, one imaginary mode -1081.376828 cm^-1, four descending branches agreeing in two discretizations. This is nuclear_connectivity, not certified IRC. The Rota C production protocol remains unqualified. See `docs/R21_MATH.md`, `docs/R22_MATH.md` and `benchmarks/R21_MATH/results.json`, `benchmarks/R22_MATH/results.json`.
 
-The user supplied the integrated R21/R22 sources and standalone overlays. Source import and regression checks are documented in `docs/R22_SOURCE_IMPORT.md`. The complete runtime, raw evidence ZIPs and unpublished geometries are not mirrored to this public source snapshot; the editable R22 manual ZIP was not supplied. `main` remains the R14 baseline. No production release is created.
+The user supplied the integrated R21/R22 sources and standalone overlays. Source import and regression checks are documented in `docs/R22_SOURCE_IMPORT.md`. The complete runtime, raw evidence ZIPs and unpublished geometries are not mirrored to this public source snapshot; the original R22 manual and editable LaTeX ZIP have subsequently been supplied and restored; see docs/manual/r22/RESTORATION.md. `main` remains the R14 baseline. No production release is created.

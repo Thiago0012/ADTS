@@ -1,0 +1,39 @@
+\chapter{ADTS-SOLV: modelo de contínuo gaussiano}\label{ch:solv}
+\section{GC1: energia e potencial de reação (R15)}
+A formulação GC1 conserva o contínuo de condutor gaussiano suavizado do motor original. Não é uma implementação do SMD, CPCM ou COSMO parametrizado. O fator dielétrico é $f=1-1/\varepsilon$. Para a cavidade fixa, o potencial total nos pontos superficiais é $v=V_n+Wd$, sendo $d$ a densidade AO empacotada com multiplicidade dois fora da diagonal. $W$ incorpora o sinal negativo do potencial eletrônico. A matriz simétrica $A$ contém as interações entre gaussianas superficiais, com correção diagonal e exposição suave.
+\begin{align}
+Aq&=-fv, & E_{\rm pol}&=\tfrac12v^Tq,\\
+\mathcal F(q)&=v^Tq+\tfrac{1}{2f}q^TAq, & E_{\rm solv}&=E_{\rm pol}+E_{\rm area}.
+\end{align}
+A contribuição para a matriz de Fock é a expansão AO de $W^Tq$. A condição estacionária de $\mathcal F$ permite diferenciar sem calcular explicitamente $dq/dR$:
+\begin{equation}
+\frac{\partial E_{\rm solv}}{\partial R}=q^T\frac{\partial v}{\partial R}+\frac{q^T(\partial A/\partial R)q}{2f}+\frac{\partial E_{\rm area}}{\partial R}.
+\end{equation}
+Para $f=0$, resta o termo de área. A derivada explícita do solvente contém contribuições eletrônica, nuclear, interação de pontos, exposição e área; Pulay e demais termos permanecem no gradiente molecular.
+\input{figures/cavity}
+\section{Implementação eficiente}
+\texttt{solv\_kernel\_r15.py} prepara coeficientes de Hermite uma vez por par primitivo e reutiliza auxiliares de Coulomb e funções de Boys nas seis derivadas dos centros. Para um gaussiano cartesiano, $\partial_{A_x}G_l=2\alpha G_{l+1}-lG_{l-1}$. Pontos superficiais são processados em paralelo com acumuladores privados, reduzidos em ordem definida. O campo reutiliza o estado de reação apenas para densidade idêntica na mesma cavidade; a geometria nova implica uma instância nova. A montagem de $W$ não foi reescrita na R15.
+
+A amostra Rota C (233 AOs, 24 pontos, densidade/cargas sintéticas, JIT aquecido) registrou 13,1445 s no núcleo anterior e 0,4424 s com quatro threads: 29,7 vezes, não um ganho de ENGRAD completo. A discrepância máxima foi $7,87\times10^{-17}\Eh/\bohr$.
+\section{GC2: quadratura ponderada (R16)}
+A distribuição de Lebedev e a normalização individual reduzem artefatos de discretização. Na esfera unitária, sejam $w_i>0$ pesos com soma $4\pi$, $a_i=w_i/(4\pi)$ e $s_i=0,35\sqrt{w_i}$. Definem-se
+\begin{align}
+K_{ij}&=\frac{\operatorname{erf}(r_{ij}/\sqrt{2(s_i^2+s_j^2)})}{r_{ij}},\\
+v_i^0&=\operatorname{erf}(1/(\sqrt2s_i)),&c_i&=\frac{v_i^0-(Ka)_i}{a_i}.
+\end{align}
+O limite analítico define $K_{ii}$. Na esfera isolada, $(K+\operatorname{diag}c)a=v^0$. Raios escalam posições, larguras e correções; a exposição suavizada ajusta a diagonal na cavidade molecular. Isso não transforma o modelo em SWIG ou SMD; são formulações de referência distintas \cite{smd,qchem53}.
+\begin{table}[ht]\centering\small
+\begin{tabular}{lrrl}\toprule Perfil & Pontos/átomo & $\varepsilon$ & Distribuição\\\midrule Water (GC1)&200&78,4&Fibonacci\\ Water-GC2&590&78,4&Lebedev\\ Water-GC2-Tight&974&78,4&Lebedev\\\bottomrule\end{tabular}
+\caption{Perfis explícitos. A largura de exposição histórica é 0,25 bohr; raios H/O/Si = 1,20/1,52/2,10 Å.}\end{table}
+Para uma carga unitária deslocada até 80\% do raio de uma cavidade esférica de 3 bohr, o erro máximo entre três orientações foi 23,20 kcal/mol no GC1/200 e 0,91 no GC2/590. A grade GC2/974 produziu 1,24 kcal/mol: não existe garantia de melhora monotônica. O condutor escalado é uma aproximação ao dielétrico finito.
+\section{Contribuição não eletrostática}
+O SMD combina contribuição eletrostática com cavitação, dispersão e estrutura de solvente, parametrizadas com dados experimentais \cite{smd}. A interface experimental do ADTS usa uma cavidade SASA separada e coeficientes por elemento:
+\begin{equation}
+G_{\rm np}=\sum_i\gamma_{Z_i}A_i,\qquad \partial_R G_{\rm np}=\sum_i\gamma_{Z_i}\partial_R A_i.
+\end{equation}
+O gradiente isolado da área concordou com diferenças finitas em $1,05\times10^{-11}\Eh/\bohr$. Os coeficientes piloto ajustados para quatro neutros reduziram o MAE de 1,42 para 0,52 kcal/mol no treinamento; incluindo seis moléculas independentes, o MAE registrado foi 0,962 para 0,559. A amostra é pequena, usa HF/STO-3G e geometrias fixas. Formaldeído e etanol ilustram que nem todas as previsões melhoraram. Não existem coeficientes qualificados para silicatos aniônicos; SASA não é ativado por padrão.
+\section{Qualificação em silicatos}
+No monômero aniônico, com densidade fixa obtida em HF/STO-3G, o erro de rotação da contribuição explícita do solvente diminuiu de $8,31\times10^{-4}$ (GC1/200) para $7,92\times10^{-5}$ (GC2/590) e $4,96\times10^{-5}$ (GC2/974) $\Eh/\bohr$. A meta de $10^{-5}$ ainda não foi atingida. Para o monômero neutro, GC2/590 apresentou $1,71\times10^{-4}$. A derivada direcional a densidade fixa do ânion concordou em $2,58\times10^{-10}$; a invariância translacional foi $3,11\times10^{-15}$.
+
+Alterar o raio do Si de 2,10 para 2,47 Å deslocou a energia de polarização a densidade fixa em 2,60 kcal/mol no ânion e 2,74 no neutro. Não há justificativa para importar diretamente o raio do SMD. A base MNSOL integral não estava disponível na qualificação anterior; constantes de Henry e equilíbrio ácido-base são referências possíveis, mas exigem protocolo termodinâmico compatível.
+\note{GC1 continua o padrão reprodutível, GC2 é opt-in. A implementação básica está concluída; calibração de raios, contribuição não polar, invariância rotacional e validação física permanecem abertas. A etapa 4 não deve tratar esse ruído como curvatura física.}

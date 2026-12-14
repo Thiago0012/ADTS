@@ -1,0 +1,61 @@
+\documentclass[11pt,a4paper,oneside,openany]{book}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,tabularx,longtable,array,graphicx,xcolor,geometry,fancyhdr,hyperref,listings,tikz,microtype}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\geometry{left=25mm,right=25mm,top=26mm,bottom=25mm,headheight=15pt}
+\definecolor{navy}{HTML}{173247}\definecolor{teal}{HTML}{187A77}\definecolor{muted}{HTML}{526677}\definecolor{paper}{HTML}{F1F5F6}
+\hypersetup{colorlinks=true,linkcolor=navy,urlcolor=teal,citecolor=teal,pdftitle={ADTS - Manual científico e de referência - R22},pdfauthor={Projeto ADTS}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\sffamily\textcolor{muted}{ADTS / Manual científico}}\fancyhead[R]{\small\sffamily\textcolor{muted}{R22 | Etapas 1--4}}\fancyfoot[L]{\small\textcolor{muted}{Edição de desenvolvimento}}\fancyfoot[R]{\thepage}\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\chaptername}{Capítulo}\renewcommand{\contentsname}{Sumário}\renewcommand{\figurename}{Figura}\renewcommand{\tablename}{Tabela}\renewcommand{\bibname}{Referências}
+\newcommand{\Eh}{E_{\mathrm h}}\newcommand{\bohr}{a_0}\newcommand{\R}{\mathbf R}\newcommand{\note}[1]{\par\medskip\noindent\colorbox{paper}{\parbox{\dimexpr\linewidth-2\fboxsep}{\small\textbf{Nota de qualificação.} #1}}\par\medskip}
+\lstset{basicstyle=\small\ttfamily,backgroundcolor=\color{paper},frame=single,rulecolor=\color{paper},breaklines=true,columns=fullflexible,keepspaces=true,showstringspaces=false}
+\makeatletter
+\def\@makechapterhead#1{\vspace*{12pt}{\parindent\z@\raggedright\normalfont\ifnum\c@secnumdepth>\m@ne\if@mainmatter\large\sffamily\bfseries\color{teal}\@chapapp\space\thechapter\par\nobreak\vskip 9pt\fi\fi\interlinepenalty\@M\normalfont\huge\bfseries\color{navy}#1\par\nobreak\vskip 21pt}}
+\def\@makeschapterhead#1{\vspace*{12pt}{\parindent\z@\raggedright\normalfont\interlinepenalty\@M\huge\bfseries\color{navy}#1\par\nobreak\vskip 21pt}}
+\makeatother
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}\setlength{\emergencystretch}{2em}\renewcommand{\arraystretch}{1.18}
+\begin{document}
+\begin{titlepage}\pagecolor{navy}\color{white}\sffamily
+\vspace*{15mm}{\small\bfseries\textcolor{cyan!35!white}{QUÍMICA COMPUTACIONAL \quad / \quad DOCUMENTAÇÃO TÉCNICA}}\par\vspace{18mm}
+{\fontsize{65}{70}\selectfont\bfseries ADTS}\par
+{\Large Adaptive Transition State Search}\par\vspace{12mm}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \i in {0,...,15}{\draw[teal!55!white,opacity=.55,line width=.4pt] plot[domain=0:14,samples=90] (\x,{0.24*\i+0.7*sin(25*\x+10*\i)*exp(-((\i-7)/9)^2)-0.75*exp(-((\x-7)/2.4)^2)*cos(12*\i)});}
+\draw[orange!75!white,line width=1.5pt] (0.4,0.5) .. controls (2,0.6) and (3,3.4) .. (4.4,3.4) .. controls (5.4,3.4) and (5.7,1.6) .. (7,1.6) .. controls (8.6,1.6) and (9,3.7) .. (10.4,3.7) .. controls (11.5,3.7) and (12.4,.4) .. (13.6,.4);
+\foreach \p in {(0.4,0.5),(4.4,3.4),(7,1.6),(10.4,3.7),(13.6,.4)}\fill[orange!75!white] \p circle(2pt);
+\end{tikzpicture}\par\vspace{12mm}
+{\huge\bfseries Manual científico\\ e de referência}\par\vspace{5mm}
+{\Large Volume I -- Motor nativo e matemática molecular}\par\vspace{3mm}
+{\large Solvatação \textbullet{} SCF e DFT \textbullet{} Integrais e matemática molecular}\par\vfill
+\rule{\textwidth}{.5pt}\par\vspace{3mm}
+{\large R22 / v0.34 interna \quad | \quad 14 dezembro 2026}\par
+{\small Edição de desenvolvimento. Etapas 1--4; qualificação de produção pendente.}\par
+\end{titlepage}\nopagecolor\color{black}
+\frontmatter
+\chapter*{Sobre esta edição}\addcontentsline{toc}{chapter}{Sobre esta edição}
+Este manual consolida a arquitetura e os resultados arquivados do ADTS desde a R14 até a R22. A fonte é organizada em capítulos independentes para permitir expansão na etapa 5 e seguintes, sem reescrever os módulos já documentados. O público-alvo inclui desenvolvedores, pesquisadores de química computacional e usuários do motor nativo.
+
+O projeto objetiva descobrir, refinar e comparar múltiplos mecanismos reacionais entre estruturas moleculares de entrada. Essa finalidade ainda não foi demonstrada em uma execução completa da Rota C no protocolo de produção. As implementações existentes de otimização e busca não são equivalentes ao futuro ADTS-BFE.
+
+Os números deste volume são resultados registrados nas documentações e arquivos JSON das revisões, não novos experimentos executados para a edição do manual. Distinguimos regressão numérica, benchmark amostral, teste físico e meta de desenvolvimento. Uma comparação interna não certifica exatidão química externa.
+
+\textbf{Versionamento.} R15--R22 correspondem às versões internas 0.27--0.34. A futura versão pública 0.27, solicitada para depois da etapa 5, será uma decisão de lançamento separada; não altera a identificação dos artefatos já gerados. Não se publica uma release final nesta edição.
+
+\textbf{Unidades.} Coordenadas internas em bohr ($\bohr$), energia em hartree ($\Eh$), gradiente em $\Eh/\bohr$; coordenadas XYZ em ångström. A energia eletrônica de transferência não é, por si só, energia livre de hidratação.
+\tableofcontents
+\mainmatter
+\input{chapters/01-architecture}
+\input{chapters/02-solvation}
+\input{chapters/03-scf}
+\input{chapters/04-grid}
+\input{chapters/05-integrals}
+\input{chapters/06-gradients}
+\input{chapters/07-usage}
+\input{chapters/08-validation}
+\input{chapters/09-roadmap}
+\input{chapters/10-molecular-math}
+% Após a etapa 5, adicione \input{chapters/11-energy-models}.
+\backmatter
+\input{chapters/references}
+\end{document}
