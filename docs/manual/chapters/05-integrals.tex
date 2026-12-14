@@ -1,0 +1,22 @@
+\chapter{Integrais gaussianas e Cholesky}\label{ch:eri}
+\section{Integrais de repulsão eletrônica}
+As integrais de dois elétrons em uma base AO são
+\[(\mu\nu|\lambda\sigma)=\iint\frac{\chi_\mu(\mathbf r_1)\chi_\nu(\mathbf r_1)\chi_\lambda(\mathbf r_2)\chi_\sigma(\mathbf r_2)}{|\mathbf r_1-\mathbf r_2|}\,d\mathbf r_1d\mathbf r_2.\]
+A R19 prepara coeficientes de Hermite por par primitivo e usa convoluções:\[C_k=\sum_{i+j=k}(-1)^jE_iE'_j.\] Os auxiliares de Coulomb e funções de Boys são compartilhados entre as integrais e derivadas dos centros. A quarta derivada é obtida por invariância translacional. Não foram introduzidos novos cortes nem RI. O novo núcleo é destinado a AOs cartesianas s/p/d; operações de maior momento angular não são aqui qualificadas. Na amostra real da Rota C, 233 AOs e cinco colunas com adjuntos sintéticos, o núcleo bielectrônico passou de 35,77 a 3,80 s em uma thread (9,41 vezes), erro $3,90\times10^{-18}\Eh/\bohr$. O teste de quatro threads teve concorrência externa.
+\section{Decomposição de Cholesky}
+Organiza-se a matriz de ERIs $M$ por pares de AOs. Com fatores nas linhas, $M\approx L^TL$. O algoritmo incremental seleciona pivôs e constrói colunas sem armazenar toda a matriz. Para 233 AOs, há 27.261 pares e 87.564 pares primitivos na Rota C, uma matriz densa de 5,54 GiB, contra cerca de 0,68 GiB de fatores no rank 3339 registrado em R14. O limiar residual de referência é $10^{-9}$; ele não constitui limite direto do erro do gradiente total.
+
+As contrações de Coulomb e troca utilizam os fatores. R19 reutiliza $K^\alpha$ para $K^\beta$ apenas se $P^\alpha=P^\beta$ exatamente. Em uma amostra de 64 fatores sintéticos e 233 AOs, 164,12 ms passaram a 91,92 ms, sem diferença numérica; não se promete ganho para densidades de spin distintas.
+\begin{table}[ht]\centering\small\begin{tabular}{rrr}\toprule Tolerância &Rank&Erro máximo de gradiente\\\midrule $10^{-6}$&159&$2,83\times10^{-7}$\\$10^{-8}$&206&$3,00\times10^{-9}$\\$10^{-9}$&217&$1,50\times10^{-11}$\\$10^{-10}$&225&$2,20\times10^{-11}$\\\bottomrule\end{tabular}\caption{OH$^-$ HF/6-31+G(d,p)-6d, comparação com $10^{-11}$, em $\Eh/\bohr$. A não monotonicidade não justifica relaxar automaticamente a precisão.}\end{table}
+\section{Adjunto e projeção interna}
+Com pivôs $p$, $C=M[:,p]$ e $W=M[p,p]$, a representação é $\widetilde M=CW^{-1}C^T$. Para pivôs fixos:
+\begin{align}
+d\widetilde M={}&dC W^{-1}C^T+CW^{-1}dC^T\\&-CW^{-1}dW W^{-1}C^T.
+\end{align}
+A derivada é compatível com a literatura sobre Cholesky e ajuste de densidade \cite{aquilante}. R20 protege o adjunto triangular por estimativa de condicionamento recíproco (LAPACK TRCON, limite provisório $10^{-5}$), memória, finitude e resíduo relativo de resolução até $10^{-9}$. Em caso de falha, reconstrói o adjunto e usa o reverso de referência. Os pesos individuais podem diferir por uma componente antissimétrica que se cancela na matriz de integrais simétrica. A comparação correta é da derivada física, não dos pesos brutos.
+
+Em uma matriz sintética $n=700$, rank 400, a resolução triangular levou 31,13 ms contra 60,84 ms do reverso; erro direcional $5,46\times10^{-12}$. No OH$^-$ difuso e no silicato de base mínima, rcond de $3,09\times10^{-6}$ e $9,75\times10^{-7}$ exigiram o reverso. O método reverso permanece padrão; o ganho para rank 3339 não foi demonstrado.
+\section{Âncoras de pivôs e continuidade}
+O rank e os pivôs adaptativos podem mudar discretamente entre geometrias. A R20 permite uma lista fixa local. Recalcula-se integralmente a representação em cada geometria, verificando positividade dos pivôs e resíduo dentro de \texttt{chol\_tol}. Se falhar, o procedimento deve construir uma representação comum e repetir todos os pontos do stencil. Não reutiliza valores de ERIs de geometrias distintas. A âncora exportada corresponde ao último SCF convergido, não necessariamente ao último gradiente terminado.
+
+Em OH$^-$, cinco geometrias com rank 239 mantiveram resíduo máximo $3,00\times10^{-12}$; uma âncora de três pivôs foi rejeitada (resíduo 0,3136). Em estrutura real de 17 átomos, dois deslocamentos $\pm0,001$ bohr com rank 879 tiveram resíduos $9,93\times10^{-11}$ e $9,95\times10^{-11}$. Nestes últimos dois pontos foram calculados os fatores, não gradientes integrais. A continuidade global de um caminho não está demonstrada.

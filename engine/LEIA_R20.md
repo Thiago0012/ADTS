@@ -1,0 +1,2 @@
+# ADTS 0.32 R20-ERI
+Leia ADTS_ERI_R20.md e R20_validation/. Motor nativo HF/PBE/PBE0. R19 preservada; novas rotinas R20. Sem screening aproximado por padrão. `./adts --version`, `./adts eritest` (quatro threads disponíveis), `./adts input.inp --plan`. A atualização standalone cumulativa é distribuída separadamente. Execute em diretório novo; checkpoints anteriores incompatíveis. Não é certificação de produção da Rota C.

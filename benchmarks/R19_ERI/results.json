@@ -1,0 +1,507 @@
+{
+  "kernel": [
+    {
+      "test": "ERI column",
+      "pivot": -1,
+      "error": 2.220446049250313e-16
+    },
+    {
+      "test": "ERI column",
+      "pivot": 0,
+      "error": 1.1102230246251565e-16
+    },
+    {
+      "test": "ERI column",
+      "pivot": 37,
+      "error": 3.469446951953614e-18
+    },
+    {
+      "test": "ERI column",
+      "pivot": 902,
+      "error": 1.6653345369377348e-16
+    },
+    {
+      "test": "ERI gradient",
+      "error": 8.326672684688674e-17
+    },
+    {
+      "test": "gradient timing",
+      "threads": 1,
+      "legacy": 0.7688876639995215,
+      "new": 0.13932300399937958,
+      "speedup": 5.51874164300208
+    },
+    {
+      "test": "gradient timing",
+      "threads": 4,
+      "legacy": 0.6194094849997782,
+      "new": 0.11896602199976769,
+      "speedup": 5.206608362520416
+    }
+  ],
+  "integrated": [
+    {
+      "test": "molecular",
+      "elements": [
+        "H",
+        "H"
+      ],
+      "method": "hf",
+      "basis": "sto-3g",
+      "solvent": false,
+      "energy": -1.1167143251757685,
+      "energy_error": 0.0,
+      "gradient_error": 1.1102230246251565e-16,
+      "rank_old": 3,
+      "rank_new": 3,
+      "old_s": 24.959860355000274,
+      "new_s": 16.459270684999865,
+      "translation": 1.1102230246251565e-16
+    },
+    {
+      "test": "molecular_fd",
+      "elements": [
+        "H",
+        "H"
+      ],
+      "error": 1.853693547236579e-07,
+      "step": 0.001,
+      "pivots_same": true
+    },
+    {
+      "test": "molecular",
+      "elements": [
+        "O",
+        "H"
+      ],
+      "method": "pbe0",
+      "basis": "6-31+g(d,p)-6d",
+      "solvent": true,
+      "energy": -75.8533632558028,
+      "energy_error": 0.0,
+      "gradient_error": 1.2982670494210424e-14,
+      "rank_old": 217,
+      "rank_new": 217,
+      "old_s": 11.98519122000016,
+      "new_s": 0.829405602999941,
+      "translation": 1.394717674685353e-15
+    },
+    {
+      "test": "molecular_fd",
+      "elements": [
+        "O",
+        "H"
+      ],
+      "error": 2.5251459503418394e-07,
+      "step": 0.001,
+      "pivots_same": false
+    },
+    {
+      "test": "molecular",
+      "elements": [
+        "Si",
+        "H",
+        "H",
+        "H",
+        "H"
+      ],
+      "method": "hf",
+      "basis": "sto-3g",
+      "solvent": false,
+      "energy": -287.91116179405543,
+      "energy_error": 5.684341886080802e-14,
+      "gradient_error": 9.279920175396875e-15,
+      "rank_old": 84,
+      "rank_new": 84,
+      "old_s": 1.0861506410001311,
+      "new_s": 0.29127317599977687,
+      "translation": 9.50281520140095e-15
+    },
+    {
+      "test": "molecular_fd",
+      "elements": [
+        "Si",
+        "H",
+        "H",
+        "H",
+        "H"
+      ],
+      "error": 1.4549163575294788e-08,
+      "step": 0.001,
+      "pivots_same": false
+    }
+  ],
+  "adjoint": [
+    {
+      "n": 40,
+      "rank": 12,
+      "old": 0.00021016700065956684,
+      "new": 0.000602910000452539,
+      "speedup": 0.3485876839027671,
+      "error": 3.469446951953614e-18,
+      "fd_error": 3.9832720455379445e-14
+    },
+    {
+      "n": 40,
+      "rank": 40,
+      "old": 0.0004979120003554272,
+      "new": 0.00026093399992532795,
+      "speedup": 1.9081913453130512,
+      "error": 1.3877787807814457e-17,
+      "fd_error": 6.751543768501733e-15
+    },
+    {
+      "n": 900,
+      "rank": 100,
+      "old": 0.00578769599997031,
+      "new": 0.0032581579998804955,
+      "speedup": 1.7763705750864736,
+      "error": 1.734723475976807e-18,
+      "fd_error": 6.482332032264893e-13
+    }
+  ],
+  "benchmark": [
+    {
+      "test": "gradient_sample",
+      "basis": 233,
+      "pairs": 27261,
+      "pivots": [
+        0,
+        6815,
+        13630,
+        20445,
+        27260
+      ],
+      "error": 3.903127820947816e-18,
+      "translation": 6.713379852030243e-16,
+      "compile_included_s": 47.77159211199978
+    },
+    {
+      "test": "column_sample",
+      "error": 1.734723475976807e-18
+    },
+    {
+      "test": "gradient_timing",
+      "threads": 1,
+      "legacy_s": 35.77030351500025,
+      "new_s": 3.799639104999642,
+      "speedup": 9.414131849504592
+    },
+    {
+      "test": "column_timing",
+      "threads": 1,
+      "legacy_s": 0.10409028800040687,
+      "new_s": 0.057802720500603755,
+      "speedup": 1.8007852761760519
+    },
+    {
+      "test": "gradient_timing",
+      "threads": 4,
+      "legacy_s": 33.73361080099994,
+      "new_s": 4.009520821999558,
+      "speedup": 8.413377133723651
+    },
+    {
+      "test": "column_timing",
+      "threads": 4,
+      "legacy_s": 0.034757365999666945,
+      "new_s": 0.023340726999776962,
+      "speedup": 1.4891295373961178
+    },
+    {
+      "test": "JK_closed_shell",
+      "J_error": 0.0,
+      "K_error": 0.0
+    },
+    {
+      "test": "JK_closed",
+      "legacy_s": 0.16411924999920302,
+      "new_s": 0.09191642199948546,
+      "speedup": 1.7855269649216952
+    },
+    {
+      "test": "JK_open",
+      "legacy_s": 0.16448743199998717,
+      "new_s": 0.16718974300056288,
+      "speedup": 0.983836861328469
+    }
+  ],
+  "quality": [
+    {
+      "test": "dense_cholesky",
+      "pairs": 300,
+      "rank": 217,
+      "max_residual": 9.440953713246714e-10,
+      "tolerance": 1e-09,
+      "J_error": 9.82489645195983e-10,
+      "K_error": 6.264280205670048e-10,
+      "matrix_symmetry": 1.6653345369377348e-15
+    },
+    {
+      "test": "threshold_sweep",
+      "tol": 1e-06,
+      "rank": 159,
+      "energy_error": 8.727501494831813e-07,
+      "gradient_error": 2.8340024327278e-07
+    },
+    {
+      "test": "threshold_sweep",
+      "tol": 1e-08,
+      "rank": 206,
+      "energy_error": 1.512840697159845e-08,
+      "gradient_error": 2.999686721238959e-09
+    },
+    {
+      "test": "threshold_sweep",
+      "tol": 1e-09,
+      "rank": 217,
+      "energy_error": 2.7132784907735186e-10,
+      "gradient_error": 1.5015988452660167e-11
+    },
+    {
+      "test": "threshold_sweep",
+      "tol": 1e-10,
+      "rank": 225,
+      "energy_error": 1.325872744928347e-11,
+      "gradient_error": 2.2031265700661606e-11
+    },
+    {
+      "test": "directional_curvature",
+      "rows": [
+        {
+          "step_bohr": 0.001,
+          "gradient_directional_error_Eh_per_bohr": 8.803000454415955e-07,
+          "curvature_Eh_per_bohr2": 0.9526655122851875,
+          "curvature_energy_difference_Eh_per_bohr2": 1.971342265649767e-06,
+          "hv": [
+            [
+              0.07404179590644877,
+              0.039308187300246544,
+              0.6728058114329194
+            ],
+            [
+              -0.07404179590600468,
+              -0.039308187300496344,
+              -0.672805811445798
+            ]
+          ],
+          "hv_step_discrepancy_Eh_per_bohr2": null
+        },
+        {
+          "step_bohr": 0.0005,
+          "gradient_directional_error_Eh_per_bohr": 2.196160934497815e-07,
+          "curvature_Eh_per_bohr2": 0.9526624546118755,
+          "curvature_energy_difference_Eh_per_bohr2": 1.2159160445168737e-07,
+          "hv": [
+            [
+              0.07404158817436723,
+              0.039308225808831754,
+              0.6728036196230747
+            ],
+            [
+              -0.07404158817392315,
+              -0.03930822580849869,
+              -0.6728036196035347
+            ]
+          ],
+          "hv_step_discrepancy_Eh_per_bohr2": 3.1140767355963226e-06
+        }
+      ]
+    }
+  ],
+  "source_smoke": {
+    "version": "0.31",
+    "task": "engrad",
+    "status": "gradient_computed",
+    "warning": "Nuclear evidence on approximate PES only; no claim of global coverage, electronic stability or solvent convergence.",
+    "plan": {
+      "scf_mode": "adaptive",
+      "xc_cache": {
+        "points": 132750,
+        "bytes": 30798000,
+        "budget": 335544320,
+        "mode": "memory"
+      },
+      "atoms": 3,
+      "electrons": 10,
+      "orbitals": 7,
+      "pairs": 28,
+      "primitive_pairs": 252,
+      "surface_points": 600,
+      "grid_points": 132750,
+      "requested_memory_bytes": 1677721600,
+      "effective_memory_bytes": 1677721600,
+      "eri_work_bytes": 157032,
+      "gradient_work_upper_bound_bytes": 174056,
+      "gradient_tile": 16,
+      "solvation": {
+        "model": "ADTS-SOLV-GC1",
+        "profile": "water-gc1-2026.1",
+        "dielectric": 78.4,
+        "surface_n": 200,
+        "surface_scheme": "fibonacci",
+        "surface_width_bohr": 0.25,
+        "surface_gamma_Eh_per_bohr2": 0.0,
+        "exposure_floor": 1e-10,
+        "solver": "auto",
+        "solver_relative_tolerance": 1e-10,
+        "radii_angstrom": {
+          "H": 1.2,
+          "O": 1.52
+        },
+        "kernel": "r15-shared-hermite-parallel",
+        "nonpolar_calibrated": false,
+        "nonpolar_profile": null,
+        "gaussian_width_scale": 0.5,
+        "diagonal_normalization": "legacy-scalar",
+        "qualification": "GC1 reference; not production-calibrated"
+      },
+      "solvent_gradient_work_bytes": 159840,
+      "nonpolar_work_bytes": 0,
+      "solvent_potential_bytes": 134400,
+      "solvent_work_bytes": 18768000,
+      "xc_work_bytes": 1154016,
+      "ao_potential_work_bytes": 212656,
+      "rank_unknown": true,
+      "disk_factor_plus_adjoint_worst_case_bytes": 12544,
+      "free_disk_bytes": 29988540416
+    },
+    "E": -75.25484827486932,
+    "gradient": [
+      [
+        0.07598601917719183,
+        -1.9960698038416154e-05,
+        0.058799265642670774
+      ],
+      [
+        -0.013574360686305414,
+        -3.987421360425044e-06,
+        -0.060815008879648455
+      ],
+      [
+        -0.0624116584908893,
+        2.3948119398841317e-05,
+        0.0020157432369706527
+      ]
+    ],
+    "seconds": 40.97215207999943,
+    "peak_RSS_MiB": 498.4453125,
+    "new_evaluations": 1,
+    "reused": 0,
+    "scf_checkpoints": 1,
+    "gradient_checkpoints": 1,
+    "exit_code": 0
+  },
+  "scope": "Native Numba. 4 CPU quota; Rota C timings sampled 5 pivots, synthetic adjoints. 4-thread timings overlapped source smoke; not a controlled scaling experiment.",
+  "source_preservation": {
+    "old_python": 251,
+    "unchanged": 251,
+    "new_python": 15,
+    "changed": []
+  },
+  "standalone_smoke": {
+    "version": "0.31",
+    "task": "engrad",
+    "status": "gradient_computed",
+    "warning": "Nuclear evidence on approximate PES only; no claim of global coverage, electronic stability or solvent convergence.",
+    "plan": {
+      "scf_mode": "adaptive",
+      "xc_cache": null,
+      "atoms": 2,
+      "electrons": 2,
+      "orbitals": 2,
+      "pairs": 3,
+      "primitive_pairs": 27,
+      "surface_points": 0,
+      "grid_points": 0,
+      "requested_memory_bytes": 1677721600,
+      "effective_memory_bytes": 1677721600,
+      "eri_work_bytes": 14632,
+      "gradient_work_upper_bound_bytes": 17984,
+      "gradient_tile": 16,
+      "solvation": null,
+      "solvent_gradient_work_bytes": 0,
+      "nonpolar_work_bytes": 0,
+      "solvent_potential_bytes": 0,
+      "solvent_work_bytes": 0,
+      "xc_work_bytes": 0,
+      "ao_potential_work_bytes": 0,
+      "rank_unknown": true,
+      "disk_factor_plus_adjoint_worst_case_bytes": 144,
+      "free_disk_bytes": 29543333888
+    },
+    "E": -1.1167143251757676,
+    "gradient": [
+      [
+        0.0,
+        0.0,
+        -0.028454057162517032
+      ],
+      [
+        0.0,
+        0.0,
+        0.02845405716251681
+      ]
+    ],
+    "seconds": 26.574765887000467,
+    "peak_RSS_MiB": 393.67578125,
+    "new_evaluations": 1,
+    "reused": 0,
+    "scf_checkpoints": 1,
+    "gradient_checkpoints": 1,
+    "exit_code": 0
+  },
+  "rota_plan_local": {
+    "scf_mode": "adaptive",
+    "xc_cache": {
+      "points": 299880,
+      "bytes": 2238304320,
+      "budget": 396042567,
+      "mode": "stream"
+    },
+    "atoms": 17,
+    "electrons": 100,
+    "orbitals": 233,
+    "pairs": 27261,
+    "primitive_pairs": 87564,
+    "surface_points": 3400,
+    "grid_points": 299880,
+    "requested_memory_bytes": 100663296000,
+    "effective_memory_bytes": 1980212838,
+    "eri_work_bytes": 83128552,
+    "gradient_work_upper_bound_bytes": 191044832,
+    "gradient_tile": 64,
+    "solvation": {
+      "model": "ADTS-SOLV-GC1",
+      "profile": "water-gc1-2026.1",
+      "dielectric": 78.4,
+      "surface_n": 200,
+      "surface_scheme": "fibonacci",
+      "surface_width_bohr": 0.25,
+      "surface_gamma_Eh_per_bohr2": 0.0,
+      "exposure_floor": 1e-10,
+      "solver": "auto",
+      "solver_relative_tolerance": 1e-10,
+      "radii_angstrom": {
+        "H": 1.2,
+        "O": 1.52,
+        "Si": 2.1
+      },
+      "kernel": "r15-shared-hermite-parallel",
+      "nonpolar_calibrated": false,
+      "nonpolar_profile": null,
+      "gaussian_width_scale": 0.5,
+      "diagonal_normalization": "legacy-scalar",
+      "qualification": "GC1 reference; not production-calibrated"
+    },
+    "solvent_gradient_work_bytes": 49141920,
+    "nonpolar_work_bytes": 0,
+    "solvent_potential_bytes": 741499200,
+    "solvent_work_bytes": 90716800,
+    "xc_work_bytes": 60121056,
+    "ao_potential_work_bytes": 181430960,
+    "rank_unknown": true,
+    "disk_factor_plus_adjoint_worst_case_bytes": 11890593936,
+    "free_disk_bytes": 29543325696
+  }
+}

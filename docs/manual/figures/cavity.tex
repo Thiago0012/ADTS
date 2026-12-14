@@ -1,0 +1,9 @@
+\begin{figure}[ht]\centering
+\begin{tikzpicture}[scale=.82]
+\fill[teal!8] (0,0) circle (2.1);\draw[teal,dashed] (0,0) circle(2.1);
+\foreach \a in {0,15,...,345}{\fill[teal] (\a:2.1) circle(1.7pt);}
+\draw[line width=3pt,gray!75] (-.9,0)--(0,0)--(.9,0);\fill[orange!65!black] (-.9,0) circle(.28) node[white]{Si};\fill[red!65!black] (0,0) circle(.21) node[white]{O};\fill[orange!65!black] (.9,0) circle(.28) node[white]{Si};
+\draw[->,navy] (2.1,0)--(3.4,.7) node[right,font=\small]{cargas gaussianas};\node[font=\small,navy] at (0,-2.6){cavidade dielétrica};
+\end{tikzpicture}
+\caption{Esquema de uma cavidade com cargas induzidas. Não representa a geometria real nem a distribuição calculada.}
+\end{figure}

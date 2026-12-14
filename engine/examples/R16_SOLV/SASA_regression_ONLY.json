@@ -1,0 +1,1 @@
+{"schema":"ADTS-SOLV-SASA-1","id":"synthetic-regression-only","provenance":"Arbitrary coefficients used only to test code; NOT calibrated or suitable for chemistry","probe_angstrom":0.4,"width_bohr":0.25,"points":590,"radii_angstrom":{"H":1.2,"O":1.52},"gamma_kcal_mol_A2":{"H":0.05,"O":-0.04}}

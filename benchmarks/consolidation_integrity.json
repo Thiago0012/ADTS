@@ -1,0 +1,38 @@
+{
+  "archives": {
+    "ADTS_Motor_Integrado_v0.27_R15_SOLV.zip": {
+      "sha256": "6c4b2349f9fab95c8aa95368247f65c62da4d3b4fbff6bd7bb25bb40db635cb4",
+      "regular_files": 1624,
+      "crc_ok": true
+    },
+    "ADTS_Motor_Integrado_v0.28_R16_SOLV.zip": {
+      "sha256": "98518e36726701f5447137b2dbe63788067184c132c4a15ece98af7184cfe8c0",
+      "regular_files": 1661,
+      "crc_ok": true
+    },
+    "ADTS_Motor_Integrado_v0.29_R17_SCF.zip": {
+      "sha256": "e6bea9983faad1247a9bed2d141c0ed323785e532794e50c558dce019d658f76",
+      "regular_files": 1709,
+      "crc_ok": true
+    },
+    "ADTS_Motor_Integrado_v0.30_R18_SCF.zip": {
+      "sha256": "14c61281b574baa968aee63dd8f865c06b27348cda04133abcf860f2cdf261d0",
+      "regular_files": 1757,
+      "crc_ok": true
+    },
+    "ADTS_Motor_Integrado_v0.31_R19_ERI.zip": {
+      "sha256": "7873c1989d8b8abd6c30696be5df6d0114fdb77dd8e2dda141f8913ac6db4314",
+      "regular_files": 1787,
+      "crc_ok": true
+    },
+    "ADTS_Motor_Integrado_v0.32_R20_ERI.zip": {
+      "sha256": "1dbc7d26a1111fa9d5ea7cfd52e3ab604d1a132601a0e6673e2b3845fa4c6fbd",
+      "regular_files": 1828,
+      "crc_ok": true
+    }
+  },
+  "R14_python_preserved": 186,
+  "R20_python_count": 280,
+  "new_python": 94,
+  "scope": "CRC, source byte preservation; no new scientific benchmark"
+}

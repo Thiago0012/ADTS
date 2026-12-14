@@ -1,0 +1,622 @@
+{
+  "modes": [
+    {
+      "test": "HF singlet",
+      "energy_error": 0.0,
+      "old_iter": 2,
+      "adaptive_iter": 2,
+      "legacy_iter": 2,
+      "S2": 1.5543122344752192e-15,
+      "residual": 1.3887261964482585e-16
+    },
+    {
+      "test": "rejected geometry seed",
+      "status": "PASS"
+    },
+    {
+      "test": "PBE unrestricted doublet",
+      "energy_error": 2.842170943040401e-14,
+      "old_iter": 12,
+      "adaptive_iter": 12,
+      "legacy_iter": 12,
+      "S2": 0.7508361765047855,
+      "residual": 1.0542566240739421e-10
+    },
+    {
+      "test": "PBE0 GC2",
+      "energy_error": 2.842170943040401e-14,
+      "old_iter": 9,
+      "adaptive_iter": 9,
+      "legacy_iter": 9,
+      "S2": 1.7763568394002505e-15,
+      "residual": 1.3933537429387221e-09
+    }
+  ],
+  "gradient": [
+    {
+      "dx": 0.0,
+      "energy_error": 0.0,
+      "gradient_error": 9.71445146547012e-16,
+      "old_iterations": 8,
+      "new_iterations": 8,
+      "residual": 4.708366207949494e-09,
+      "control": {
+        "mode": "adaptive",
+        "guess": "core",
+        "projection_min": null,
+        "cold_fallback": false,
+        "diis_resets": 0,
+        "energy_tol": 1e-10,
+        "residual_tol": 1e-08,
+        "orbital_gaps_Eh": [
+          0.5277359729700857,
+          0.5277359729700857
+        ],
+        "timings": {
+          "jk_s": 0.0018849400000817695,
+          "xc_s": 2.627333586999953,
+          "solvent_s": 0.011465276999899743,
+          "fock_calls": 8
+        },
+        "grid_cache": {
+          "points": 3840,
+          "bytes": 768000,
+          "budget": 214748364,
+          "mode": "memory",
+          "accelerated": true,
+          "builds": 1,
+          "hits": 7,
+          "prepare_s": 2.5861218880000365,
+          "compute_s": 2.627309129999901
+        }
+      }
+    },
+    {
+      "dx": 0.02,
+      "energy_error": 1.4210854715202004e-14,
+      "gradient_error": 2.014896394696153e-09,
+      "old_iterations": 8,
+      "new_iterations": 6,
+      "residual": 9.378181193878132e-11,
+      "control": {
+        "mode": "adaptive",
+        "guess": "projected",
+        "projection_min": 0.9999504399412058,
+        "cold_fallback": false,
+        "diis_resets": 0,
+        "energy_tol": 1e-10,
+        "residual_tol": 1e-08,
+        "orbital_gaps_Eh": [
+          0.5178607885659553,
+          0.5178607885659553
+        ],
+        "timings": {
+          "jk_s": 0.0014181880000592173,
+          "xc_s": 0.03878661899994995,
+          "solvent_s": 0.008252757999912319,
+          "fock_calls": 6
+        },
+        "grid_cache": {
+          "points": 3840,
+          "bytes": 768000,
+          "budget": 214748364,
+          "mode": "memory",
+          "accelerated": true,
+          "builds": 1,
+          "hits": 5,
+          "prepare_s": 0.0009978340000316166,
+          "compute_s": 0.03877048600003263
+        }
+      }
+    }
+  ],
+  "interface": [
+    {
+      "parser": "PASS",
+      "projection_trace": 1.0000000000000002,
+      "projection_min": 0.9996117574316957,
+      "legacy_compatibility": "PASS",
+      "memory_fallback": "PASS"
+    }
+  ],
+  "gradient_final": [
+    {
+      "dx": 0.0,
+      "energy_error": 0.0,
+      "gradient_error": 9.159339953157541e-16,
+      "old_iterations": 8,
+      "new_iterations": 8,
+      "residual": 4.708366207949494e-09,
+      "control": {
+        "mode": "adaptive",
+        "guess": "core",
+        "projection_min": null,
+        "cold_fallback": false,
+        "diis_resets": 0,
+        "energy_tol": 1e-10,
+        "residual_tol": 1e-08,
+        "orbital_gaps_Eh": [
+          0.5277359729700857,
+          0.5277359729700857
+        ],
+        "aufbau_density_update_norm": 1.3959949092832749e-08,
+        "delta_energy_Eh": -5.968558980384842e-13,
+        "timings": {
+          "jk_s": 0.0019087269998863121,
+          "xc_s": 2.304716706000022,
+          "solvent_s": 0.013714033999917774,
+          "fock_calls": 8
+        },
+        "grid_cache": {
+          "points": 3840,
+          "bytes": 768000,
+          "budget": 214748364,
+          "mode": "memory",
+          "accelerated": true,
+          "builds": 1,
+          "hits": 7,
+          "prepare_s": 2.2636159139999563,
+          "compute_s": 2.304696394999951
+        }
+      }
+    },
+    {
+      "dx": 0.02,
+      "energy_error": 1.4210854715202004e-14,
+      "gradient_error": 2.014896401635047e-09,
+      "old_iterations": 8,
+      "new_iterations": 6,
+      "residual": 9.378181193878132e-11,
+      "control": {
+        "mode": "adaptive",
+        "guess": "projected",
+        "projection_min": 0.9999504399412058,
+        "cold_fallback": false,
+        "diis_resets": 0,
+        "energy_tol": 1e-10,
+        "residual_tol": 1e-08,
+        "orbital_gaps_Eh": [
+          0.5178607885659553,
+          0.5178607885659553
+        ],
+        "aufbau_density_update_norm": 2.0552778902030754e-10,
+        "delta_energy_Eh": -1.9895196601282805e-13,
+        "timings": {
+          "jk_s": 0.001709427000037067,
+          "xc_s": 0.036958049999839204,
+          "solvent_s": 0.012255279999976665,
+          "fock_calls": 6
+        },
+        "grid_cache": {
+          "points": 3840,
+          "bytes": 768000,
+          "budget": 214748364,
+          "mode": "memory",
+          "accelerated": true,
+          "builds": 1,
+          "hits": 5,
+          "prepare_s": 0.001996349000023656,
+          "compute_s": 0.03694130199994561
+        }
+      }
+    }
+  ],
+  "rotation": [
+    {
+      "grid": [
+        30,
+        12,
+        24
+      ],
+      "E": -74.32847221343727,
+      "rotation_energy_error": 2.8497523203441233e-06,
+      "rotation_gradient_error": 0.000175941902652685
+    },
+    {
+      "grid": [
+        45,
+        14,
+        28
+      ],
+      "E": -74.32853367784944,
+      "rotation_energy_error": 2.9838194564035803e-06,
+      "rotation_gradient_error": 3.0202606058724046e-05,
+      "grid_energy_difference": 6.146441216969833e-05,
+      "grid_gradient_difference": 0.0001825408946030671
+    },
+    {
+      "grid": [
+        60,
+        20,
+        40
+      ],
+      "E": -74.32853483889203,
+      "rotation_energy_error": 5.536582392551281e-07,
+      "rotation_gradient_error": 8.832216168680462e-06,
+      "grid_energy_difference": 1.1610425900698829e-06,
+      "grid_gradient_difference": 6.140792136805073e-05
+    }
+  ],
+  "grid": [
+    {
+      "test": "SiO diffuse d",
+      "n": 42,
+      "block_max_abs": [
+        1.1641532182693481e-10,
+        1.7763568394002505e-15,
+        1.1368683772161603e-13
+      ],
+      "energy_error": 0.0,
+      "potential_error": 5.551115123125783e-17,
+      "grid_electron_error": 0.0,
+      "cache": {
+        "points": 3072,
+        "bytes": 4153344,
+        "budget": 214748364,
+        "mode": "memory",
+        "accelerated": true,
+        "builds": 1,
+        "hits": 1,
+        "prepare_s": 0.0024774220000267633,
+        "compute_s": 0.014791639999998552
+      },
+      "stream": {
+        "points": 3072,
+        "bytes": 4153344,
+        "budget": 214748364,
+        "mode": "stream",
+        "accelerated": true,
+        "builds": 1,
+        "hits": 0,
+        "prepare_s": 0.0,
+        "compute_s": 0.012242630999992343
+      }
+    },
+    {
+      "test": "spin XC",
+      "energy_error": 0.0,
+      "potential_error": 3.3306690738754696e-16
+    },
+    {
+      "test": "233 AO synthetic geometry; 2048 points; warm JIT",
+      "n": 233,
+      "times": {
+        "reference": [
+          0.46257889800000385,
+          0.4535006039999985,
+          0.4765788010000165
+        ],
+        "optimized_1": [
+          0.02118550000000141,
+          0.0277604139999994,
+          0.026822602000038387
+        ],
+        "optimized_4": [
+          0.012775252000039927,
+          0.00870749099999557,
+          0.009289072000001397
+        ]
+      },
+      "cache_plan": {
+        "points": 299880,
+        "bytes": 2238304320,
+        "budget": 4294967296,
+        "mode": "memory"
+      }
+    }
+  ],
+  "scf": [
+    {
+      "dx": 0.0,
+      "E_old": -75.25434049600418,
+      "E_new": -75.25434049600422,
+      "old_iter": 9,
+      "new_iter": 9,
+      "old_time": 16.676637347999986,
+      "new_time": 2.8495074179999733,
+      "control": {
+        "mode": "adaptive",
+        "guess": "core",
+        "projection_min": null,
+        "cold_fallback": false,
+        "diis_resets": 0,
+        "energy_tol": 1e-10,
+        "residual_tol": 1e-08,
+        "orbital_gaps_Eh": [
+          0.5501704745816413,
+          0.5501704745816413
+        ],
+        "timings": {
+          "jk_s": 0.0028722409998636067,
+          "xc_s": 2.7707211929999858,
+          "solvent_s": 0.029226417000018046,
+          "fock_calls": 9
+        },
+        "grid_cache": {
+          "points": 12000,
+          "bytes": 2784000,
+          "budget": 429496729,
+          "mode": "memory",
+          "accelerated": true,
+          "builds": 1,
+          "hits": 8,
+          "prepare_s": 2.6049404770000137,
+          "compute_s": 2.7706759020001073
+        }
+      }
+    },
+    {
+      "dx": 0.02,
+      "E_old": -75.2550949959196,
+      "E_new": -75.2550949959196,
+      "old_iter": 9,
+      "new_iter": 7,
+      "old_time": 0.926108806000002,
+      "new_time": 0.36951444400000355,
+      "control": {
+        "mode": "adaptive",
+        "guess": "projected",
+        "projection_min": 0.9999621871092949,
+        "cold_fallback": false,
+        "diis_resets": 0,
+        "energy_tol": 1e-10,
+        "residual_tol": 1e-08,
+        "orbital_gaps_Eh": [
+          0.5449416191857246,
+          0.5449416191857246
+        ],
+        "timings": {
+          "jk_s": 0.002135246999955598,
+          "xc_s": 0.11044981199995618,
+          "solvent_s": 0.019282873999998174,
+          "fock_calls": 7
+        },
+        "grid_cache": {
+          "points": 12000,
+          "bytes": 2784000,
+          "budget": 429496729,
+          "mode": "memory",
+          "accelerated": true,
+          "builds": 1,
+          "hits": 6,
+          "prepare_s": 0.0024080590000039592,
+          "compute_s": 0.11043194599994877
+        }
+      }
+    },
+    {
+      "dx": 0.05,
+      "E_old": -75.25585798929541,
+      "E_new": -75.25585798929536,
+      "old_iter": 9,
+      "new_iter": 7,
+      "old_time": 0.8746260719999555,
+      "new_time": 0.18499658799998997,
+      "control": {
+        "mode": "adaptive",
+        "guess": "projected",
+        "projection_min": 0.9999140994751382,
+        "cold_fallback": false,
+        "diis_resets": 0,
+        "energy_tol": 1e-10,
+        "residual_tol": 1e-08,
+        "orbital_gaps_Eh": [
+          0.5366346129233746,
+          0.5366346129233746
+        ],
+        "timings": {
+          "jk_s": 0.0022916339999596858,
+          "xc_s": 0.11840942599991422,
+          "solvent_s": 0.01957487900006072,
+          "fock_calls": 7
+        },
+        "grid_cache": {
+          "points": 12000,
+          "bytes": 2784000,
+          "budget": 429496729,
+          "mode": "memory",
+          "accelerated": true,
+          "builds": 1,
+          "hits": 6,
+          "prepare_s": 0.0024422190000450428,
+          "compute_s": 0.11838650300001063
+        }
+      }
+    }
+  ],
+  "xc_gradient": [
+    {
+      "spin": false,
+      "AO_errors": [
+        3.552713678800501e-15,
+        4.440892098500626e-15,
+        5.684341886080802e-14
+      ],
+      "XC_energy_error": 0.0,
+      "XC_gradient_error": 6.938893903907228e-18
+    },
+    {
+      "spin": true,
+      "AO_errors": [
+        3.552713678800501e-15,
+        4.440892098500626e-15,
+        5.684341886080802e-14
+      ],
+      "XC_energy_error": 1.1102230246251565e-16,
+      "XC_gradient_error": 6.938893903907228e-18
+    },
+    {
+      "test": "AO Hessians only; 233 AO; 128 points",
+      "times": {
+        "reference": [
+          0.13318803800001433,
+          0.12360693100004028,
+          0.116742424999984
+        ],
+        "optimized_1": [
+          0.004773478000004161,
+          0.01422349900002473,
+          0.0014011499999924126
+        ],
+        "optimized_4": [
+          0.0008942960000126732,
+          0.00047653799998670365,
+          0.0004952060000391612
+        ]
+      }
+    }
+  ],
+  "source_preservation": {
+    "previous_python_files": 212,
+    "byte_identical": 212,
+    "new_python_files": 18,
+    "changed": []
+  },
+  "exit_codes": {
+    "xc_gradient": 0,
+    "modes": 0,
+    "interface": 0,
+    "gradient_final": 0,
+    "rotation": 0,
+    "plan": 0,
+    "gradient": 0,
+    "scf": 0,
+    "grid": 0
+  },
+  "standalone_summary": {
+    "version": "0.29",
+    "task": "engrad",
+    "status": "gradient_computed",
+    "warning": "Nuclear evidence on approximate PES only; no claim of global coverage, electronic stability or solvent convergence.",
+    "plan": {
+      "scf_mode": "adaptive",
+      "xc_cache": {
+        "points": 5760,
+        "bytes": 1336320,
+        "budget": 335544320,
+        "mode": "memory"
+      },
+      "atoms": 3,
+      "electrons": 10,
+      "orbitals": 7,
+      "pairs": 28,
+      "primitive_pairs": 252,
+      "surface_points": 600,
+      "grid_points": 5760,
+      "requested_memory_bytes": 1677721600,
+      "effective_memory_bytes": 1677721600,
+      "eri_work_bytes": 79520,
+      "gradient_work_upper_bound_bytes": 54208,
+      "gradient_tile": 16,
+      "solvation": {
+        "model": "ADTS-SOLV-GC1",
+        "profile": "water-gc1-2026.1",
+        "dielectric": 78.4,
+        "surface_n": 200,
+        "surface_scheme": "fibonacci",
+        "surface_width_bohr": 0.25,
+        "surface_gamma_Eh_per_bohr2": 0.0,
+        "exposure_floor": 1e-10,
+        "solver": "auto",
+        "solver_relative_tolerance": 1e-10,
+        "radii_angstrom": {
+          "H": 1.2,
+          "O": 1.52
+        },
+        "kernel": "r15-shared-hermite-parallel",
+        "nonpolar_calibrated": false,
+        "nonpolar_profile": null,
+        "gaussian_width_scale": 0.5,
+        "diagonal_normalization": "legacy-scalar",
+        "qualification": "GC1 reference; not production-calibrated"
+      },
+      "solvent_gradient_work_bytes": 159840,
+      "nonpolar_work_bytes": 0,
+      "solvent_potential_bytes": 134400,
+      "solvent_work_bytes": 18768000,
+      "xc_work_bytes": 1154016,
+      "ao_potential_work_bytes": 212656,
+      "rank_unknown": true,
+      "disk_factor_plus_adjoint_worst_case_bytes": 12544,
+      "free_disk_bytes": 30952734720
+    },
+    "E": -75.25246509980741,
+    "gradient": [
+      [
+        -1.910675408632671e-05,
+        0.09392942686613215,
+        -1.6422786966278503e-05
+      ],
+      [
+        -0.03778990972172736,
+        -0.04697806661935404,
+        1.0166646600829214e-05
+      ],
+      [
+        0.03780901647580998,
+        -0.046951360246770456,
+        6.25614036548782e-06
+      ]
+    ],
+    "seconds": 36.648591852000095,
+    "peak_RSS_MiB": 482.1328125,
+    "new_evaluations": 1,
+    "reused": 0,
+    "scf_checkpoints": 1,
+    "gradient_checkpoints": 1,
+    "exit_code": 0
+  },
+  "rota_c_plan_local": {
+    "scf_mode": "adaptive",
+    "xc_cache": {
+      "points": 299880,
+      "bytes": 2238304320,
+      "budget": 415727616,
+      "mode": "stream"
+    },
+    "atoms": 17,
+    "electrons": 100,
+    "orbitals": 233,
+    "pairs": 27261,
+    "primitive_pairs": 87564,
+    "surface_points": 3400,
+    "grid_points": 299880,
+    "requested_memory_bytes": 100663296000,
+    "effective_memory_bytes": 2078638080,
+    "eri_work_bytes": 78053120,
+    "gradient_work_upper_bound_bytes": 148842264,
+    "gradient_tile": 64,
+    "solvation": {
+      "model": "ADTS-SOLV-GC1",
+      "profile": "water-gc1-2026.1",
+      "dielectric": 78.4,
+      "surface_n": 200,
+      "surface_scheme": "fibonacci",
+      "surface_width_bohr": 0.25,
+      "surface_gamma_Eh_per_bohr2": 0.0,
+      "exposure_floor": 1e-10,
+      "solver": "auto",
+      "solver_relative_tolerance": 1e-10,
+      "radii_angstrom": {
+        "H": 1.2,
+        "O": 1.52,
+        "Si": 2.1
+      },
+      "kernel": "r15-shared-hermite-parallel",
+      "nonpolar_calibrated": false,
+      "nonpolar_profile": null,
+      "gaussian_width_scale": 0.5,
+      "diagonal_normalization": "legacy-scalar",
+      "qualification": "GC1 reference; not production-calibrated"
+    },
+    "solvent_gradient_work_bytes": 49089696,
+    "nonpolar_work_bytes": 0,
+    "solvent_potential_bytes": 741499200,
+    "solvent_work_bytes": 48937600,
+    "xc_work_bytes": 43089888,
+    "ao_potential_work_bytes": 97923760,
+    "rank_unknown": true,
+    "disk_factor_plus_adjoint_worst_case_bytes": 11890593936,
+    "free_disk_bytes": 30952640512
+  }
+}

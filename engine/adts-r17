@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+set -euo pipefail
+ROOT="$(cd "$(dirname "$(readlink -f "$0")")" && pwd)"
+PYTHON="${ADTS_PYTHON:-python3}"
+if [[ -z "${ADTS_PYTHON:-}" ]]; then
+ if [[ -f "$ROOT/.adts-python" ]]; then
+  IFS= read -r PYTHON < "$ROOT/.adts-python"
+  [[ -x "$PYTHON" ]] || { echo 'ADTS: Python configurado nao existe; execute instalar.sh novamente.' >&2; exit 2; }
+ elif [[ -x "$ROOT/.venv/bin/python" ]]; then PYTHON="$ROOT/.venv/bin/python"; fi
+fi
+if [[ "${1:-}" == "scftest" ]]; then shift; exec "$PYTHON" -u "$ROOT/R12/test_scf_r17.py" "$@"; fi
+if [[ "${1:-}" == "solvtest" ]]; then shift; exec "$PYTHON" -u "$ROOT/R12/test_solv_r16.py" "$@"; fi
+if [[ "${1:-}" == "doctor" ]]; then shift; exec "$PYTHON" -u "$ROOT/R12/doctor_r17.py" "$@"; fi
+exec "$PYTHON" -u "$ROOT/R12/run_r17.py" "$@"

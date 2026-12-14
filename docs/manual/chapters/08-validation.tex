@@ -1,0 +1,21 @@
+\chapter{Evidências, limites e plano de qualificação}\label{ch:validation}
+\section{Histórico rastreável}
+\begin{table}[ht]\centering\small
+\begin{tabularx}{\linewidth}{llXr}\toprule Revisão&Versão interna&Intervenção principal&Arquivos Python cumulativos\\\midrule R14&0.26&Referência eletrônica e distribuição&186\\R15&0.27&GC1 paralelo, Water&196\\R16&0.28&GC2, SASA experimental&212\\R17&0.29&Cache DFT e projeção orbital&230\\R18&0.30&Região de confiança, estabilidade, Lebedev&251\\R19&0.31&Hermite, ERI e gradientes&266\\R20&0.32&Simetria, scheduling, screening e âncoras&280\\\bottomrule\end{tabularx}\caption{Contagem dos arquivos Python históricos nos pacotes. Os seis ZIPs foram verificados por CRC nesta consolidação; 186 fontes R14 coincidem com R20 byte a byte.}\end{table}
+\section{Regressões de energia e gradiente}
+\begin{longtable}{p{.45\linewidth}p{.23\linewidth}p{.24\linewidth}}\toprule Teste & Resultado máximo & Escopo \\\midrule\endhead
+R15 campo GC1 antigo/novo & $8,44\times10^{-15}$ & derivada isolada, Eh/bohr\\
+R16 GC2/FD & $3,79\times10^{-8}$ & densidade sintética, Eh/bohr\\
+R16 Si--O difuso/d/FD & $9,39\times10^{-9}$ & derivada isolada, Eh/bohr\\
+R17 H$_2$O PBE0 E & $4,3\times10^{-14}$ & regressão, Eh\\
+R17 OH$^-$ gradiente total & $2,02\times10^{-9}$ & regressão, Eh/bohr\\
+R18 XC Si--O & $1,04\times10^{-17}$ & densidade sintética, Eh/bohr\\
+R19 gradiente OH$^-$ PBE0/difuso/água & $1,30\times10^{-14}$ & regressão R18, Eh/bohr\\
+R20 gradiente OH$^-$ mesmo protocolo & $7,99\times10^{-15}$ & regressão R19, Eh/bohr\\
+R20 gradiente silicato 17 átomos & $1,08\times10^{-12}$ & HF/STO-3G gasoso, Eh/bohr\\\bottomrule\end{longtable}
+O teste integral de 17 átomos comparou R19 e R20 em uma geometria interpolada próxima ao TS arquivado (não TS revalidado), 65 AOs, 100 elétrons, carga $-1$, rank 739, 25 ciclos SCF. Energia em ambas: $-1166,0097335963742\Eh$. Foram eliminadas 272.691 duplicações; os tempos brutos 94,14 e 64,57 s incluem compilação/preparação distintas. Não constituem uma medida controlada de aceleração. Não confundir com a Rota C completa com 233 AOs.
+\section{Referência NPAD e protocolo de comparação}
+A R14 registrou 11.675,46 s para a primeira avaliação real PBE0/6-31+G(d,p)-6d em água, com 32 threads. O SCF consumiu cerca de 3.387 s, gradiente bielectrônico 3.084 s, XC 1.045 s e gradiente de solvente 3.275 s; demais operações aproximadamente 884 s. A soma de ganhos amostrais das revisões não prevê o tempo atual. Um benchmark deve controlar hardware, JIT, threads BLAS/Numba, grade, solvente, geometria, tolerâncias, cache, scratch e memória. Compare energia, gradiente, convergência, chamadas Fock, resíduo, pico de RSS e tempos por fase. Para medir memória orbital, use uma sequência de geometrias idêntica nas revisões comparadas.
+\section{Critérios antes de produção}
+\begin{tabularx}{\linewidth}{p{.40\linewidth}X}\toprule Módulo & Estado e critério pendente\\\midrule Solvatação&Qualificação física parcial; calibração e ruído angular em silicatos.\\SCF&Implementação principal concluída; verificar raízes em múltiplos estados reativos, protocolo completo e escala.\\DFT&Lebedev testada em casos selecionados; convergência angular e radial do gradiente total.\\ERI&Regressões e âncoras locais aprovadas; escala 8/16/32, maior rank, precisão em caminhos reais.\\Motor molecular&Etapa 4 ainda não desenvolvida nesta sequência.\\BFE&Hipótese de pesquisa; não é método validado.\\\bottomrule\end{tabularx}
+\note{Não há certificação independente de exatidão química por ORCA/PySCF nem execução integral PBE0/233 AOs/água da R20 na Rota C. A meta de $10^{-5}\Eh/\bohr$ para ruído angular é uma escolha preliminar do projeto, não uma tolerância universal.}

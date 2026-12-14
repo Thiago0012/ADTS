@@ -1,0 +1,1 @@
+ADTS v0.30 R18-SCF — candidato de desenvolvimento. Execute ./adts --version, consulte ADTS_SCF_R18.md. O executável adts-r17 preserva o lançador anterior. R18_validation contém evidências e limites. Não é versão de produção para TS, nem certificação de GC2.

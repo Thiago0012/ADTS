@@ -1,0 +1,141 @@
+{
+  "protocol": "HF/STO-3G fixed approximate UFF geometries, GC2/590, epsilon=78.4, no thermal/relaxation corrections; all values kcal/mol, equal-concentration convention assumed",
+  "elements": [
+    "C",
+    "H",
+    "O"
+  ],
+  "records": [
+    {
+      "id": "water",
+      "split": "train",
+      "reference": "MNSOL 2012 manual, H2O",
+      "experimental_kcal_mol": -6.31,
+      "gas_E": -74.96500286368432,
+      "solution_E": -74.97417315658079,
+      "electrostatic_transfer_kcal_mol": -5.754445671890299,
+      "area_by_element_A2": {
+        "C": 0.0,
+        "H": 30.20994214011279,
+        "O": 25.988211537560485
+      }
+    },
+    {
+      "id": "methane",
+      "split": "train",
+      "reference": "FreeSolv mobley_9055303",
+      "experimental_kcal_mol": 2.0,
+      "gas_E": -39.72460096908908,
+      "solution_E": -39.725130967824875,
+      "electrostatic_transfer_kcal_mol": -0.33257922791810407,
+      "area_by_element_A2": {
+        "C": 17.80564874272103,
+        "H": 53.07168553068969,
+        "O": 0.0
+      }
+    },
+    {
+      "id": "ethane",
+      "split": "train",
+      "reference": "FreeSolv mobley_2008055",
+      "experimental_kcal_mol": 1.83,
+      "gas_E": -78.30251203793279,
+      "solution_E": -78.30311658945935,
+      "electrostatic_transfer_kcal_mol": -0.37936181044008727,
+      "area_by_element_A2": {
+        "C": 19.893993659277058,
+        "H": 77.98370855688005,
+        "O": 0.0
+      }
+    },
+    {
+      "id": "methanol",
+      "split": "train",
+      "reference": "FreeSolv mobley_1636752",
+      "experimental_kcal_mol": -5.1,
+      "gas_E": -113.54646826305117,
+      "solution_E": -113.55365425975855,
+      "electrostatic_transfer_kcal_mol": -4.509281014012337,
+      "area_by_element_A2": {
+        "C": 11.395725834862718,
+        "H": 53.30246028603993,
+        "O": 19.901757599432873
+      }
+    },
+    {
+      "id": "formaldehyde",
+      "split": "test",
+      "reference": "FreeSolv mobley_2146331",
+      "experimental_kcal_mol": -2.75,
+      "gas_E": -112.3527978989832,
+      "solution_E": -112.3574047574676,
+      "electrostatic_transfer_kcal_mol": -2.8908473443432348,
+      "area_by_element_A2": {
+        "C": 21.025038004638088,
+        "H": 25.892525920322107,
+        "O": 26.916581746420093
+      }
+    }
+  ],
+  "fit": {
+    "coefficients_kcal_mol_A2": {
+      "C": 0.02210781671009212,
+      "H": 0.024595822840818463,
+      "O": -0.07150004899913365
+    },
+    "condition": 30.139262821598248,
+    "train": {
+      "n": 4,
+      "baseline_mae": 1.4220535881138885,
+      "corrected_mae": 0.5180945962663829,
+      "corrected_rmse": 0.5635886884755071,
+      "corrected_bias": -0.078484963358321
+    },
+    "test": {
+      "n": 1,
+      "baseline_mae": 0.14084734434323476,
+      "corrected_mae": 0.9637185911346555,
+      "corrected_rmse": 0.9637185911346555,
+      "corrected_bias": -0.9637185911346555
+    },
+    "rows": [
+      {
+        "id": "water",
+        "split": "train",
+        "experimental": -6.31,
+        "baseline": -5.754445671890299,
+        "prediction": -6.869565685316134
+      },
+      {
+        "id": "methane",
+        "split": "train",
+        "experimental": 2.0,
+        "baseline": -0.33257922791810407,
+        "prediction": 1.3664065660667268
+      },
+      {
+        "id": "ethane",
+        "split": "train",
+        "experimental": 1.83,
+        "baseline": -0.37936181044008727,
+        "prediction": 1.9785244351459852
+      },
+      {
+        "id": "methanol",
+        "split": "train",
+        "experimental": -5.1,
+        "baseline": -4.509281014012337,
+        "prediction": -4.369305169329861
+      },
+      {
+        "id": "formaldehyde",
+        "split": "test",
+        "experimental": -2.75,
+        "baseline": -2.8908473443432348,
+        "prediction": -3.7137185911346555
+      }
+    ],
+    "status": "exploratory; not a released parameter set"
+  },
+  "completion": "partial pilot: first 5 of 7 systems completed; dimethyl ether and ethanol not completed, not included"
+}

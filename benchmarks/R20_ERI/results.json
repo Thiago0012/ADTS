@@ -1,0 +1,271 @@
+{
+  "tests": [
+    {
+      "test": "partition",
+      "error": 1.0333801956502464e-19,
+      "bound": 0.0,
+      "skipped": 0,
+      "entries": 3612,
+      "structural_zeros": 742,
+      "zero_weights": 0,
+      "tasks": 500,
+      "lanes": 32,
+      "estimated_lane_ratio": 1.0020087678875758
+    },
+    {
+      "test": "screen",
+      "budget": 1e-09,
+      "error": 6.0501485049161666e-12,
+      "bound": 3.3829810033207127e-10,
+      "skipped": 1817,
+      "entries": 3612,
+      "structural_zeros": 371,
+      "zero_weights": 0,
+      "tasks": 459,
+      "lanes": 32,
+      "estimated_lane_ratio": 1.0011948147508196
+    },
+    {
+      "test": "screen",
+      "budget": 1e-07,
+      "error": 2.3846145617175824e-09,
+      "bound": 7.529357478289605e-08,
+      "skipped": 1846,
+      "entries": 3612,
+      "structural_zeros": 370,
+      "zero_weights": 0,
+      "tasks": 459,
+      "lanes": 32,
+      "estimated_lane_ratio": 1.0006981802108605
+    },
+    {
+      "test": "screen",
+      "budget": 1e-05,
+      "error": 1.0188960288576375e-07,
+      "bound": 9.738335584879252e-06,
+      "skipped": 2020,
+      "entries": 3612,
+      "structural_zeros": 359,
+      "zero_weights": 0,
+      "tasks": 449,
+      "lanes": 32,
+      "estimated_lane_ratio": 1.0020179913132425
+    },
+    {
+      "test": "quartet_bounds",
+      "samples": 200,
+      "status": "PASS"
+    },
+    {
+      "test": "integrated_reverse",
+      "energy_error": 0.0,
+      "gradient_error": 7.993605777301127e-15,
+      "control": {
+        "adjoint": {
+          "requested": "reverse",
+          "used": "reverse",
+          "rcond": null,
+          "solve_residual": null,
+          "fallback": null,
+          "symmetric_duplicates_removed": 23436
+        },
+        "screen_budget_Eh_per_bohr": 0.0,
+        "screen_bound_Eh_per_bohr": 0.0,
+        "screened_entries": 0,
+        "total_entries": 65100,
+        "exact_zero_weights": 23436,
+        "structural_zeros": 16249,
+        "estimated_max_lane_ratio": 1.003781200987246,
+        "screen_scope": "two-electron derivative only, exact-arithmetic bound; not total gradient error"
+      }
+    },
+    {
+      "test": "integrated_screened",
+      "energy_error": 0.0,
+      "gradient_error": 7.152056724635258e-13,
+      "control": {
+        "adjoint": {
+          "requested": "inner",
+          "used": "reverse",
+          "rcond": 3.0883399163928243e-06,
+          "solve_residual": null,
+          "fallback": "triangular reciprocal condition below 1e-5",
+          "symmetric_duplicates_removed": 23436
+        },
+        "screen_budget_Eh_per_bohr": 1e-08,
+        "screen_bound_Eh_per_bohr": 1.178049621694089e-10,
+        "screened_entries": 3,
+        "total_entries": 65100,
+        "exact_zero_weights": 23436,
+        "structural_zeros": 16249,
+        "estimated_max_lane_ratio": 1.003781200987246,
+        "screen_scope": "two-electron derivative only, exact-arithmetic bound; not total gradient error"
+      }
+    },
+    {
+      "test": "anchor",
+      "rank": 239,
+      "rcond": 2.5886422070036637e-07
+    },
+    {
+      "test": "fixed_stencil",
+      "rank": 239,
+      "max_residual": 2.998101818010272e-12,
+      "fd_error": 7.955034141311768e-07,
+      "fd_half_error": 1.979582896390053e-07,
+      "hv_difference": 2.579719098005917e-06
+    },
+    {
+      "test": "inadequate_anchor",
+      "status": "REJECTED",
+      "reason": "Cholesky residual 3.136e-01 exceeds 1.000e-09; fixed-pivot stencil must be recomputed with a common adequate representation"
+    }
+  ],
+  "benchmark": [
+    {
+      "test": "real_geometry_single_pivot",
+      "threads": 1,
+      "old_s": 0.10992059700038226,
+      "new_s": 0.11218942600135051,
+      "speedup": 0.979776801773271,
+      "error": 8.68539643180679e-23,
+      "bound": 0.0,
+      "skipped": 0,
+      "entries": 27261,
+      "structural_zeros": 0,
+      "zero_weights": 0,
+      "tasks": 128,
+      "lanes": 32,
+      "estimated_lane_ratio": 1.0005697128826259
+    },
+    {
+      "test": "real_geometry_single_pivot",
+      "threads": 2,
+      "old_s": 0.11243311400176026,
+      "new_s": 0.06124132400145754,
+      "speedup": 1.8359027312845875,
+      "error": 8.68539643180679e-23,
+      "bound": 0.0,
+      "skipped": 0,
+      "entries": 27261,
+      "structural_zeros": 0,
+      "zero_weights": 0,
+      "tasks": 128,
+      "lanes": 32,
+      "estimated_lane_ratio": 1.0005697128826259
+    },
+    {
+      "test": "real_geometry_single_pivot",
+      "threads": 4,
+      "old_s": 0.11212549000083527,
+      "new_s": 0.040491353000106756,
+      "speedup": 2.7691218419038663,
+      "error": 8.68539643180679e-23,
+      "bound": 0.0,
+      "skipped": 0,
+      "entries": 27261,
+      "structural_zeros": 0,
+      "zero_weights": 0,
+      "tasks": 128,
+      "lanes": 32,
+      "estimated_lane_ratio": 1.0005697128826259
+    },
+    {
+      "test": "inner_actual_H2",
+      "energy": -1.1167143251757685,
+      "control": {
+        "adjoint": {
+          "requested": "inner",
+          "used": "inner",
+          "rcond": 0.029013140132064377,
+          "solve_residual": 1.2614493494437097e-16,
+          "fallback": null,
+          "symmetric_duplicates_removed": 3
+        },
+        "screen_budget_Eh_per_bohr": 0.0,
+        "screen_bound_Eh_per_bohr": 0.0,
+        "screened_entries": 0,
+        "total_entries": 9,
+        "exact_zero_weights": 3,
+        "structural_zeros": 2,
+        "estimated_max_lane_ratio": 8.0,
+        "screen_scope": "two-electron derivative only, exact-arithmetic bound; not total gradient error"
+      }
+    },
+    {
+      "test": "inner_synthetic_rank400",
+      "rank": 400,
+      "rcond": 0.027811129348576994,
+      "old_s": 0.06084223099969677,
+      "new_s": 0.031130188999668462,
+      "solve_residual": 1.5062483300097344e-15,
+      "canonical_error": 6.106226635438361e-16,
+      "fd_error": 5.4561424822630045e-12
+    }
+  ],
+  "real": [
+    {
+      "test": "R19_real_full",
+      "E": -1166.0097335963742,
+      "rank": 739,
+      "residual": 9.959622740571525e-10,
+      "iterations": 25,
+      "gradient_norm": 0.12273246705910074,
+      "elapsed": 94.14221200700013
+    },
+    {
+      "test": "R20_real_full",
+      "E": -1166.0097335963742,
+      "rank": 739,
+      "residual": 9.959622740571525e-10,
+      "iterations": 25,
+      "gradient_norm": 0.12273246705884312,
+      "energy_error": 0.0,
+      "gradient_error": 1.0755840662568517e-12,
+      "control": {
+        "adjoint": {
+          "requested": "auto",
+          "used": "reverse",
+          "rcond": 9.747122568870364e-07,
+          "solve_residual": null,
+          "fallback": "triangular reciprocal condition below 1e-5",
+          "symmetric_duplicates_removed": 272691
+        },
+        "screen_budget_Eh_per_bohr": 0.0,
+        "screen_bound_Eh_per_bohr": 0.0,
+        "screened_entries": 0,
+        "total_entries": 1585155,
+        "exact_zero_weights": 272691,
+        "structural_zeros": 3025,
+        "estimated_max_lane_ratio": 1.0015095099124485,
+        "screen_scope": "two-electron derivative only, exact-arithmetic bound; not total gradient error"
+      },
+      "elapsed": 64.57371348699962
+    },
+    {
+      "test": "real_fixed_anchor",
+      "step": -0.001,
+      "rank": 879,
+      "residual": 9.932302108285062e-11
+    },
+    {
+      "test": "real_fixed_anchor",
+      "step": 0.001,
+      "rank": 879,
+      "residual": 9.946928186979128e-11
+    }
+  ],
+  "source_preservation": {
+    "previous_python_files": 266,
+    "identical": 266,
+    "differences": [],
+    "new_python": 14
+  },
+  "scope": "Measured local tests; not NPAD or complete PBE0/233 AO Rota C. Default no additional approximate screening.",
+  "integration": {
+    "source_anchor_SP": "PASS",
+    "source_fixed_ENGRAD": "PASS",
+    "final_standalone_fixed_ENGRAD": "PASS",
+    "anchor_file_preserved": true
+  }
+}

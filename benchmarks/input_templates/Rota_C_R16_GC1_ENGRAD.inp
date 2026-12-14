@@ -1,0 +1,17 @@
+! PBE0 6-31+G(d,p)-6d ENGRAD ADTS-SOLV(Water)
+%pal
+ nprocs 32
+end
+%maxcore 3000
+%resources
+ block 128
+ budget 1
+end
+%scf
+ chol_tol 1e-9
+ maxiter 250
+end
+%grid
+ grid 45,14,28
+end
+* xyzfile -1 1 RC.xyz

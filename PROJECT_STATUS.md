@@ -1,13 +1,14 @@
-# Status — 2026-12-12
+# Project status — R20 consolidation
 
-## Established
-- R14 includes organized human-readable output, structured event logs, individual reaction-mechanism exports and resource checks. The original standalone archive was installed successfully by the user at NPAD.
-- Development reports describe H2 HF/STO-3G SP/ENGRAD/OPT/FREQ, NH3 inversion saddle refinement (one imaginary mode), H2O PBE0 with ADTS solvation regression, and synthetic-network export tests. These are historical results, not a fresh independent audit.
-- Real NPAD RC test: first E = -1184.7252407353726 Eh; norm = 0.007886282438321339 Eh/bohr; 23 SCF iterations; first complete ENGRAD 11675.46 s. Notebook R13: E = -1184.7252407353851 Eh; norm = 0.007886282437143673 Eh/bohr; 11164.70 s.
-- Latest partial NPAD log: five electronic evaluations, four complete gradients, fifth solvent gradient started at 54447.87 s. Still optimizing RC, no complete RC/PC network or characterized TS.
+The original R14 baseline remains available, with its NPAD results archived in `benchmarks/npad_rc_partial_2026-12-12.csv`. Its first real RC evaluation required 11,675.46 s; no complete reaction search was demonstrated. The present branch consolidates R15–R20, preserving all 186 R14 Python sources and adding 94 Python sources/scripts (280 total). CRC and byte-preservation checks were repeated for consolidation; historical scientific tests are archived results, not new execution.
 
-## Open
-- R15 performance: profile Fock, XC, solvent gradient, two-electron gradient and disk-backed Cholesky; control BLAS/OpenMP nesting; benchmark on same node with 4/8/16/32 threads, memory/I/O measured. Reuse prior SCF density with basis/geometry checks and fallback.
-- Validate full gradient components vs finite differences and independent reference with consistent basis, grid and solvent definitions. Do not equate ADTS solvent with SMD.
-- Checkpoint recovery during expensive evaluations, complete network validation, true IRC vs approximate branches, visualizer compatibility, standalone reproducibility and license audit.
-- BFE is a research hypothesis. Benchmark on known analytic PES before changing production search.
+| Stage | State | Remaining qualification |
+|---|---|---|
+| 1. ADTS-SOLV | R15–R16 implemented | Angular errors in silicates, nonpolar/radius calibration, full physical validation. GC1 remains Water default; GC2 is opt-in. |
+| 2. SCF and DFT | R17–R18 main development complete | Full diffuse-basis solvated reactive sequences, root tracking/stability, scaling, global gradient quadrature. |
+| 3. ERI and gradient | R19–R20 main development complete | Full 233-AO NPAD benchmarks, higher rank and pivots along paths; screening efficiency not demonstrated. |
+| 4. Molecular mathematics | Next | Optimizers, curvature and validated IRC. |
+| 5. Energy models | Planned | Functional/dispersion development and independent tests. |
+| 6–8. BFE, integration, NPAD | Planned | Multiple paths under matched budget, validation and release. |
+
+R20 passes regression in a real 17-atom geometry at HF/STO-3G gas phase (65 AOs); this is not production PBE0/233-AO in water. Isolated kernel speedups are not whole-job speedups. No independent ORCA/PySCF validation has been performed for the cumulative revision. Source publication does not imply readiness for production. See `docs/manual` and `benchmarks/R*/results.json` for scope and numbers.

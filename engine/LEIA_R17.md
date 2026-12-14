@@ -1,0 +1,2 @@
+# ADTS v0.29 R17-SCF
+Development candidate; preserves R16 source. Read ADTS_SCF_R17.md. `./adts --version`, `./adts input.inp --plan`, `./adts scftest`. `adts-r16` is retained for reference. Use fresh calculation directories. `TightSCF` activates adaptive SCF without changing R16 precision. No external quantum engine required. R16 Water/GC2 status unchanged. See R17_validation/ for actual local tests and limitations; full NPAD and Rota C validation pending.

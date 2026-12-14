@@ -1,0 +1,103 @@
+{
+  "status": "NOT_QUALIFIED_FOR_PRODUCTION",
+  "gates": [
+    {
+      "gate": "H3SiO4- solvent directional FD",
+      "value": 2.5763451788618497e-10,
+      "target": 1e-06,
+      "status": "PASS"
+    },
+    {
+      "gate": "H3SiO4- translation",
+      "value": 3.112093915902392e-15,
+      "target": 1e-08,
+      "status": "PASS"
+    },
+    {
+      "gate": "H3SiO4- surface residual",
+      "value": 3.567775960867115e-14,
+      "target": 1e-10,
+      "status": "PASS"
+    },
+    {
+      "gate": "H3SiO4- rotation 590",
+      "value": 7.916740851826977e-05,
+      "target": 1e-05,
+      "status": "FAIL"
+    },
+    {
+      "gate": "H3SiO4- rotation 974",
+      "value": 4.956959730483381e-05,
+      "target": 1e-05,
+      "status": "FAIL"
+    },
+    {
+      "gate": "H3SiO4- gradient 590->974",
+      "value": 3.4012143969806494e-05,
+      "target": 1e-05,
+      "status": "FAIL"
+    },
+    {
+      "gate": "H4SiO4 solvent directional FD",
+      "value": 2.1265809425907722e-11,
+      "target": 1e-06,
+      "status": "PASS"
+    },
+    {
+      "gate": "H4SiO4 translation",
+      "value": 1.3053794156725473e-15,
+      "target": 1e-08,
+      "status": "PASS"
+    },
+    {
+      "gate": "H4SiO4 surface residual",
+      "value": 2.202109876213229e-14,
+      "target": 1e-10,
+      "status": "PASS"
+    },
+    {
+      "gate": "H4SiO4 rotation 590",
+      "value": 0.00017104275469945326,
+      "target": 1e-05,
+      "status": "FAIL"
+    },
+    {
+      "gate": "H4SiO4 gradient 590->974",
+      "value": null,
+      "target": 1e-05,
+      "status": "NOT_TESTED"
+    },
+    {
+      "gate": "Si/O diffuse Cartesian d solvent-only FD (synthetic density)",
+      "value": 3.103161427819856e-08,
+      "target": 1e-06,
+      "status": "PASS"
+    },
+    {
+      "gate": "neutral holdout pilot MAE",
+      "value": 0.4785884061364721,
+      "target": 1.0,
+      "status": "PILOT_ONLY"
+    },
+    {
+      "gate": "independent calibration on Si-containing and charged species",
+      "value": null,
+      "target": "representative train/holdout; matched standard states",
+      "status": "NOT_TESTED"
+    },
+    {
+      "gate": "full PBE0/diffuse Rota C and path continuity / NPAD",
+      "value": null,
+      "target": "actual path, gradients, and timing",
+      "status": "NOT_TESTED"
+    }
+  ],
+  "cycle": {
+    "gas_E": -67.70928702328841,
+    "solution_E": -31.42439966202925,
+    "delta_electronic_transfer": 36.284887361259166,
+    "experimental_approx_deltaG_pure_water": -6.139111558540932,
+    "experimental_approx_deltaG_water_1M": -8.517047519041462
+  },
+  "notes": "Targets are proposed project tolerances. Fixed density derivative tests are not total molecular gradients. Pilot MAE cannot qualify physical model. Electronic reaction cycle cannot be compared quantitatively to experimental Gibbs energy without thermal, geometry, basis and standard-state consistency."
+}
