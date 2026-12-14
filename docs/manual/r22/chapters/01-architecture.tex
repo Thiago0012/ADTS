@@ -1,0 +1,29 @@
+\chapter{Arquitetura e contrato científico}\label{ch:architecture}
+\section{Objeto do ADTS}
+O ADTS (Adaptive Transition State Search) combina um motor eletrônico nativo com operações geométricas e uma camada de exploração reacional. A contribuição científica pretendida é uma busca adaptativa de múltiplos mecanismos com reutilização de informações entre frentes. A simples ligação entre reagente e produto já é objeto de métodos como growing string, NEB e Dimer \cite{peters,henkelman}; a originalidade do BFE ainda precisa ser demonstrada.
+
+Para uma configuração nuclear $\R$, a superfície eletrônica adiabática aproximada é $V(\R)=E_{\rm SCF}(\R)$, incluindo repulsão nuclear e, quando solicitado, o campo de reação. A solução eletrônica precisa permanecer coerente com o estado de interesse. Um mínimo local satisfaz $g=\nabla V=0$ e Hessiana positiva no espaço interno; uma sela de primeira ordem possui exatamente uma curvatura negativa nesse espaço. Modos externos devem ser tratados de forma apropriada, distinguindo moléculas lineares e não lineares. Uma frequência imaginária não garante a conexão reacional pretendida: é necessária verificação dos extremos.
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[node distance=6mm, every node/.style={font=\small\sffamily}, layer/.style={draw=navy,rounded corners,fill=paper,text width=12cm,align=center,minimum height=13mm},>=Latex]
+\node[layer] (a) {\textbf{Interface ADTS} / input, recursos, relatório, checkpoint};
+\node[layer,below=of a] (b) {\textbf{Exploração reacional}\quad BFE, diversidade, memória PES, rede de mecanismos (planejado)};
+\node[layer,below=of b] (c) {\textbf{Motor matemático molecular}\quad R22: otimização, curvatura, selas, conectividade};
+\node[layer,below=of c] (d) {\textbf{Oráculo eletrônico}\quad energia, gradiente, identidade do protocolo, diagnósticos};
+\node[layer,below=of d] (e) {\textbf{SCF e quadratura DFT (R18)}\quad orbitais, DIIS, região de confiança, XC};
+\node[layer,below=of e] (f) {\textbf{Integrais e gradientes (R20)}\quad gaussianas, ERI, Cholesky, adjunto};
+\node[layer,below=of f] (g) {\textbf{ADTS-SOLV (R16)}\quad campo de reação, cavidade, potencial e derivada};
+\foreach \x/\y in {a/b,b/c,c/d,d/e,e/f,e/g}{\draw[<->,teal,thick] (\x.south) -- (\y.north);}
+\end{tikzpicture}
+\caption{Camadas funcionais; as setas representam dependências conceituais. Solvatação também participa diretamente do SCF e do gradiente.}
+\end{figure}
+\section{Motor eletrônico e separação de responsabilidades}
+A R22 mantém o motor eletrônico R20 com HF, PBE e PBE0, bases gaussianas cartesianas e o motor próprio. ORCA, Gaussian, PySCF e xTB são referências possíveis para comparação, não backends obrigatórios. Para DFT com fração de troca exata $a_x$ e densidades $P^\sigma$:
+\begin{align}
+E=&E_{\mathrm{nuc}}+\mathrm{Tr}(Ph)+\tfrac12\mathrm{Tr}(PJ) \\
+ &-\tfrac{a_x}{2}\sum_\sigma\mathrm{Tr}(P^\sigma K^\sigma)+E_{\mathrm{xc,semi}}+E_{\mathrm{solv}},\quad P=P^\alpha+P^\beta.
+\end{align}
+Aqui $h$ é a parte de um elétron. HF corresponde a troca exata integral sem XC semilocal, PBE a troca e correlação semilocais, PBE0 a 25\% de troca exata com o restante PBE. O termo de solvatação deve contribuir coerentemente para energia, Fock e derivada nuclear. Não há correção D3 implementada por estas revisões.
+
+\section{Identidade e reprodutibilidade}
+O protocolo inclui método, base e convenção angular, carga, multiplicidade, grade, solvente, limiares e identidade do código. Orbitais iniciais podem ser transportados apenas entre protocolos compatíveis; uma energia convergida não pode ser reutilizada como energia de outra geometria. Checkpoints de revisões distintas não são intercambiáveis. Os módulos antigos continuam disponíveis como referência de regressão. A distribuição fonte não inclui automaticamente o runtime privado da distribuição Standalone.

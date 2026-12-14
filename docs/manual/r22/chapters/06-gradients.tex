@@ -1,0 +1,22 @@
+\chapter{Gradientes analíticos e controle de erro}\label{ch:grad}
+\section{Decomposição do gradiente}
+O gradiente molecular é a derivada da energia autoconsistente:
+\[g=g_{\rm 1e+Pulay+nuc}+g_{\rm 2e}+g_{\rm XC}+g_{\rm solv}.\]
+Termos individuais podem ser grandes e se cancelar. R19 registra normas das contribuições, resíduo e rank de Cholesky, força resultante e torque sem projetar artificialmente os erros para zero. No teste PBE0/STO-3G da água com GridLebedev e GC1, norma da soma dos gradientes $7,60\times10^{-15}\Eh/\bohr$; torque residual y $2,10\times10^{-4}\Eh$. A grade e a cavidade podem gerar ruído angular mesmo quando a translação está bem controlada.
+\section{Screening derivativo com orçamento}
+A desigualdade de Cauchy--Schwarz na métrica de Coulomb fornece
+\[ |(ab|cd)|\leq\sqrt{(ab|ab)(cd|cd)},\quad |(\partial_R ab|cd)|\leq\sqrt{(\partial_R ab|\partial_R ab)(cd|cd)}.\]
+A R20 constrói limites superiores dos termos diferenciados e acumula o erro estimado ponderado pelo adjunto $U_k$, por componente cartesiana:
+\[\sum_{k\in\mathrm{omitidos}} |U_k|B_k\leq\epsilon_{\rm screen}.\]
+O controle vale para a contribuição bielectrônica em aritmética exata sob os limites adotados; não constitui certificado intervalar de ponto flutuante nem limite da energia, gradiente total ou Hessiana. O orçamento é experimental e zero por padrão. Na amostra Si--O, 1.817 de 3.612 entradas foram omitidas com orçamento $10^{-9}$, erro $6,05\times10^{-12}\Eh/\bohr$. Já no OH$^-$ autoconsistente, a versão final omitiu apenas três entradas adicionais após simetrização com orçamento $10^{-8}$. Não há ganho geral demonstrado. Não usar screening adicional para certificar selas.
+\section{Simetria e paralelismo}
+A igualdade $\partial_R M_{ij}=\partial_R M_{ji}$ permite somar os pesos correspondentes do adjunto e eliminar duplicações. A R20 divide uma coluna em até 128 intervalos e estima o custo por pares primitivos, graus de Hermite e máscara de trabalho. Tarefas são distribuídas em 32 lanes; acumuladores privados evitam condições de corrida. A ordem global de tiles pode variar com o número de threads. Não se promete identidade bit a bit entre todas as configurações. Quartetos de centro único são invariantes à translação e já eram omitidos na R19.
+\begin{figure}[ht]\centering
+\begin{tikzpicture}[x=1cm,y=.7cm,font=\small]
+\foreach \i/\v/\w in {1/0.10992/0.11219,2/0.11243/0.06124,4/0.11213/0.04049}{\pgfmathsetmacro{\y}{-2*\i/2-\i/4}\node[anchor=east] at (0,\y+.2){\i\ thread(s)};\fill[muted!70] (0,\y+.25) rectangle ({\v*85},\y+.55);\fill[teal] (0,\y-.1) rectangle ({\w*85},\y+.2);\node[anchor=west] at ({\v*85},\y+.4){\pgfmathprintnumber[fixed,precision=3]{\v} s};\node[anchor=west] at ({\w*85},\y+.05){\pgfmathprintnumber[fixed,precision=3]{\w} s};}
+\fill[muted!70] (0,0) rectangle(.4,.25) node[right,anchor=west,xshift=4mm]{R19};\fill[teal] (3,0) rectangle(3.4,.25) node[right,anchor=west,xshift=4mm]{R20};
+\end{tikzpicture}\caption{Benchmark de uma coluna na geometria real de 233 AOs, adjuntos sintéticos, JIT aquecido. Ganho de 2,77 vezes em quatro threads; não representa ENGRAD total.}\end{figure}
+\section{Curvatura e preparação para a etapa 4}
+Para direção normalizada $v$, o produto Hessiana-vetor pode ser estimado por
+\[H(R)v\approx\frac{g(R+hv)-g(R-hv)}{2h}.\]
+Se cada gradiente tem erro máximo em norma $\epsilon_g$, a amplificação pode atingir $\epsilon_g/h$, além do erro de truncamento $O(h^2)$ quando há suavidade suficiente. O módulo \texttt{derivative\_audit\_r19.py} compara $h$ e $h/2$; a R20 fornece âncoras fixas para o stencil. Em OH$^-$, diferença máxima dos produtos de $2,58\times10^{-6}\Eh/\bohr^2$ no stencil ancorado, e erro direcional E/g $1,98\times10^{-7}\Eh/\bohr$. Não é Hessiana completa nem prova do índice de sela. Para aplicações futuras, combine convergência eletrônica, controle de raiz, grade/solvente fixos e verificação de curvaturas. Dimer e gradiente reduzido motivam o uso seletivo de primeiras e segundas derivadas \cite{henkelman,quapp}.

@@ -1,0 +1,65 @@
+\chapter{Motor matemático molecular}\label{ch:math}
+\section{Contrato entre o oráculo e o algoritmo nuclear}
+As revisões R21 e R22 trabalham sobre a energia e o gradiente analítico do motor R20. A etapa 4 não altera a função de energia. O objetivo local é satisfazer $\nabla E(\R)=0$ e, para uma sela de primeira ordem, identificar exatamente uma curvatura nuclear negativa fora dos movimentos externos. Estabilidade eletrônica, continuidade do protocolo e qualidade do solvente devem ser verificadas separadamente.
+\begin{figure}[h!]
+\centering
+\begin{tikzpicture}[node distance=5mm, every node/.style={font=\small},box/.style={draw=teal,rounded corners=2pt,fill=paper,minimum width=12cm,text width=11.5cm,align=center,inner sep=6pt}]
+\node[box] (a) {\textbf{Oráculo R20} \quad energia, gradiente, identidade do protocolo};
+\node[box,below=of a] (b) {\textbf{R22 -- modelo local} \quad métrica interna, curvatura, região de confiança, memória};
+\node[box,below=of b] (c) {\textbf{Avaliação real} \quad aceitar ou rejeitar o passo; recartografar quando necessário};
+\node[box,below=of c] (d) {\textbf{Classificação independente} \quad duas Hessianas, índice, frequências};
+\node[box,below=of d] (e) {\textbf{Conectividade} \quad ramos descendentes e rede observada};
+\foreach \u/\v in {a/b,b/c,c/d,d/e}{\draw[-{Stealth},teal,thick] (\u)--(\v);}
+\end{tikzpicture}
+\caption{Separação entre proposta geométrica e verificação científica. Nenhuma previsão substituta certifica uma sela.}
+\end{figure}
+\section{Coordenadas reduzidas e métrica redundante}
+A carta local é $\R=\R_0+Qq$, com $Q=M^{-1/2}V$ e $Q^TMQ=I$. A base $V$ remove movimentos externos em coordenadas ponderadas por massas, segundo o posto numérico. O gradiente reduzido é $Q^Tg$. A R22 usa distâncias, cossenos de ângulos e componentes de torsões regularizadas:
+\begin{equation} B_{ij}=\frac{\partial s_i}{\partial q_j},\qquad P=0,06I+B^TWB.\end{equation}
+$W$ possui pesos geométricos positivos baseados em contatos. $P$ é uma métrica heurística, não a Hessiana física. A construção se inspira em coordenadas redundantes e precondicionadores positivos \cite{bakken,mones}; não é uma implementação integral da transformação inversa de Wilson. O piso mantém positividade em geometrias lineares, nas quais derivadas angulares podem perder posto. Para sistemas acima de 32 átomos o conjunto de pares do precondicionador usa uma união de vizinhos e árvore geradora mínima. Não altera integrais, densidade ou energia.
+
+A recartografia ocorre em limite local de $1,2\,a_0\sqrt{u}$ ou convergência apenas projetada, se houver progresso e orçamento. Quando os subespaços são compatíveis, o modelo anterior é transportado por $T=Q_{\rm old}^TMQ_{\rm new}$, $H_{\rm new}\approx T^TH_{\rm old}T$, com regularização espectral; para selas, uma nova sondagem de curvatura é realizada. Teste sintético de ligação: duas cartas, um transporte, 12 avaliações e gradiente nulo. Em cinco geometrias arquivadas de silicato, $B$ apresentou posto 45, erro direcional máximo $1,75\times10^{-10}$ e discrepância rotacional da métrica $5,93\times10^{-16}$. Esses resultados são geométricos, sem caracterização quântica nova.
+\section{Busca e classificação}
+O modelo quadrático $m(p)=E+g^Tp+\tfrac12p^THp$, sujeito a $\|p\|\le\Delta$, guia passos aceitos por avaliação real. Para mínimos, BFGS amortecido e redução energética; para selas, seguimento de modo negativo, atualizações de Bofill e múltiplas secantes, com reconstrução de subespaço quando necessária. A ação de Hessiana é estimada por
+\begin{equation} Hv\approx\frac{g(q+hv)-g(q-hv)}{2h}.\end{equation}
+A R21 evita certificação automática de estruturas não estacionárias, salvo solicitação FREQ explícita. Na R22, uma primeira Hessiana completa pode indicar excesso de direções negativas. Uma checagem independente do subespaço negativo com $h/2$ permite rejeitar preliminarmente um candidato, sem lhe atribuir índice final. Para aprovação são exigidas duas matrizes completas; se o espectro permanecer ambíguo, uma terceira é calculada. O limiar de engenharia inclui diferença entre matrizes e assimetria pré-simetrização, não é um limite rigoroso do erro físico.
+\begin{table}[h!]\centering\small
+\begin{tabularx}{\linewidth}{Xrr}\toprule Teste quadrático 24D & Avaliações & Classificação\\\midrule Índice 2, rejeição preliminar & 53 & Inconclusiva\\ Índice 2, duas matrizes completas (nominal) & 97 & Índice 2\\ Índice 1, aprovação completa & 97 & Índice 1\\\bottomrule\end{tabularx}\caption{Contagens incluindo a avaliação central. Não há redução artificial da certificação positiva.}\end{table}
+Na Rota C (45 graus internos) são nominalmente 180 gradientes para duas Hessianas, excluindo o centro; ainda é caro. Certificados estacionários só são reaproveitados em geometria, massas, tolerâncias e protocolo idênticos no mesmo oráculo. Uma âncora comum de Cholesky pode ser fornecida explicitamente (R20); automatizar a validação de sua continuidade para todo stencil permanece pendente.
+\section{Superfície substituta e memória}
+O GP local de R21 usa energia e gradiente sobre resíduos de um prior quadrático \cite{goswami}. Na R22 o descritor molecular fixo por carta usa pares rotulados:
+\begin{equation} d_{ij}(q)=\frac{r_{ij}(q_0)}{\sqrt{r_{ij}(q)^2+0,05^2}},\quad k(q,q')=\sigma^2\exp\left[-\frac{\|d(q)-d(q')\|^2}{2l^2}\right].\end{equation}
+As covariâncias de derivadas incluem o Jacobiano do descritor. O descritor é invariante a movimentos rígidos e reflexão; não resolve automaticamente permutações, nem é injetivo em toda geometria. O filtro residual usa uma avaliação anterior excluída do ajuste residual, mas o prior pode conter essa informação. A comparação prospectiva verifica previsão de gradiente contra o resultado real; duas falhas em relação ao prior desativam o GP na carta. A variância é diagnóstico, não certificado. A literatura recente destaca a necessidade de amostrar regiões reativas \cite{kimml}. Em quatro superfícies 2D a busca passou de 11/10/22/43 para 11/10/17/41 avaliações (kernel identidade). No teste 6D com descritor molecular, 19 avaliações em ambas as opções, sem proposta GP aceita. Por isso o GP permanece opt-in e não é um MLIP parametrizado.
+\section{Conectividade e identidade de estruturas}
+O integrador descendente AB2 adaptativo trabalha com o campo normalizado $d=-g_m/\|g_m\|$ e verifica diminuição de energia, discrepância trapezoidal local e duas discretizações. A R22 usa chutes iniciais distintos (0,06 e 0,03 $a_0\sqrt u$) e exige mínimos concordantes por sentido, distintos entre sentidos, trajetórias concordantes e parâmetros de passo diferentes. A classificação é \texttt{nuclear\_connectivity}, não IRC exato.
+
+A identidade usa alinhamento próprio com ordem atômica fixa, distância interna e energia. Mesma estrutura se RMSD $\le0,005$ Å, deslocamento máximo $\le0,015$ Å, diferença interna máxima $\le0,020$ Å e $|\Delta E|\le0,020$ kcal/mol. Distinta se RMSD $>0,03$ Å, máximo $>0,08$ Å ou diferença interna $>0,10$ Å; demais casos são ambíguos e não fundidos automaticamente. Esses limiares são escolhas de engenharia. Trajetórias completas são cacheadas apenas para identidade exata do TS, modo, massas, protocolo e integração. Não confundir a trajetória reaproveitada com uma nova discretização.
+\begin{figure}[h!]\centering
+\begin{tikzpicture}[x=2.2cm,y=2.6cm]
+\draw[->,muted] (0.8,-.05)--(3.2,-.05) node[right,font=\small]{$r$};
+\draw[->,muted] (.8,-.05)--(.8,1.25) node[above,font=\small]{$E$};
+\draw[teal,thick] plot[domain=1:3,samples=100] (\x,{( (\x-2)^3-(\x-2) )^2*6.75});
+\foreach \x/\t in {1/RC,2/INT,3/PC}{\fill[navy] (\x,0) circle(1.8pt) node[below=4pt,font=\small]{\t};}
+\foreach \x/\t in {1.42265/TS1,2.57735/TS2}{\fill[orange] (\x,1) circle(2pt) node[above,font=\small]{\t};}
+\end{tikzpicture}\caption{Poço triplo analítico, energia reescalada. A rede R22 recuperou três mínimos e duas selas. Os três extremos foram fornecidos ao motor.}
+\end{figure}
+No grafo de arestas verificadas, a R22 calcula o minimax exato por Dijkstra modificado, $\min_{\gamma}\max_{e\in\gamma}E_e$, independente do truncamento da enumeração de caminhos simples. Preserva arestas paralelas distintas. O mínimo refere-se ao grafo observado, não a toda a PES ou à cinética. Teste 2D adicional: duas selas distintas ligam os mesmos mínimos por integração independente de referência. Não é descoberta autônoma BFE. Varreduras relaxadas podem orientar candidatos \cite{qscan}, mas não provam a conectividade.
+\section{Evidência molecular e interface}
+\begin{table}[h!]\centering\small
+\begin{tabularx}{\linewidth}{Xrr}\toprule NH$_3$, HF/STO-3G & R21 & R22\\\midrule OPTTS-CONNECT, E/g &515&537\\ Frequência imaginária (cm$^{-1}$)&$-1081,38$&$-1081,38$\\ Barreira eletrônica (kcal/mol)&11,14&11,14\\ Discretizações concordantes&4/4&4/4\\\bottomrule\end{tabularx}\caption{A R22 tem custo ligeiramente maior devido aos chutes independentes. Cálculo final R22 no runtime privado.}\end{table}
+Energia do TS $-55,43766531021239\Eh$; norma cartesiana $1,20\times10^{-6}\Eh/\bohr$; cinco modos reais. Discrepâncias de caminho $0,00296$ e $0,00295\,a_0\sqrt u$, inferiores ao limite $0,02$. O runtime privado também passou nos testes matemáticos e de rede. Exemplo de input:
+\begin{lstlisting}
+! HF STO-3G OPTTS-CONNECT
+%pal
+ nprocs 2
+end
+%maxcore 500
+%geom
+ geom_maxiter 25
+ branch_maxiter 160
+ gtol 1e-5
+end
+* xyzfile 0 1 NH3_TS_guess.xyz
+\end{lstlisting}
+O arquivo XYZ deve ser fornecido pelo usuário; o pacote contém exemplo inline completo. O GP pode ser solicitado com \texttt{surrogate true} em \texttt{\%geom}. Os testes \texttt{adts mathtest} e \texttt{adts networktest} não exigem motor externo. O relatório R21/R22 centralizado preserva SCF/ENGRAD em JSONL, trajetórias separadas de propostas aceitas e rejeitadas, Hessianas e modos normais, tempo final, grafo e manifesto. R22 acrescenta epochs das cartas e estado de identidade. Dados de cache não substituem uma evidência independente.
+\note{Desenvolvimento principal da etapa 4 concluído para os testes efetuados. Rota C PBE0/233 AOs/água, estabilidade eletrônica de todo mecanismo, convergência angular do solvente, validação de IRC e escala no NPAD ainda não demonstradas. O GPR é experimental. A próxima etapa é a descrição energética e os funcionais; o BFE completo é etapa 6.}

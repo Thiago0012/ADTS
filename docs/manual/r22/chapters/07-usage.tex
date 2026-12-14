@@ -1,0 +1,56 @@
+\chapter{Referência de utilização}\label{ch:usage}
+\section{Instalação cumulativa Standalone}
+A atualização R20 é uma sobreposição offline que requer a distribuição original R14 íntegra. Não substitua a instalação original. A distribuição fonte publicada no GitHub exige o ambiente Python e bibliotecas indicados no requirements; não contém o runtime privado completo. O ZIP de atualização local contém o script de instalação e os arquivos de sobreposição.
+\begin{lstlisting}[language=bash]
+bash aplicar.sh /caminho/ADTS-0.26-R14-linux-x86_64 /caminho/ADTS-0.32-R20-ERI-linux-x86_64
+/caminho/ADTS-0.32-R20-ERI-linux-x86_64/adts --version
+\end{lstlisting}
+A partir do executável atualizado, em pasta de cálculo separada:
+\begin{lstlisting}[language=bash]
+adts selftest --gradient
+adts eritest
+adts Rota_C.inp --plan
+adts Rota_C.inp
+\end{lstlisting}
+Substitua \texttt{adts} pelo caminho absoluto ou use um PATH configurado. No NPAD, execute os testes de cálculo em alocação computacional, não no nó de login. Use uma pasta nova por revisão e por protocolo.
+\section{Exemplo de ENGRAD}
+O parser atual requer método, base, tarefa e palavras-chave na mesma linha de cabeçalho. O exemplo abaixo preserva o protocolo de comparação R20, não é uma recomendação já validada para produção de TS.
+\begin{lstlisting}
+! PBE0 6-31+G(d,p)-6d ENGRAD AdaptiveSCF ADTS-SOLV(Water)
+%pal
+ nprocs 32
+end
+%maxcore 3000
+%scf
+ chol_tol 1e-9
+ maxiter 250
+end
+%grid
+ grid 45,14,28
+end
+* xyzfile -1 1 RC.xyz
+\end{lstlisting}
+\texttt{-6d} explicita funções d cartesianas. O arquivo XYZ deve estar disponível. A carga e a multiplicidade correspondem ao exemplo da Rota C. O orçamento solicitado é 96.000 MiB; a alocação e memória efetiva devem ser verificadas. Não é garantia de RSS. Não use parâmetros de geometria ou base de outros sistemas indiscriminadamente.
+\section{Palavras-chave e opções avançadas}
+\begin{longtable}{p{.38\linewidth}p{.55\linewidth}}\toprule Comando & Efeito \\\midrule\endhead
+\texttt{SP}, \texttt{ENGRAD}&Energia eletrônica; energia e gradiente.\\
+\texttt{ADTS-SOLV(Water)}&GC1, perfil aquoso histórico. Sem solvente declarado: vácuo.\\
+\texttt{ADTS-SOLV(Water-GC2)}&GC2/590 experimental.\\
+\texttt{ADTS-SOLV(Water-GC2-Tight)}&GC2/974 experimental.\\
+\texttt{AdaptiveSCF}, \texttt{TightSCF}&SCF adaptativo com recuperação de segunda ordem e tolerâncias vigentes.\\
+\texttt{LegacySCF}&Procedimento de referência para comparação.\\
+\texttt{SecondOrderSCF}&Solicita a fase de segunda ordem explicitamente.\\
+\texttt{SCFStability}&Diagnóstico eletrônico em SP/ENGRAD, não análise vibracional.\\
+\texttt{GridLebedev}, \texttt{GridLebedevTight}&Perfis alternativos de integração; não combinar com bloco de grade explícito.\\
+\texttt{NoGridCache}&Processamento sem cache integral; mesma quadratura.\\
+\texttt{ADTSSEARCH}&Busca existente, não o novo BFE ainda planejado.\\\bottomrule\end{longtable}
+Para avaliar um stencil local, execute SP com tolerância mais rigorosa (por exemplo $10^{-10}$), copie \texttt{<stem>.last\_pivots.json} para \texttt{anchor.json} estável, então use em todos os pontos o mesmo protocolo e:
+\begin{lstlisting}
+%eri
+ adjoint reverse
+ pivots_file "anchor.json"
+end
+\end{lstlisting}
+As opções \texttt{adjoint auto} ou \texttt{inner} estão sujeitas à guarda de condicionamento. O parâmetro \texttt{derivative\_budget} positivo é experimental e aceito apenas em ENGRAD/PLAN; não é recomendado para certificação. A palavra-chave Water não muda automaticamente para GC2. O bloco avançado \texttt{\%solvent} permite parâmetros customizados sujeitos a validação, e o relatório registra o perfil resolvido.
+\section{Arquivos e execução}
+O relatório \texttt{.out} apresenta ciclos SCF, diagnósticos, parâmetros físicos e numéricos, tempos e contribuições do gradiente. Os logs estruturados e checkpoints são auxiliares para rastreabilidade. A trajetória de avaliações eletrônicas não deve ser confundida com um MEP ou IRC validado. Preserve arquivos de energia, gradientes, geometrias, identidade de protocolo, âncoras e resultados; não misture checkpoints de builds diferentes. Para os detalhes de formato, consultar documentação R14 e as revisões específicas no repositório.

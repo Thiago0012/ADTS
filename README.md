@@ -7,10 +7,10 @@
 - [R21 evidence](benchmarks/R21_MATH/results.json) · [R22 evidence](benchmarks/R22_MATH/results.json)
 - [Updated roadmap (nine stages)](ROADMAP.md) · [LaTeX roadmap addendum](docs/manual/roadmap-r22-addendum.tex)
 
-The original R21/R22 executable Python sources have been restored from the researcher’s integrated archives. All 29 added Python files, the R20/R21 launchers, six molecular input examples and recorded benchmark results were imported byte-for-byte. See [source import audit](docs/R22_SOURCE_IMPORT.md) and [Python SHA-256 manifest](engine/PYTHON_R22_SHA256SUMS). The existing R20 manual is preserved; the original editable R22 manual ZIP was not supplied in this upload. Stage 5 research continues on the separate energy-audit branch; BFE and APR remain planned research.
+The original R21/R22 executable Python sources have been restored from the researcher’s integrated archives. All 29 added Python files, the R20/R21 launchers, six molecular input examples and recorded benchmark results were imported byte-for-byte. See [source import audit](docs/R22_SOURCE_IMPORT.md) and [Python SHA-256 manifest](engine/PYTHON_R22_SHA256SUMS). The original R22 manual PDF, editable LaTeX ZIP and extracted sources are restored and verified in [docs/manual/r22](docs/manual/r22/RESTORATION.md). The R20 edition remains preserved. Stage 5 research continues on the separate energy-audit branch; BFE and APR remain planned research.
 
 ## Start here
-- [Scientific reference manual (PDF, Portuguese)](docs/manual/ADTS_Manual_Cientifico_Vol_I_R20.pdf) · [editable LaTeX](docs/manual/main.tex) · [compilation instructions](docs/manual/README.md)
+- [R22 scientific manual (PDF, Portuguese)](docs/manual/r22/ADTS_Manual_Cientifico_Vol_I_R22.pdf) · [editable LaTeX ZIP](docs/manual/r22/ADTS_Manual_Cientifico_LaTeX_R22.zip) · [main.tex](docs/manual/r22/main.tex) · [compilation instructions](docs/manual/r22/README.md) · [R20 historical edition](docs/manual/ADTS_Manual_Cientifico_Vol_I_R20.pdf)
 - [Project status](PROJECT_STATUS.md) · [Roadmap](ROADMAP.md) · [Revision index](docs/REVISIONS_R15_R20.md)
 - [Stage 1: GC1](docs/R15_SOLV.md), [GC2](docs/R16_SOLV.md), [qualification](docs/R16_SOLV_qualification.md)
 - [Stage 2: SCF](docs/R17_SCF.md), [second order / stability / quadrature](docs/R18_SCF.md)
