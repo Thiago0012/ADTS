@@ -1,6 +1,13 @@
 # ADTS — Adaptive Transition State Search
 
-**Development consolidation: R20 / internal v0.32 (14 December 2026).** Stages 1–3: native solvation, SCF/DFT quadrature, electron repulsion integrals and analytical gradients. Not a production-qualified release or a completed BFE implementation.
+**R20 executable source / R21–R22 documentation archive (14 December 2026).** Stages 1–3: native solvation, SCF/DFT quadrature, electron repulsion integrals and analytical gradients. Not a production-qualified release or a completed BFE implementation.
+
+## R22 continuity
+- [R21 molecular mathematics](docs/R21_MATH.md) · [R22 molecular mathematics](docs/R22_MATH.md)
+- [R21 evidence](benchmarks/R21_MATH/results.json) · [R22 evidence](benchmarks/R22_MATH/results.json)
+- [Updated roadmap (nine stages)](ROADMAP.md) · [LaTeX roadmap addendum](docs/manual/roadmap-r22-addendum.tex)
+
+This branch contains original R21/R22 text reports and recorded numerical results, but not the R21/R22 executable source or editable R22 manual ZIP. Do not run the R20 executable expecting R22 tasks. The existing R20 manual is preserved unchanged. Stage 5 is open for discussion and audit; BFE and APR remain planned research.
 
 ## Start here
 - [Scientific reference manual (PDF, Portuguese)](docs/manual/ADTS_Manual_Cientifico_Vol_I_R20.pdf) · [editable LaTeX](docs/manual/main.tex) · [compilation instructions](docs/manual/README.md)
