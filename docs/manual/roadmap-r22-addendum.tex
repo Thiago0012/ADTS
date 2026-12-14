@@ -1,0 +1,27 @@
+% ADTS -- adendo editorial de continuidade, 14 dezembro 2026.
+% Fonte nova, não substitui a edição original R22 nem o capítulo 09 da R20.
+% Incluir em edição posterior, após conferir as fontes originais.
+\chapter*{Catálogo de desenvolvimento -- R22}
+\addcontentsline{toc}{chapter}{Catálogo de desenvolvimento -- R22}
+A referência científica documentada é R22/v0.34 interna. O desenvolvimento principal de quatro etapas foi entregue, com qualificações pendentes. A etapa 5 está reservada para discussão, auditoria e testes; nenhuma nova implementação é declarada neste adendo.
+\begin{tabularx}{\linewidth}{@{}r X X@{}}
+\toprule
+Etapa & Módulo & Estado \\
+\midrule
+01 & ADTS-SOLV & R16; qualificação física parcial \\
+02 & Motor SCF e grade DFT & R18; desenvolvimento principal concluído \\
+03 & Integrais e gradientes & R20; desenvolvimento principal concluído \\
+04 & Motor matemático molecular & R22; desenvolvimento principal concluído nos testes de desenvolvimento \\
+05 & Descrição energética e funcionais & Etapa atual: discussão e auditoria \\
+06 & ADTS-BFE & Planejado \\
+07 & Integração científica & Planejado \\
+08 & Distribuição final e NPAD & Planejado \\
+09 & ADTS-APR & Pesquisa futura; desenvolvimento adiado \\
+\bottomrule
+\end{tabularx}
+\section*{Limites da etapa 4}
+A classificação nuclear e a concordância de ramos descendentes não equivalem a um IRC certificado. A qualificação da Rota C com PBE0, 233 AOs e água, a continuidade eletrônica e a escala NPAD permanecem pendentes.
+\section*{Etapa 5}
+Auditar HF/PBE/PBE0, suas derivadas e a composição da energia; estudar funcionais e dispersão compatíveis com o método e testes independentes. Métodos semiempíricos e modelos especializados são linhas distintas; não se deve confundir GFN2-xTB com um funcional DFT.
+\section*{Etapa 9 -- ADTS-APR}
+Hipótese de pesquisa futura: aproveitar ensembles de baixo custo, selecionar representantes estruturalmente diversos e reconstruir regiões locais da superfície de energia potencial mediante exploração adaptativa e orçamento explícito. A superfície substituta não certifica pontos de sela; validação no nível eletrônico de referência é obrigatória. Não iniciar esta etapa durante a etapa 5.
