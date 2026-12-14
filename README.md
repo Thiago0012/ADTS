@@ -1,13 +1,13 @@
 # ADTS — Adaptive Transition State Search
 
-**R20 executable source / R21–R22 documentation archive (14 December 2026).** Stages 1–3: native solvation, SCF/DFT quadrature, electron repulsion integrals and analytical gradients. Not a production-qualified release or a completed BFE implementation.
+**R22-MATH v0.34 internal — restored source baseline (14 December 2026).** Stages 1–4: native solvation, SCF/DFT quadrature, electron repulsion integrals and analytical gradients, molecular mathematical engine. Not a production-qualified release or a completed BFE implementation.
 
 ## R22 continuity
 - [R21 molecular mathematics](docs/R21_MATH.md) · [R22 molecular mathematics](docs/R22_MATH.md)
 - [R21 evidence](benchmarks/R21_MATH/results.json) · [R22 evidence](benchmarks/R22_MATH/results.json)
 - [Updated roadmap (nine stages)](ROADMAP.md) · [LaTeX roadmap addendum](docs/manual/roadmap-r22-addendum.tex)
 
-This branch contains original R21/R22 text reports and recorded numerical results, but not the R21/R22 executable source or editable R22 manual ZIP. Do not run the R20 executable expecting R22 tasks. The existing R20 manual is preserved unchanged. Stage 5 is open for discussion and audit; BFE and APR remain planned research.
+The original R21/R22 executable Python sources have been restored from the researcher’s integrated archives. All 29 added Python files, the R20/R21 launchers, six molecular input examples and recorded benchmark results were imported byte-for-byte. See [source import audit](docs/R22_SOURCE_IMPORT.md) and [Python SHA-256 manifest](engine/PYTHON_R22_SHA256SUMS). The existing R20 manual is preserved; the original editable R22 manual ZIP was not supplied in this upload. Stage 5 research continues on the separate energy-audit branch; BFE and APR remain planned research.
 
 ## Start here
 - [Scientific reference manual (PDF, Portuguese)](docs/manual/ADTS_Manual_Cientifico_Vol_I_R20.pdf) · [editable LaTeX](docs/manual/main.tex) · [compilation instructions](docs/manual/README.md)
@@ -17,8 +17,8 @@ This branch contains original R21/R22 text reports and recorded numerical result
 - [Stage 3: ERIs](docs/R19_ERI.md), [derivative control](docs/R20_ERI.md)
 - [BFE research hypothesis](research/ADTS_BFE.md) · [Benchmarks](benchmarks/README.md)
 
-`engine/` contains the preserved historical source and cumulative R20 native engine. From `engine/`, install the requirements in a compatible Python environment and run `./adts --version`, `./adts eritest`, or `./adts input.inp --plan`. See the manual for input profiles and standalone instructions. This public source snapshot intentionally excludes private reaction geometries, wavefunctions, full runtime binaries and some historical fixtures; selected tests need authorized private data. The original standalone R14 and cumulative R20 overlay are separate distribution artifacts, not provided by this source-only repository. `main` remains the R14 baseline until an explicit integration decision.
+`engine/` contains the preserved historical source and cumulative R22 native engine. From `engine/`, install the requirements in a compatible Python environment and run `./adts --version`, `./adts mathtest`, `./adts networktest`, `./adts eritest`, or `./adts input.inp --plan`. Historical executables: `./adts-r20`, `./adts-r21`. See the manual for input profiles and standalone instructions. This public source snapshot intentionally excludes private reaction geometries, wavefunctions, full runtime binaries and some historical fixtures; selected tests need authorized private data. The original standalone R14 and cumulative overlays are separate distribution artifacts, not provided by this source-only repository; reference installers and patch manifests for R21/R22 are indexed in the import audit. `main` remains the R14 baseline until an explicit integration decision.
 
-Versions 0.27–0.32 identify internal development packages. The proposed public v0.27 after stage 5 is a separate future release designation. No release tag is created here.
+Versions 0.27–0.34 identify internal development packages. The proposed public v0.27 after stage 5 is a separate future release designation. No release tag is created here.
 
 Publication note: public visibility is not a license. No new license is granted. Review ownership, permissions and third-party licensing before redistribution of binaries or third-party assets.

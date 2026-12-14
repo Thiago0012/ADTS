@@ -4,7 +4,7 @@
 2. Adaptive SCF and DFT (R17–R18): main development delivered, full-system qualification open.
 3. Integrals and gradients (R19–R20): main development delivered, scaling and full Rota C qualification open.
 4. Molecular mathematics (R21–R22): main development delivered in development tests; exact IRC, extensive molecular qualification, electronic continuity and NPAD scaling remain open. See [R21](docs/R21_MATH.md) and [R22](docs/R22_MATH.md).
-5. Energy description and functionals: current discussion, audit and test planning; established methods and dispersion before specialized parameterization; independent benchmarks. No new functional or Stage 5 code authorized by this roadmap update.
+5. Energy description and functionals: current discussion, audit and test planning; established methods and dispersion before specialized parameterization; independent benchmarks. Initial experimental R23 energy audit exists separately; no new production functional or change to the R22 scientific engine is claimed.
 6. ADTS-BFE: diverse fronts and shared PES memory; compare against existing methods, certify connections.
 7. Scientific integration and documentation.
 8. Controlled NPAD benchmark and final distribution.
@@ -12,4 +12,4 @@
 
 Planned public v0.27 after stage 5 is separate from internal version numbers. No public release or production certification now.
 
-This documentation branch archives the R21/R22 reports and benchmark JSONs. The executable source remains R20 until the original R22 source package is recovered, checked and imported. The R20 LaTeX manual remains an historical edition; the R22 editable source and PDF require recovery of the original files.
+The R22 source baseline has been restored and checked; see `docs/R22_SOURCE_IMPORT.md`. The R20 LaTeX manual remains a historical edition; the R22 editable source and PDF require separate recovery of the original files.
