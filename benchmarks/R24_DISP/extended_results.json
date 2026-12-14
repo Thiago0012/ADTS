@@ -1,0 +1,137 @@
+[
+  {
+    "case": "OH_minus_diffuse_PBE0",
+    "status": "completed",
+    "geometry_bohr": [
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.85
+      ]
+    ],
+    "elements": [
+      "O",
+      "H"
+    ],
+    "basis": "6-31+g(d,p)-6d",
+    "method": "pbe0",
+    "E": -75.71314879947202,
+    "norb": 24,
+    "rank": 225,
+    "gradient_norm": 0.01744742523769634,
+    "fd_error": 4.815746319671022e-07,
+    "rotation_energy_error": 1.975137280396666e-05,
+    "rotation_gradient_error": 9.512560816554716e-05,
+    "torque": 1.0808378052297979e-17,
+    "first_Eg_s": 34.91732440099986,
+    "rotated_Eg_s": 1.677361314999871,
+    "scf_profile": {
+      "jk_s": 0.04786043700096343,
+      "xc_s": 3.774884039999961,
+      "solvent_s": 0.0,
+      "fock_calls": 16
+    },
+    "closure": 0.0,
+    "directional_pass": true,
+    "angular_pass": false
+  },
+  {
+    "case": "water_GC1_200",
+    "status": "completed",
+    "geometry_bohr": [
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        1.43,
+        0.0,
+        1.1
+      ],
+      [
+        -1.43,
+        0.0,
+        1.1
+      ]
+    ],
+    "elements": [
+      "O",
+      "H",
+      "H"
+    ],
+    "basis": "sto-3g",
+    "method": "pbe0",
+    "E": -75.25405127336175,
+    "norb": 7,
+    "rank": 28,
+    "gradient_norm": 0.1364357286387565,
+    "fd_error": 6.691691663285315e-08,
+    "rotation_energy_error": 1.174975551521129e-06,
+    "rotation_gradient_error": 0.00013696553253810667,
+    "torque": 9.124802099097059e-05,
+    "first_Eg_s": 10.01213560999986,
+    "rotated_Eg_s": 1.6288028369999665,
+    "scf_profile": {
+      "jk_s": 0.0021536549993470544,
+      "xc_s": 0.6408282870006587,
+      "solvent_s": 0.19227189299908787,
+      "fock_calls": 9
+    },
+    "closure": 1.4210854715202004e-14,
+    "directional_pass": true,
+    "angular_pass": false
+  },
+  {
+    "case": "water_GC2_590",
+    "status": "completed",
+    "geometry_bohr": [
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        1.43,
+        0.0,
+        1.1
+      ],
+      [
+        -1.43,
+        0.0,
+        1.1
+      ]
+    ],
+    "elements": [
+      "O",
+      "H",
+      "H"
+    ],
+    "basis": "sto-3g",
+    "method": "pbe0",
+    "E": -75.25411757292977,
+    "norb": 7,
+    "rank": 28,
+    "gradient_norm": 0.13642029482116852,
+    "fd_error": 7.056153413648181e-08,
+    "rotation_energy_error": 1.127234284581391e-06,
+    "rotation_gradient_error": 0.00011626936438848684,
+    "torque": 2.8236455074171164e-15,
+    "first_Eg_s": 4.134663011999692,
+    "rotated_Eg_s": 3.4935548719995495,
+    "scf_profile": {
+      "jk_s": 0.0031155720016613486,
+      "xc_s": 0.8308326510004918,
+      "solvent_s": 1.7310655530018266,
+      "fock_calls": 9
+    },
+    "closure": 0.0,
+    "directional_pass": true,
+    "angular_pass": false
+  }
+]

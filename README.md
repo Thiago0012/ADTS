@@ -25,3 +25,6 @@ Publication note: public visibility is not a license. No new license is granted.
 
 ## R23 experimental energy ledger
 Run `cd engine && ./adts-r23 input.inp` to test the additive energy ledger. R22 remains the default `./adts`; no previous Python source was modified. See [R23 ledger](docs/R23_ENERGY_LEDGER.md) and [regression results](benchmarks/R23_ENERGY/ledger_results.json). Four gas-phase H2 cases passed internal regression; continuum test interrupted, external qualification pending. This is not a new functional or public release.
+
+## R24-DISP v0.36 experimental
+Native R23 energy plus geometry-only PBE-D2; D3(0)/D3(BJ) optional adapters **untested**, fail explicitly without dependency. `cd engine && ./adts-r24 examples/R24_DISP/water_d2.inp`. R22 remains default. See [development and tests](docs/R24_DISP.md), [molecular results](benchmarks/R24_DISP/qualification.json), [angular failures](benchmarks/R24_DISP/extended_results.json), [TS transfer](benchmarks/R24_DISP/transfer_results.json). R25 long-range integrals prototype is research-only, not integrated. No production qualification or standalone release.

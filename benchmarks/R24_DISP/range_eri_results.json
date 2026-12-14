@@ -1,0 +1,79 @@
+[
+  {
+    "elements": [
+      "O",
+      "H",
+      "H"
+    ],
+    "geometry_bohr": [
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        1.43,
+        0.0,
+        1.1
+      ],
+      [
+        -1.43,
+        0.0,
+        1.1
+      ]
+    ],
+    "basis": "sto-3g",
+    "AOs": 7,
+    "quartets": 27,
+    "omega": [
+      0.15,
+      0.25,
+      0.8
+    ],
+    "max_reference_error_Eh": 1.1102230246251565e-16,
+    "max_directional_derivative_error": 7.003004773298294e-10,
+    "max_pair_symmetry_error": 1.1102230246251565e-16,
+    "zero_limit_error": 0.0,
+    "large_omega_error": 5.573586037144196e-11,
+    "minimum_eigenvalues_LR_SR": [
+      3.62525389529656e-14,
+      1.3274701713957945e-06
+    ],
+    "seconds": 11.93123785700027,
+    "passed": true
+  },
+  {
+    "elements": [
+      "O",
+      "H"
+    ],
+    "geometry_bohr": [
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.85
+      ]
+    ],
+    "basis": "6-31+g(d,p)-6d",
+    "AOs": 24,
+    "quartets": 28,
+    "omega": [
+      0.15,
+      0.25,
+      0.8
+    ],
+    "max_reference_error_Eh": 1.1102230246251565e-16,
+    "max_directional_derivative_error": 2.970353477071974e-09,
+    "max_pair_symmetry_error": 3.469446951953614e-18,
+    "zero_limit_error": 0.0,
+    "large_omega_error": 5.664624325163459e-11,
+    "minimum_eigenvalues_LR_SR": null,
+    "seconds": 0.1283541980001246,
+    "passed": true
+  }
+]

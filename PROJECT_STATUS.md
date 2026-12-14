@@ -22,3 +22,6 @@ The user supplied the integrated R21/R22 sources and standalone overlays. Source
 
 ## R23-ENERGY (v0.35 experimental)
 Additive energy ledger and separately versioned executable introduced; four gas-phase H2/STO-3G regression cases passed; continuum test interrupted; independent molecular validation pending. Default executable remains R22. See docs/R23_ENERGY_LEDGER.md.
+
+## R24-DISP / R25 research (14 December 2026)
+R24 v0.36 experimental: seven STO-3G molecular cases and three additional diffuse/solvated cases pass directional E/g check; three angular tests fail 1e-5 Eh/bohr target. PBE-D2 E/g water/dimer and native CLI validated in tested cases; NH3 HF and transferred PBE-D2 index-1 saddles confirmed (no IRC). D3 backend unavailable, no silent fallback. R25 prototype contracted LR ERIs tested against internal historical reference and FD; no SCF integration. 325 engine Python sources, original 316 preserved. Stage 5 remains open. See docs/R24_DISP.md.

@@ -15,3 +15,5 @@ Planned public v0.27 after stage 5 is separate from internal version numbers. No
 The R22 source baseline has been restored and checked; see `docs/R22_SOURCE_IMPORT.md`. The R20 LaTeX manual remains a historical edition; the R22 editable source and PDF have been restored in docs/manual/r22. The original edition is preserved; use this roadmap and its addendum for the nine-stage plan.
 
 Stage 5 policy: ADTS independent energy description, with transferability of stationary points, barriers, derivative consistency and cost as criteria. Established functional names must retain published equations; ORCA is a reference, not an implementation target. Initial R23 energy ledger integrated experimentally; D3, range separation, and own parametrization remain pending.
+
+Stage 5 update: 5.3 internal molecular/directional tests expanded, angular and external tests open; 5.4 PBE-D2 integrated, actual D3 qualification pending; 5.5 R25 LR ERI prototype tested, packed Cholesky/Fock/gradient/XC integration pending; 5.6 AE not parameterized, 5.7 NH3 transfer pilot without IRC, 5.8 full qualification open. No BFE/APR implementation or public release.
