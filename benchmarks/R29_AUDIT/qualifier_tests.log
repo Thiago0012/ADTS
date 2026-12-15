@@ -1,0 +1,5 @@
+exact covariant case and independent reference: PASS
+reference fails rotation: PASS
+all candidates fail reference; no self-approval: PASS
+single rotation rejected: PASS
+rotation-invariant vector norm: PASS

@@ -34,3 +34,6 @@ Stage 5 operational development scope frozen; qualification open. Four new engin
 
 ## R28-QUAL (15 December 2026)
 353 engine Python files; original 344 unchanged. Final qualification suite 9/9 expected outcomes (8 successful tasks + 1 expected budget failure), 31 contract tests, H2 replay 0 new E/g, native H2O GC2 exact dense residual cache numerical equivalence, 17-atom 65-AO HF RC single E/g pre-integration, full-basis 233-AO plan only. Water GC2 directional pass, one rotation fails angular target. LC limited to previous domain. Stage 5 remains in qualification. See docs/R28_QUAL.md.
+
+## R29-AUDIT (15 December 2026)
+Stage 5 remains in qualification. Improved angular sampling and independent grid reference, real OH common-pivot directional passes, GC2-974 water sampled passes, H2 grid qualification and isolated LC common-anchor tests. D3 dependency missing; full Rota C, rigorous IRC, external validation and larger-system scaling pending. Manual updated with chapter 11; R22 edition preserved. No BFE/APR implementation.

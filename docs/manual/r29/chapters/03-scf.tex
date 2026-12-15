@@ -1,0 +1,25 @@
+\chapter{SCF adaptativo e estabilidade eletrônica}\label{ch:scf}
+\section{Problema autoconsistente}
+Para cada geometria, $F^\sigma[P;R]C^\sigma=SC^\sigma\varepsilon^\sigma$, com $C^{\sigma T}SC^\sigma=I$ e $P^\sigma=C^\sigma_{\rm occ}C^{\sigma T}_{\rm occ}$. O SCF é necessário para HF e Kohn--Sham DFT. A R17 elimina cálculos redundantes e introduz memória orbital; R18 acrescenta minimização de segunda ordem. Os critérios preservados são $|\Delta E|<10^{-10}\Eh$ e norma de Frobenius do comutador ortogonalizado $<10^{-8}$, com verificação Aufbau final. DIIS permanece o procedimento habitual \cite{orca,qchem51}.
+\section{Transporte orbital e memória}
+Ao mudar a geometria, os centros da base mudam. A projeção primária utiliza $T_{\mu\nu}=\langle\chi_\mu^{\rm novo}|\chi_\nu^{\rm anterior}\rangle$:
+\begin{align}
+Y&=S_{\rm novo}^{-1}TC_{\rm occ},\\
+\widetilde C&=Y(Y^TS_{\rm novo}Y)^{-1/2}.
+\end{align}
+Se a qualidade espacial da projeção for insuficiente, o transporte pela métrica móvel da R18 usa
+\[Y=S_{\rm novo}^{-1/2}S_{\rm anterior}^{1/2}C_{\rm anterior}.\]
+Ele é uma isometria no espaço de coeficientes com as mesmas etiquetas AO; não preserva literalmente os orbitais espaciais. Valida-se número de elétrons, ortonormalidade, idempotência, condicionamento e identidade do protocolo. Todo palpite deve reconvergir. Até oito soluções são armazenadas em NPZ sem pickle, com checksum e escrita atômica. Sobreposição ocupada abaixo de 0,95 gera advertência, não diagnóstico definitivo de mudança de estado. Instabilidade explícita/inconclusiva não é salva como palpite.
+
+Em H$_2$O, PBE0/STO-3G e solvente GC1 de 74 pontos, os ciclos 9/9/9 passaram a 9/7/7 em geometrias próximas. Em OH$^-$, 8 passaram a 6. Uma geometria arquivada de 17 átomos, HF/STO-3G gasoso, passou de 24 para 14 ciclos com transporte métrico, mesma energia armazenada; um fragmento de silicato com PBE0/STO-3G e água passou de 15 para 11 ciclos, diferença $1,14\times10^{-13}\Eh$. Não são benchmarks controlados de tempo total nem IRCs.
+\section{Região de confiança orbital}
+Rotações ocupado--virtual mantêm a restrição de ortonormalidade:
+\[C'=C\exp(K),\quad K=\begin{pmatrix}0&-\kappa^T\\\kappa&0\end{pmatrix}.\]
+O gradiente orbital por spin é $2C_{\rm virt}^TFC_{\rm occ}$; no caso restrito, as rotações são acopladas. O produto Hessiana-vetor usa diferença central dos gradientes orbitais transportados (passo $2\times10^{-4}$ na direção normalizada), incorporando a resposta total de Fock, XC e solvente. O CG truncado de Steihaug interrompe na fronteira da região de confiança ou em curvatura negativa. O precondicionador de gaps usa piso de 0,05 Eh apenas para a operação numérica. A razão entre redução real e prevista controla aceitação e raio. Estagnação é detectada a partir de 12 ciclos e resíduo superior a $10^{-6}$, com progresso insuficiente nos últimos blocos. A fase de confiança possui orçamento explícito de Fock e é seguida pelo polimento SCF convencional.
+\begin{table}[ht]\centering\small
+\begin{tabular}{crrr}\toprule Lado H$_4$ (bohr)& Energia R18 (Eh)& Ciclos externos & Chamadas Fock\\\midrule 2&$-1,9030893658$&14&80\\3&$-1,8575078940$&14&67\\4&$-1,7273707403$&14&93\\\bottomrule\end{tabular}\caption{Três falhas da R17 em 40 ciclos convencionais recuperadas pela R18 (PBE0/STO-3G). Mais chamadas de Fock que ciclos externos; não é prova de ganho temporal.}\end{table}
+\section{Estabilidade e continuidade da raiz}
+A Hessiana eletrônica é definida em relação a $\kappa$, e a nuclear em relação a $R$. São objetos distintos. \texttt{SCFStability} avalia rotações reais ocupado--virtual em SP/ENGRAD; para dimensão até 48 constrói Hessiana densa por diferenças finitas, acima disso usa eigensolver matricialmente implícito com orçamento. Uma curvatura negativa identifica instabilidade no espaço testado; não encontrar modo negativo na busca iterativa não demonstra positividade de todo o espectro. A extensão a rotações reais de spin em DFT restrita é aceita somente se energia e Fock coincidirem com a referência nas tolerâncias previstas. Não há análise complexa, não colinear ou multirreferencial. A troca automática de ansatz é proibida.
+\begin{table}[ht]\centering\small
+\begin{tabular}{rrrl}\toprule H--H (bohr)& Resíduo SCF&Menor curvatura (Eh)& Diagnóstico\\\midrule 1,4&$1,39\cdot10^{-16}$&0,8073&estável no espaço testado\\4,0&$5,58\cdot10^{-17}$&-0,8628&instável\\6,0&$7,08\cdot10^{-17}$&-1,1840&instável\\\bottomrule\end{tabular}\caption{HF/STO-3G: convergência eletrônica não garante estabilidade.}\end{table}
+Um restart explícito com quebra de simetria no H$_2$ a 4 bohr reduziu a energia de $-0,761082247527$ para $-0,935842329950\Eh$, mas produziu $\langle S^2\rangle\approx0,964$. Não é singlete puro. A escolha do estado eletrônico deverá ser registrada na busca nuclear. Em mecanismos completos, ainda falta qualificar o acompanhamento das raízes e eventuais regiões de quase degenerescência.

@@ -1,0 +1,47 @@
+{
+  "status": "sampled_pass",
+  "scope": "H2 STO-3G restricted gas-phase LC, common full and LR pivots; not TS or external qualification",
+  "cases": [
+    {
+      "h": 0.001,
+      "energies": [
+        -1.1135996025760242,
+        -1.1135877503405922
+      ],
+      "error": 7.205905510456259e-07,
+      "passed": true
+    },
+    {
+      "h": 0.0005,
+      "energies": [
+        -1.1135969938342858,
+        -1.1135910671761264
+      ],
+      "error": 1.8014719431209275e-07,
+      "passed": true
+    }
+  ],
+  "center_energy": -1.1135941485206318,
+  "center_gradient": [
+    [
+      2.7506438090053594e-20,
+      -1.385545816825451e-19,
+      -0.004190907557553608
+    ],
+    [
+      -1.8455012622098763e-20,
+      2.2279536636607534e-19,
+      0.004190907557553442
+    ]
+  ],
+  "full_pivots": [
+    0,
+    2,
+    1
+  ],
+  "lr_pivots": [
+    0,
+    2,
+    1
+  ]
+}

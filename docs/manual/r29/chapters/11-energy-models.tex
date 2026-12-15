@@ -1,0 +1,59 @@
+\chapter{Descrição energética e qualificação — etapa 5}
+\section{Contrato e evolução do motor}
+As revisões R23--R28 preservam a infraestrutura eletrônica e a busca local da R22. A R29-AUDIT acrescenta auditorias ao motor R28 (0.40 interna), sem substituir o algoritmo nuclear. O objetivo é transferibilidade de candidatos entre modelos, não identidade de energias absolutas entre diferentes funcionais. Uma classificação nuclear exige gradiente convergido, Hessiana com índice apropriado e verificação de conectividade quando solicitada. A energia é decomposta como
+\begin{equation}E=E_{1e}+E_J+E_{nn}+E_{x,\mathrm{HF}}+E_{xc,\mathrm{DFT}}+E_{\mathrm{disp}}+E_{\mathrm{solv}}.\end{equation}
+O fechamento das contribuições e das derivadas é uma condição numérica, não uma validação físico-química. Não misturar energia de um protocolo com o gradiente de outro.
+\begin{tabularx}{\linewidth}{@{}l X@{}}
+\toprule Revisão & Desenvolvimento e estado \\\midrule
+R23 / 0.35 & Registro aditivo de energia; regressões HF, PBE, PBE0 e PBEh. \\
+R24 / 0.36 & Dispersão geométrica PBE-D2; interfaces D3 ainda não qualificadas. \\
+R25--R26 & Integrais LR diretas e Cholesky de longo alcance, derivadas. \\
+R27 / 0.39 & LC experimental; pré-qualificação e equivalência local. ADTS-AE apenas piloto H$_2$. \\
+R27.1 / 0.39.1 & OPTTS padrão, OPTTS-CONNECT como verificação adicional. \\
+R28 / 0.40 & Contrato de entrada, recursos e resultados; reutilização exata da matriz densa da cavidade, quando cabe em memória. \\
+R29-AUDIT & Auditorias direcionais e angulares; qualificador com referência mais fina; protótipo de âncora LR. Motor padrão ainda R28. \\\bottomrule
+\end{tabularx}
+\section{Precisão e continuidade das derivadas}
+A auditoria angular usa $\varepsilon_{\rm rot}=\max_A\|g_A(RQ)-g_A(R)Q\|_2$, para rotação própria $Q$. A água, PBE0/STO-3G, grade 100/1454, apresentou os seguintes resultados novos:
+\begin{center}\begin{tabular}{lrr}\toprule Cavidade & Rotação 20 & Rotação 27 \\\midrule GC2/590 & $1.1003\,10^{-5}$ & $1.4527\,10^{-5}$ \\ GC2/974 & $7.6229\,10^{-6}$ & $4.1405\,10^{-6}$ \\\bottomrule\end{tabular}\end{center}
+Os erros são em $\Eh/\bohr$. GC2/974 passa na meta amostral $10^{-5}$; GC2/590 não. A discretização mais fina custa mais e não é automaticamente ativada. Qualificação angular não é validação de hidratação nem prova de equivalência a SMD.
+
+OH, UPBE0/6-31+G(d,p)-6d, 0.98 \AA, grade 75/590: uma primeira bateria a frio excedeu 240 s. A segunda bateria, com âncora de pivôs e transporte orbital a partir do centro, completou seis avaliações. $E=-75.6570569962\Eh$, $\langle S^2\rangle=0.75252$. Erros direcionais para $h=0.001$ e $0.0005\bohr$: $8.50\,10^{-7}$ e $2.12\,10^{-7}\Eh/\bohr$. Uma energia deslocada custou 113.45 s a frio versus 5.67 s com transporte, em processos distintos e concorrência variável; não generalizar a aceleração.
+
+O qualificador compara todas as orientações das grades 50/302, 75/590 e 100/1454 com a referência 120/2030, que nunca é aprovada por comparação consigo mesma. Em H$_2$ PBE0/STO-3G, 12 avaliações e uma geometria, selecionou 50/302 com erro rotacional máximo $2.29\,10^{-8}$ e discrepância de gradiente $1.42\,10^{-7}\Eh/\bohr$. A escolha é amostral e mantém fixos grade e cavidade durante a busca.
+\section{Dispersão e troca de longo alcance}
+D2 e D3 não são intercambiáveis; D3(0), D3(BJ) e ATM dependem de parametrização e protocolo explícitos. A biblioteca opcional Simple DFT-D3 não pôde ser instalada neste ambiente. Solicitar D3 sem dependência retorna erro antes do cálculo eletrônico, sem fallback. Não declarar D3 qualificado.
+
+LC-LDAx/PBEc usa o operador de troca LR $\mathrm{erf}(\omega r_{12})/r_{12}$, sem alterar o operador coulombiano total. Não é $\omega$B97X-D3. O protótipo R29 permite sequências fixas independentes para fatores completos e LR; H$_2$ LC/STO-3G passou em dois deslocamentos (erros $7.21\,10^{-7}$ e $1.80\,10^{-7}\Eh/\bohr$). Não está integrado ao driver padrão. LC permanece restrito a SP/ENGRAD/PLAN, singletos restritos em vácuo e até 40 AOs. Falta qualificar continuidade de trajetória e escala.
+\section{Interface padrão e arquivos}
+\begin{lstlisting}
+! PBE0 STO-3G OPTTS
+%pal
+ nprocs 2
+end
+%maxcore 500
+* xyzfile 0 1 candidato.xyz
+\end{lstlisting}
+\begin{lstlisting}
+./adts candidato.inp --plan
+./adts candidato.inp
+./adts candidato.inp --resume
+./adts qualify candidato.inp --output qual.json
+./adts audit candidato.inp --mode fd --output fd.json
+./adts audit candidato.inp --mode rotation --output rot.json
+\end{lstlisting}
+O input e o protocolo devem permanecer idênticos na retomada. A saída padrão é a pasta \texttt{candidato.adts/} com relatório, resumo, XYZ, gradiente, frequências/Hessiana quando aplicáveis, histórico energético, resultados, logs e checkpoints. Uma conclusão incompleta tem código de saída 2; leia o resumo. OPTTS é refinamento local a partir de candidato, não descoberta global. OPTTS-CONNECT adiciona ramos descendentes, não um segundo otimizador nem IRC rigoroso.
+\section{Catálogo atualizado e portões científicos}
+\begin{tabularx}{\linewidth}{@{}r l X@{}}\toprule Etapa & Módulo & Estado \\\midrule
+1 & ADTS-SOLV & Implementação principal; qualificação física/angular parcial. \\
+2 & SCF e DFT & Desenvolvimento principal entregue. \\
+3 & Integrais e gradientes & Desenvolvimento principal entregue; escala pendente. \\
+4 & Matemática molecular & OPTTS local, Hessiana e conectividade; não IRC exato. \\
+5 & Energia e funcionais & Qualificação atual; R28 com auditorias R29. \\
+6 & ADTS-BFE & Pesquisa futura, não implementada. \\
+7 & Integração científica & Planejada. \\
+8 & Distribuição e NPAD & Planejada. \\
+9 & ADTS-APR & Reconstrução adaptativa de PES com ensembles; adiada. \\\bottomrule\end{tabularx}
+\note{A etapa 5 não está integralmente qualificada. A Rota C PBE0/233 AOs/água não foi executada integralmente; faltam D3, validação externa, IRC rigoroso, escalabilidade de gradientes e LC, e parametrização geral AE. Não ativar BFE/APR ou anunciar produção.}
+\section{Referências complementares e rastreabilidade}
+Os resultados desta edição são evidências arquivadas nas revisões, não cálculos produzidos pela compilação do manual. Para R29, ver \texttt{R29\_AUDIT.md} e arquivos JSON/logs da distribuição de evidências. Referências técnicas consultadas: \href{https://sites.google.com/site/orcainputlibrary/dft-calculations}{ORCA Input Library, DFT calculations}; \href{https://www.faccts.de/docs/orca/7.0/manual/contents/modelchemistries/DensityFunctionalTheory.html}{ORCA 7.0, Density Functional Theory}; \href{https://orca-manual.mpi-muelheim.mpg.de/contents/modelchemistries/dispersioncorrections.html}{ORCA 7.0, Dispersion Corrections}; \href{https://mattermodeling.stackexchange.com/questions/11460/which-is-better-for-binding-energies-dft-d3-or-ri-mp2}{Matter Modeling, DFT-D3 versus RI-MP2} (discussão técnica, não benchmark primário). A referência de software não impõe replicar o ORCA.

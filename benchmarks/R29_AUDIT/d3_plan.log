@@ -1,0 +1,2 @@
+ADTS INPUT/EXECUTION ERROR [ADTS-RUN-002]: D3 unavailable: install optional dftd3 library; no fallback to D2
+Inspect logs/events.jsonl and traceback; preserve the input and completed results.

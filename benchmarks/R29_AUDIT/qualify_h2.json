@@ -1,0 +1,224 @@
+{
+  "status": "sampled_protocol_passed",
+  "selected_grid": [
+    50,
+    29,
+    1
+  ],
+  "profiles": [
+    {
+      "grid": [
+        120,
+        77,
+        1
+      ],
+      "points_per_atom": 243600,
+      "is_reference": true,
+      "reference_angular_pass": true,
+      "max_rotation_gradient_error": 1.58182608696021e-12,
+      "max_rotation_energy_error": 1.3322676295501878e-15,
+      "max_reference_energy_difference": null,
+      "max_reference_gradient_difference": null,
+      "seconds": 50.20323239300001,
+      "evaluations": 3,
+      "passed": false,
+      "samples": [
+        {
+          "geometry": 0,
+          "orientation": 0,
+          "E": -1.154310948811629
+        },
+        {
+          "geometry": 0,
+          "orientation": 1,
+          "E": -1.1543109488116303
+        },
+        {
+          "geometry": 0,
+          "orientation": 2,
+          "E": -1.1543109488116288
+        }
+      ]
+    },
+    {
+      "grid": [
+        100,
+        65,
+        1
+      ],
+      "points_per_atom": 145400,
+      "is_reference": false,
+      "reference_angular_pass": true,
+      "max_rotation_gradient_error": 1.2317570985709013e-11,
+      "max_rotation_energy_error": 5.906386491005833e-14,
+      "max_reference_energy_difference": 1.8274270985330077e-13,
+      "max_reference_gradient_difference": 1.0809694805935521e-10,
+      "seconds": 4.52846045199999,
+      "evaluations": 3,
+      "passed": true,
+      "samples": [
+        {
+          "geometry": 0,
+          "orientation": 0,
+          "E": -1.1543109488117524
+        },
+        {
+          "geometry": 0,
+          "orientation": 1,
+          "E": -1.154310948811768
+        },
+        {
+          "geometry": 0,
+          "orientation": 2,
+          "E": -1.1543109488118115
+        }
+      ]
+    },
+    {
+      "grid": [
+        75,
+        41,
+        1
+      ],
+      "points_per_atom": 44250,
+      "is_reference": false,
+      "reference_angular_pass": true,
+      "max_rotation_gradient_error": 3.9427262522422244e-10,
+      "max_rotation_energy_error": 6.493694471032541e-12,
+      "max_reference_energy_difference": 4.856803847985702e-11,
+      "max_reference_gradient_difference": 4.128096770615744e-10,
+      "seconds": 1.7277808029999733,
+      "evaluations": 3,
+      "passed": true,
+      "samples": [
+        {
+          "geometry": 0,
+          "orientation": 0,
+          "E": -1.1543109488537047
+        },
+        {
+          "geometry": 0,
+          "orientation": 1,
+          "E": -1.1543109488601984
+        },
+        {
+          "geometry": 0,
+          "orientation": 2,
+          "E": -1.154310948858124
+        }
+      ]
+    },
+    {
+      "grid": [
+        50,
+        29,
+        1
+      ],
+      "points_per_atom": 15100,
+      "is_reference": false,
+      "reference_angular_pass": true,
+      "max_rotation_gradient_error": 2.2890574305501507e-08,
+      "max_rotation_energy_error": 3.947289162198331e-10,
+      "max_reference_energy_difference": 1.7023875642507846e-09,
+      "max_reference_gradient_difference": 1.4231869922107347e-07,
+      "seconds": 0.7283530700000256,
+      "evaluations": 3,
+      "passed": true,
+      "samples": [
+        {
+          "geometry": 0,
+          "orientation": 0,
+          "E": -1.1543109475039701
+        },
+        {
+          "geometry": 0,
+          "orientation": 1,
+          "E": -1.1543109473500508
+        },
+        {
+          "geometry": 0,
+          "orientation": 2,
+          "E": -1.1543109471092412
+        }
+      ]
+    }
+  ],
+  "reference_grid": [
+    120,
+    77,
+    1
+  ],
+  "rotations": [
+    [
+      [
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    [
+      [
+        -0.3484190098572056,
+        -0.9353494015579304,
+        -0.06103843523015108
+      ],
+      [
+        0.30731365522120935,
+        -0.1755089074124359,
+        0.9352833478328759
+      ],
+      [
+        -0.8855295087599865,
+        0.30711255334830256,
+        0.3485962832434995
+      ]
+    ],
+    [
+      [
+        -0.7522704150202559,
+        -0.5311343598809414,
+        -0.3898531960098758
+      ],
+      [
+        0.6489632265226852,
+        -0.4951910777721005,
+        -0.5776093204893525
+      ],
+      [
+        0.11373633239434948,
+        -0.687518791196843,
+        0.7172042654953426
+      ]
+    ]
+  ],
+  "geometries_bohr": [
+    [
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.4000000000000001
+      ]
+    ]
+  ],
+  "thresholds": {
+    "rotation_gradient_atom_norm": 1e-05,
+    "energy": 2e-06,
+    "reference_gradient_atom_norm": 5e-06
+  },
+  "scope": "sampled fixed-grid preflight; all orientations compared to a finer reference; same cavity, no certification of solvent, roots or global continuity"
+}

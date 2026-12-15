@@ -23,3 +23,5 @@ R27 candidate: 5.3 sampled angular and fixed-grid preflight improved; 5.4 D2 ava
 R27.1 handoff: no new Stage 5 research functionality until chemical/computational qualification of progressively larger reactive systems. Standardize local OPTTS; verification via OPTTS-CONNECT. D3, LC trajectory/large-system domain and AE parameters are explicitly nonqualified. Stage 5 not fully closed; BFE and APR remain future work. See docs/R27_1_STANDARD.md.
 
 R28: strengthen standard input, evidence checks, output and dense solvent efficiency without changing local OPTTS algorithm. Maintain Stage 5 qualification until solvent angular and physical tests, derivative continuity, D3, larger systems and mechanism transfer are supported. Do not activate BFE/APR or declare production qualification.
+
+R29: qualification layer on R28; prioritize solvent/diffuse/reactive systems, controlled integral benchmarks, D3 dependency and LC trajectory qualification. Preserve OPTTS standard; no global search or new functional. Updated manual chapter 11 documents stages 1–9 and outstanding gates. Stage 5 remains open.
