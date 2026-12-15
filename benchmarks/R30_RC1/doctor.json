@@ -1,0 +1,50 @@
+{
+  "version": "0.27-rc1",
+  "python": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "dependencies": {
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "numba": "0.65.1",
+    "threadpoolctl": "3.6.0"
+  },
+  "affinity_cpus": 5,
+  "available_memory_bytes": 3624022016,
+  "scratch": "/mnt/data/r30/ADTS_R29_AUDIT",
+  "scratch_free_bytes": 31943630848,
+  "slurm": {},
+  "thread_pools": [
+    {
+      "user_api": "blas",
+      "internal_api": "openblas",
+      "num_threads": 5,
+      "prefix": "libscipy_openblas",
+      "filepath": "/opt/pyvenv/lib/python3.13/site-packages/numpy.libs/libscipy_openblas64_-fdde5778.so",
+      "version": "0.3.30",
+      "threading_layer": "pthreads",
+      "architecture": "SkylakeX"
+    },
+    {
+      "user_api": "blas",
+      "internal_api": "openblas",
+      "num_threads": 1,
+      "prefix": "libscipy_openblas",
+      "filepath": "/opt/pyvenv/lib/python3.13/site-packages/scipy.libs/libscipy_openblas-6cdc3b4a.so",
+      "version": "0.3.30",
+      "threading_layer": "pthreads",
+      "architecture": "SkylakeX"
+    }
+  ],
+  "jit_smoke": "PASS",
+  "scratch_write": "PASS",
+  "internal_version": "0.41",
+  "standard_profile": "R30-local-v1",
+  "d3": {
+    "import_and_parameter_lookup": "unavailable_or_failed",
+    "error": "No module named 'dftd3'",
+    "molecular_qualification": "not established"
+  },
+  "lc_scope": "experimental SP/ENGRAD/PLAN, <=40 AOs, gas restricted singlets",
+  "output_layout": "job.adts/",
+  "release_scope": "limited test candidate; not production-qualified"
+}

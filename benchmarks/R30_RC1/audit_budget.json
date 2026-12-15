@@ -1,0 +1,44 @@
+{
+  "schema": "adts-r30-audit-v1",
+  "status": "incomplete",
+  "mode": "fd",
+  "model": {
+    "schema": "adts-energy-v1",
+    "label": "PBE0",
+    "method": "pbe0",
+    "exact_exchange_fraction": 0.25,
+    "dispersion": "none",
+    "range_separation": "none",
+    "own_method": "not_implemented"
+  },
+  "basis": "sto-3g",
+  "charge": 0,
+  "multiplicity": 1,
+  "grid": [
+    100,
+    65,
+    1
+  ],
+  "surface_n": null,
+  "geometry_bohr": [
+    [
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.4000000000000001
+    ]
+  ],
+  "thresholds": {
+    "fd": 1e-06,
+    "rotation_gradient": 1e-05,
+    "rotation_energy": 2e-06
+  },
+  "evaluations": [],
+  "tests": [],
+  "error": "Insufficient evaluation budget or screened derivatives not allowed",
+  "required_evaluations": 6
+}

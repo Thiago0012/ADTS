@@ -1,0 +1,46 @@
+{
+  "scope": "independent closed-form RHF H2/STO-3G near equilibrium; not independent software or chemical accuracy",
+  "rows": [
+    {
+      "R_bohr": 1.2,
+      "E_ADTS": -1.1103338824934266,
+      "E_reference": -1.110333882493427,
+      "energy_error": 4.440892098500626e-16,
+      "gradient_ADTS": -0.10658557067311503,
+      "gradient_reference": -0.10658557067870036,
+      "gradient_error": 5.585337747859853e-12,
+      "seconds": 26.99441526800001
+    },
+    {
+      "R_bohr": 1.4,
+      "E_ADTS": -1.1167143251757685,
+      "E_reference": -1.1167143251757694,
+      "energy_error": 8.881784197001252e-16,
+      "gradient_ADTS": 0.02845405716251731,
+      "gradient_reference": 0.028454057165450127,
+      "gradient_error": 2.932817183554093e-12,
+      "seconds": 0.03285893299999998
+    },
+    {
+      "R_bohr": 1.6,
+      "E_ADTS": -1.1031409708106323,
+      "E_reference": -1.103140970810633,
+      "energy_error": 6.661338147750939e-16,
+      "gradient_ADTS": 0.09979324557624186,
+      "gradient_reference": 0.0997932455792938,
+      "gradient_error": 3.0519337057555163e-12,
+      "seconds": 0.033316857000045275
+    },
+    {
+      "R_bohr": 1.8,
+      "E_ADTS": -1.078982212392186,
+      "E_reference": -1.0789822123921866,
+      "energy_error": 6.661338147750939e-16,
+      "gradient_ADTS": 0.13786823480932842,
+      "gradient_reference": 0.1378682348118776,
+      "gradient_error": 2.549183086841822e-12,
+      "seconds": 0.04485907000002953
+    }
+  ],
+  "passed": true
+}

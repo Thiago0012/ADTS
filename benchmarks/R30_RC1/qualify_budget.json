@@ -1,0 +1,34 @@
+{
+  "schema": "adts-r30-grid-qualification",
+  "status": "incomplete",
+  "model": {
+    "schema": "adts-energy-v1",
+    "label": "PBE0",
+    "method": "pbe0",
+    "exact_exchange_fraction": 0.25,
+    "dispersion": "none",
+    "range_separation": "none",
+    "own_method": "not_implemented"
+  },
+  "basis": "sto-3g",
+  "budget": 1,
+  "required_evaluations": 12,
+  "evaluations": [],
+  "input_hashes": {
+    "/mnt/data/r30/tests/jobs/H2_grid.inp": "b1bb16f782b9465c449e56fe29da6eabbcd298ab6bba97f72b208c2fa21fea69"
+  },
+  "geometry_bohr": [
+    [
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.4000000000000001
+    ]
+  ],
+  "cavity": null,
+  "error": "RuntimeError('Qualification evaluation budget insufficient before execution')"
+}

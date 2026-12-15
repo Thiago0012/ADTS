@@ -37,3 +37,6 @@ Stage 5 operational development scope frozen; qualification open. Four new engin
 
 ## R29-AUDIT (15 December 2026)
 Stage 5 remains in qualification. Improved angular sampling and independent grid reference, real OH common-pivot directional passes, GC2-974 water sampled passes, H2 grid qualification and isolated LC common-anchor tests. D3 dependency missing; full Rota C, rigorous IRC, external validation and larger-system scaling pending. Manual updated with chapter 11; R22 edition preserved. No BFE/APR implementation.
+
+## R30 / v0.27-rc1 (15 December 2026)
+Limited test candidate only. Independent H2 analytic s-integral RHF comparison at four distances and frequency check, native H2/NH3 regressions, stricter gradient/spectrum and budget contracts. DFT requalification interrupted; historical limitations remain explicitly open. Stage 5 remains in qualification. No BFE/APR implementation or stable release.
