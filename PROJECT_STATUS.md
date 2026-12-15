@@ -31,3 +31,6 @@ R24 v0.36 experimental: seven STO-3G molecular cases and three additional diffus
 
 ## R27.1-STANDARD (15 December 2026)
 Stage 5 operational development scope frozen; qualification open. Four new engine Python files (344 total), all previous 340 preserved. Standard local OPTTS, fixed default DFT grid, clear failures, explicit protocol identity. 19/19 contract checks, native NH3 HF OPTTS and OPTTS-CONNECT (537 E/g, 4/4 branches), PBE-D2 local equivalence, LC water ENGRAD and sampled grid audit, budget failure exit 2. No exact IRC or general performance claim. D3 missing, LC trajectory qualification and AE generalization open. BFE/APR deferred.
+
+## R28-QUAL (15 December 2026)
+353 engine Python files; original 344 unchanged. Final qualification suite 9/9 expected outcomes (8 successful tasks + 1 expected budget failure), 31 contract tests, H2 replay 0 new E/g, native H2O GC2 exact dense residual cache numerical equivalence, 17-atom 65-AO HF RC single E/g pre-integration, full-basis 233-AO plan only. Water GC2 directional pass, one rotation fails angular target. LC limited to previous domain. Stage 5 remains in qualification. See docs/R28_QUAL.md.

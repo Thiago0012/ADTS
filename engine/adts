@@ -8,11 +8,11 @@ if [[ -z "${ADTS_PYTHON:-}" ]]; then
   [[ -x "$PYTHON" ]] || { echo 'ADTS: Python configurado nao existe; execute instalar.sh novamente.' >&2; exit 2; }
  elif [[ -x "$ROOT/.venv/bin/python" ]]; then PYTHON="$ROOT/.venv/bin/python"; fi
 fi
-if [[ "${1:-}" == "qualify" ]]; then shift; exec "$PYTHON" -u "$ROOT/R12/qualify_standard_r27.py" "$@"; fi
+if [[ "${1:-}" == "qualify" ]]; then shift; exec "$PYTHON" -u "$ROOT/R12/qualify_r28.py" "$@"; fi
 if [[ "${1:-}" == "mathtest" ]]; then shift; exec "$PYTHON" -u "$ROOT/R12/test_math_r22.py" "$@"; fi
 if [[ "${1:-}" == "networktest" ]]; then shift; exec "$PYTHON" -u "$ROOT/R12/test_network_r22.py" "$@"; fi
 if [[ "${1:-}" == "eritest" ]]; then shift; exec "$PYTHON" -u "$ROOT/R12/test_eri_r20.py" "$@"; fi
 if [[ "${1:-}" == "scftest" ]]; then shift; exec "$PYTHON" -u "$ROOT/R12/test_final_r18.py" "$@"; fi
 if [[ "${1:-}" == "solvtest" ]]; then shift; exec "$PYTHON" -u "$ROOT/R12/test_solv_r16.py" "$@"; fi
-if [[ "${1:-}" == "doctor" ]]; then shift; exec "$PYTHON" -u "$ROOT/R12/standard_r27.py" "$@"; fi
-exec "$PYTHON" -u "$ROOT/R12/run_r27_standard.py" "$@"
+if [[ "${1:-}" == "doctor" ]]; then shift; exec "$PYTHON" -u "$ROOT/R12/doctor_r28.py" "$@"; fi
+exec "$PYTHON" -u "$ROOT/R12/run_r28.py" "$@"

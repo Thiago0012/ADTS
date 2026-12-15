@@ -21,3 +21,5 @@ Stage 5 update: 5.3 internal molecular/directional tests expanded, angular and e
 R27 candidate: 5.3 sampled angular and fixed-grid preflight improved; 5.4 D2 available, D3 blocked; 5.5 bounded native LC Cholesky E/g integrated; 5.6 AE proof of concept, no general parameters; 5.7 NH3 displaced-minimum equivalence pilot; 5.8 internal regressions incl. 33-AO silicate, broader qualification pending. No production/public release.
 
 R27.1 handoff: no new Stage 5 research functionality until chemical/computational qualification of progressively larger reactive systems. Standardize local OPTTS; verification via OPTTS-CONNECT. D3, LC trajectory/large-system domain and AE parameters are explicitly nonqualified. Stage 5 not fully closed; BFE and APR remain future work. See docs/R27_1_STANDARD.md.
+
+R28: strengthen standard input, evidence checks, output and dense solvent efficiency without changing local OPTTS algorithm. Maintain Stage 5 qualification until solvent angular and physical tests, derivative continuity, D3, larger systems and mechanism transfer are supported. Do not activate BFE/APR or declare production qualification.

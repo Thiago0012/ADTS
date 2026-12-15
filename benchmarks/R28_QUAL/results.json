@@ -1,0 +1,743 @@
+{
+  "revision": "R28-QUAL",
+  "version": "0.40",
+  "scope": "development qualification, not production certification",
+  "initial_suite": [
+    {
+      "case": "H_atom",
+      "expected": 0,
+      "exit": 0,
+      "seconds": 27.064239825999948,
+      "status": "gradient_computed",
+      "E": -0.4665818503784861,
+      "evaluations": 1,
+      "error": null,
+      "classification": {
+        "kind": null,
+        "gradient_norm": null,
+        "frequencies_cm1": null,
+        "index": null,
+        "near_zero": null,
+        "hessian_step_error": null
+      },
+      "peak_RSS_MiB": 404.34765625
+    },
+    {
+      "case": "H2_opt",
+      "expected": 0,
+      "exit": 0,
+      "seconds": 0.4254264520000106,
+      "status": "minimum_nuclear",
+      "E": -1.1175058851570947,
+      "evaluations": 9,
+      "error": null,
+      "classification": {
+        "kind": "minimum",
+        "gradient_norm": 7.271235784562964e-07,
+        "frequencies_cm1": [
+          5481.272759380502
+        ],
+        "index": 0,
+        "near_zero": 0,
+        "hessian_step_error": 2.6202929630514404e-05
+      },
+      "peak_RSS_MiB": 405.47265625
+    },
+    {
+      "case": "H2_freq",
+      "expected": 0,
+      "exit": 0,
+      "seconds": 0.09379517299998952,
+      "status": "frequencies_computed_nonstationary",
+      "E": -1.11085039771514,
+      "evaluations": 5,
+      "error": null,
+      "classification": {
+        "kind": "unconfirmed",
+        "gradient_norm": 0.10434484209301903,
+        "frequencies_cm1": [
+          4208.604572199006
+        ],
+        "index": 0,
+        "near_zero": 0,
+        "hessian_step_error": 1.5507637912137717e-05
+      },
+      "peak_RSS_MiB": 405.47265625
+    },
+    {
+      "case": "OH_radical",
+      "expected": 0,
+      "exit": 0,
+      "seconds": 14.5184204279999,
+      "status": "gradient_computed",
+      "E": -75.65705240523621,
+      "evaluations": 1,
+      "error": null,
+      "classification": {
+        "kind": null,
+        "gradient_norm": null,
+        "frequencies_cm1": null,
+        "index": null,
+        "near_zero": null,
+        "hessian_step_error": null
+      },
+      "peak_RSS_MiB": 492.80859375
+    },
+    {
+      "case": "water_gc2",
+      "expected": 0,
+      "exit": 0,
+      "seconds": 13.341335781999987,
+      "status": "gradient_computed",
+      "E": -75.25491453634547,
+      "evaluations": 1,
+      "error": null,
+      "classification": {
+        "kind": null,
+        "gradient_norm": null,
+        "frequencies_cm1": null,
+        "index": null,
+        "near_zero": null,
+        "hessian_step_error": null
+      },
+      "peak_RSS_MiB": 536.4765625
+    },
+    {
+      "case": "water_LC",
+      "expected": 0,
+      "exit": 0,
+      "seconds": 21.36994506499991,
+      "status": "gradient_computed",
+      "E": -74.53088499646509,
+      "evaluations": 1,
+      "error": null,
+      "classification": {
+        "kind": null,
+        "gradient_norm": null,
+        "frequencies_cm1": null,
+        "index": null,
+        "near_zero": null,
+        "hessian_step_error": null
+      },
+      "peak_RSS_MiB": 538.54296875
+    },
+    {
+      "case": "water_d2",
+      "expected": 0,
+      "exit": 0,
+      "seconds": 3.660396589999891,
+      "status": "gradient_computed",
+      "E": -75.22540283587956,
+      "evaluations": 1,
+      "error": null,
+      "classification": {
+        "kind": null,
+        "gradient_norm": null,
+        "frequencies_cm1": null,
+        "index": null,
+        "near_zero": null,
+        "hessian_step_error": null
+      },
+      "peak_RSS_MiB": 564.91796875
+    },
+    {
+      "case": "NH3_ts",
+      "expected": 0,
+      "exit": 0,
+      "seconds": 5.456629141000121,
+      "status": "index1_nuclear",
+      "E": -55.43766531021018,
+      "evaluations": 46,
+      "error": null,
+      "classification": {
+        "kind": "index1",
+        "gradient_norm": 1.5493429475125312e-07,
+        "frequencies_cm1": [
+          -1081.3789358637991,
+          1866.4444208603538,
+          1866.4497411749792,
+          4023.614854411571,
+          4363.450823922525,
+          4363.451548284028
+        ],
+        "index": 1,
+        "near_zero": 0,
+        "hessian_step_error": 3.404993971496764e-06
+      },
+      "peak_RSS_MiB": 565.04296875
+    },
+    {
+      "case": "budget_failure",
+      "expected": 2,
+      "exit": 2,
+      "seconds": 0.1627055599999494,
+      "status": "incomplete",
+      "E": null,
+      "evaluations": 1,
+      "error": "RuntimeError('New evaluation budget exhausted')",
+      "classification": {
+        "kind": null,
+        "gradient_norm": null,
+        "frequencies_cm1": null,
+        "index": null,
+        "near_zero": null,
+        "hessian_step_error": null
+      },
+      "peak_RSS_MiB": 565.04296875
+    },
+    {
+      "case": "silicate_RC",
+      "expected": 0,
+      "exit": 0,
+      "seconds": 100.12032053100006,
+      "status": "gradient_computed",
+      "E": -1166.0137922015022,
+      "evaluations": 1,
+      "error": null,
+      "classification": {
+        "kind": null,
+        "gradient_norm": null,
+        "frequencies_cm1": null,
+        "index": null,
+        "near_zero": null,
+        "hessian_step_error": null
+      },
+      "peak_RSS_MiB": 584.91796875
+    }
+  ],
+  "final_suite": [
+    {
+      "case": "H_atom",
+      "expected": 0,
+      "exit": 0,
+      "seconds": 33.64850468900022,
+      "status": "gradient_computed",
+      "E": -0.4665818503784861,
+      "evaluations": 1,
+      "error": null,
+      "classification": {
+        "kind": null,
+        "gradient_norm": null,
+        "frequencies_cm1": null,
+        "index": null,
+        "near_zero": null,
+        "hessian_step_error": null
+      },
+      "peak_RSS_MiB": 405.3125
+    },
+    {
+      "case": "H2_opt",
+      "expected": 0,
+      "exit": 0,
+      "seconds": 0.4703302440002517,
+      "status": "minimum_nuclear",
+      "E": -1.1175058851570947,
+      "evaluations": 9,
+      "error": null,
+      "classification": {
+        "kind": "minimum",
+        "gradient_norm": 7.271235784562964e-07,
+        "frequencies_cm1": [
+          5481.272759380502
+        ],
+        "index": 0,
+        "near_zero": 0,
+        "hessian_step_error": 2.6202929630514404e-05
+      },
+      "peak_RSS_MiB": 406.5625
+    },
+    {
+      "case": "H2_freq",
+      "expected": 0,
+      "exit": 0,
+      "seconds": 0.10749062600007164,
+      "status": "frequencies_computed_nonstationary",
+      "E": -1.11085039771514,
+      "evaluations": 5,
+      "error": null,
+      "classification": {
+        "kind": "unconfirmed",
+        "gradient_norm": 0.10434484209301903,
+        "frequencies_cm1": [
+          4208.604572199006
+        ],
+        "index": 0,
+        "near_zero": 0,
+        "hessian_step_error": 1.5507637912137717e-05
+      },
+      "peak_RSS_MiB": 406.5625
+    },
+    {
+      "case": "OH_radical",
+      "expected": 0,
+      "exit": 0,
+      "seconds": 15.420238189999964,
+      "status": "gradient_computed",
+      "E": -75.65705240523621,
+      "evaluations": 1,
+      "error": null,
+      "classification": {
+        "kind": null,
+        "gradient_norm": null,
+        "frequencies_cm1": null,
+        "index": null,
+        "near_zero": null,
+        "hessian_step_error": null
+      },
+      "peak_RSS_MiB": 493.046875
+    },
+    {
+      "case": "water_gc2",
+      "expected": 0,
+      "exit": 0,
+      "seconds": 13.791910151000138,
+      "status": "gradient_computed",
+      "E": -75.25491453634547,
+      "evaluations": 1,
+      "error": null,
+      "classification": {
+        "kind": null,
+        "gradient_norm": null,
+        "frequencies_cm1": null,
+        "index": null,
+        "near_zero": null,
+        "hessian_step_error": null
+      },
+      "peak_RSS_MiB": 559.8359375
+    },
+    {
+      "case": "water_LC",
+      "expected": 0,
+      "exit": 0,
+      "seconds": 18.549895022999863,
+      "status": "gradient_computed",
+      "E": -74.53088499646509,
+      "evaluations": 1,
+      "error": null,
+      "classification": {
+        "kind": null,
+        "gradient_norm": null,
+        "frequencies_cm1": null,
+        "index": null,
+        "near_zero": null,
+        "hessian_step_error": null
+      },
+      "peak_RSS_MiB": 559.8359375
+    },
+    {
+      "case": "water_d2",
+      "expected": 0,
+      "exit": 0,
+      "seconds": 3.422099395999794,
+      "status": "gradient_computed",
+      "E": -75.22540283587956,
+      "evaluations": 1,
+      "error": null,
+      "classification": {
+        "kind": null,
+        "gradient_norm": null,
+        "frequencies_cm1": null,
+        "index": null,
+        "near_zero": null,
+        "hessian_step_error": null
+      },
+      "peak_RSS_MiB": 567.98828125
+    },
+    {
+      "case": "NH3_ts",
+      "expected": 0,
+      "exit": 0,
+      "seconds": 3.4289475600003243,
+      "status": "index1_nuclear",
+      "E": -55.43766531021018,
+      "evaluations": 46,
+      "error": null,
+      "classification": {
+        "kind": "index1",
+        "gradient_norm": 1.5493429475125312e-07,
+        "frequencies_cm1": [
+          -1081.3789358637991,
+          1866.4444208603538,
+          1866.4497411749792,
+          4023.614854411571,
+          4363.450823922525,
+          4363.451548284028
+        ],
+        "index": 1,
+        "near_zero": 0,
+        "hessian_step_error": 3.404993971496764e-06
+      },
+      "peak_RSS_MiB": 568.11328125
+    },
+    {
+      "case": "budget_failure",
+      "expected": 2,
+      "exit": 2,
+      "seconds": 0.12407456199980516,
+      "status": "incomplete",
+      "E": null,
+      "evaluations": 1,
+      "error": "RuntimeError('New evaluation budget exhausted')",
+      "classification": {
+        "kind": null,
+        "gradient_norm": null,
+        "frequencies_cm1": null,
+        "index": null,
+        "near_zero": null,
+        "hessian_step_error": null
+      },
+      "peak_RSS_MiB": 568.11328125
+    }
+  ],
+  "contract": {
+    "checks": {
+      "valid_HF": true,
+      "unsupported_method": true,
+      "ignored_ax": true,
+      "ignored_omega": true,
+      "atom_frequency": true,
+      "too_many_electrons": true,
+      "radical_RDFT": true,
+      "open_shell_DFT": true,
+      "invalid_LC_tol": true,
+      "LC_optimization": true,
+      "geometry_collision": true,
+      "geometry_nan": true,
+      "geometry_shape": true,
+      "valid_ledger_and_gradient": true,
+      "bad_energy": true,
+      "bad_trace": true,
+      "bad_residual": true,
+      "bad_spin": true,
+      "bad_gradient_sum": true,
+      "bad_gradient_shape": true,
+      "bad_gradient_nan": true,
+      "nonstationary_frequency": true,
+      "ambiguous_frequency": true,
+      "missing_frequency": true,
+      "stationary_minimum": true,
+      "separate_folder": true,
+      "stale_exports_archived": true,
+      "existing_output": true,
+      "output_symlink": true,
+      "dense_plan_reject": true,
+      "cg_plan_accept": true
+    },
+    "total": 31,
+    "passed": 31
+  },
+  "solvent_comparison": {
+    "cavity": {
+      "points": 1770,
+      "rhs_count": 8,
+      "charge_error": 0.0,
+      "direct_residual": 4.601918326821815e-14,
+      "old_seconds": 1.5585979349998524,
+      "new_seconds": 0.03153385599989633,
+      "matrix_bytes": 25063200,
+      "passed": true
+    },
+    "molecule": {
+      "case": "H2O PBE0/STO-3G GC2-590 Lebedev75/590",
+      "E": -75.25490851752018,
+      "energy_error": 0.0,
+      "gradient_error": 0.0,
+      "old_seconds": [
+        5.448315212000125,
+        5.730095555999924
+      ],
+      "new_seconds": [
+        6.357731923000301,
+        4.464331272999971
+      ],
+      "old_median": 5.589205384000024,
+      "new_median": 5.411031598000136,
+      "solvent_meta": {
+        "nonpolar_area_energy": 0.0,
+        "electrostatic_energy": -0.01004201061709956,
+        "scheme": "lebedev-gc2",
+        "width": 0.25,
+        "surface_points": 1770,
+        "induced_charge": -0.00891780883492807,
+        "surface_residual": 1.5226948125118624e-14,
+        "solver": "dense",
+        "packed_potential_bytes": 396480,
+        "exposure_sum": 964.9386391621149,
+        "model": "ADTS-SOLV-GC2",
+        "nonpolar_profile": null,
+        "sasa_angstrom2": null,
+        "residual_operator": "dense_cached_exact_matrix",
+        "retained_cavity_bytes": 25063200
+      },
+      "passed": true
+    }
+  },
+  "directional_audit": [
+    {
+      "case": "water_gc2",
+      "fd_h": 0.024660018944189233,
+      "fd_half": 0.024659796309833837,
+      "analytic": 0.024659722189666843,
+      "directional_error": 7.412016699362423e-08,
+      "rotation_gradient_error": 1.186029742989217e-05,
+      "rotation_energy_error": 8.974951271056852e-07,
+      "directional_pass": true,
+      "angular_pass": false,
+      "seconds": 54.59721269800002,
+      "additional_evaluations": 5
+    },
+    {
+      "case": "water_LC",
+      "fd_h": 0.028999427506448683,
+      "fd_half": 0.02899920518473209,
+      "analytic": 0.02899913131922767,
+      "directional_error": 7.386550442134432e-08,
+      "rotation_gradient_error": 3.8303991881233346e-06,
+      "rotation_energy_error": 1.223503716119012e-07,
+      "directional_pass": true,
+      "angular_pass": true,
+      "seconds": 29.984228925000025,
+      "additional_evaluations": 5
+    }
+  ],
+  "interrupted_audit": "Interrupted after >4 minutes without completed first directional audit; no result for OH/GC2/LC in that batch.\n",
+  "sampled_qualify_water": {
+    "status": "sampled_protocol_passed",
+    "selected_grid": [
+      75,
+      41,
+      1
+    ],
+    "profiles": [
+      {
+        "grid": [
+          100,
+          65,
+          1
+        ],
+        "points_per_atom": 145400,
+        "max_rotation_gradient_error": 8.31116448647435e-06,
+        "max_rotation_energy_error": 1.13147466151986e-06,
+        "max_reference_energy_difference": 0.0,
+        "max_reference_gradient_difference": 0.0,
+        "seconds": 59.474080932000106,
+        "evaluations": 2,
+        "passed": true
+      },
+      {
+        "grid": [
+          75,
+          41,
+          1
+        ],
+        "points_per_atom": 44250,
+        "max_rotation_gradient_error": 5.48364484076469e-06,
+        "max_rotation_energy_error": 8.562602005213193e-07,
+        "max_reference_energy_difference": 2.583188063454145e-07,
+        "max_reference_gradient_difference": 2.4581570169449063e-06,
+        "seconds": 7.227032845999929,
+        "evaluations": 2,
+        "passed": true
+      },
+      {
+        "grid": [
+          50,
+          29,
+          1
+        ],
+        "points_per_atom": 15100,
+        "max_rotation_gradient_error": 2.2986280101763845e-05,
+        "max_rotation_energy_error": 2.1257883560110713e-06,
+        "max_reference_energy_difference": 1.8802682006935356e-06,
+        "max_reference_gradient_difference": 2.6303080446474225e-05,
+        "seconds": 3.7159971350001797,
+        "evaluations": 2,
+        "passed": false
+      }
+    ],
+    "reference_grid": [
+      100,
+      65,
+      1
+    ],
+    "rotations": [
+      [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      [
+        [
+          -0.7522704150202559,
+          -0.5311343598809414,
+          -0.3898531960098758
+        ],
+        [
+          0.6489632265226852,
+          -0.4951910777721005,
+          -0.5776093204893525
+        ],
+        [
+          0.11373633239434948,
+          -0.687518791196843,
+          0.7172042654953426
+        ]
+      ]
+    ],
+    "geometries_bohr": [
+      [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.8088458464917874,
+          0.0,
+          0.0
+        ],
+        [
+          -0.45350970347056474,
+          1.7510712496836036,
+          0.0
+        ]
+      ]
+    ],
+    "thresholds": {
+      "rotation_gradient": 1e-05,
+      "energy": 2e-06,
+      "reference_gradient": 5e-06
+    },
+    "scope": "sampled fixed-grid preflight; solvent and electronic root continuity not certified; no grid change in subsequent search"
+  },
+  "resume": {
+    "status": "minimum_nuclear",
+    "E": -1.1175058851570947,
+    "new_evaluations": 0,
+    "reused": 9,
+    "archives": 1,
+    "manifest_entries": 18,
+    "manifest_mismatches": [],
+    "energy_table": true
+  },
+  "silicate_plan": {
+    "eri_control": {
+      "adjoint": "reverse",
+      "derivative_budget": 0.0,
+      "pivot_policy": "adaptive",
+      "fixed_rank": null
+    },
+    "scf_mode": "adaptive",
+    "xc_cache": {
+      "points": 752250,
+      "bytes": 5614794000,
+      "budget": 373229486,
+      "mode": "stream"
+    },
+    "atoms": 17,
+    "electrons": 100,
+    "orbitals": 233,
+    "pairs": 27261,
+    "primitive_pairs": 87564,
+    "surface_points": 10030,
+    "grid_points": 752250,
+    "requested_memory_bytes": 2097152000,
+    "effective_memory_bytes": 1866147430,
+    "eri_work_bytes": 83128552,
+    "gradient_work_upper_bound_bytes": 110446576,
+    "gradient_tile": 16,
+    "solvent_gradient_work_bytes": 49141920,
+    "nonpolar_work_bytes": 0,
+    "solvent_potential_bytes": 2187422640,
+    "solvent_work_bytes": 289704160,
+    "xc_work_bytes": 60121056,
+    "ao_potential_work_bytes": 184136000,
+    "rank_unknown": true,
+    "disk_factor_plus_adjoint_worst_case_bytes": 11890593936,
+    "free_disk_bytes": 31861895168,
+    "solvent_dense_work_bytes": 2660918880,
+    "solvent_cached_matrix_bytes": 0,
+    "solvent_solver_planned": "cg",
+    "lr_additional_work_bytes": 0,
+    "lr_conservative_combined_bytes": 0,
+    "plan_passed": true,
+    "plan_failures": [],
+    "plan_scope": "estimated arrays by phase; not an RSS or wall-time guarantee; rank unknown"
+  },
+  "insufficient_plan": {
+    "eri_control": {
+      "adjoint": "reverse",
+      "derivative_budget": 0.0,
+      "pivot_policy": "adaptive",
+      "fixed_rank": null
+    },
+    "scf_mode": "adaptive",
+    "xc_cache": {
+      "points": 752250,
+      "bytes": 5614794000,
+      "budget": 419430,
+      "mode": "stream"
+    },
+    "atoms": 17,
+    "electrons": 100,
+    "orbitals": 233,
+    "pairs": 27261,
+    "primitive_pairs": 87564,
+    "surface_points": 10030,
+    "grid_points": 752250,
+    "requested_memory_bytes": 2097152,
+    "effective_memory_bytes": 2097152,
+    "eri_work_bytes": 83128552,
+    "gradient_work_upper_bound_bytes": 110446576,
+    "gradient_tile": 16,
+    "solvent_gradient_work_bytes": 49141920,
+    "nonpolar_work_bytes": 0,
+    "solvent_potential_bytes": 2187422640,
+    "solvent_work_bytes": 289704160,
+    "xc_work_bytes": 60121056,
+    "ao_potential_work_bytes": 184136000,
+    "rank_unknown": true,
+    "disk_factor_plus_adjoint_worst_case_bytes": 11890593936,
+    "free_disk_bytes": 31858102272,
+    "solvent_dense_work_bytes": 2660918880,
+    "solvent_cached_matrix_bytes": 0,
+    "solvent_solver_planned": "cg",
+    "lr_additional_work_bytes": 0,
+    "lr_conservative_combined_bytes": 0,
+    "plan_passed": false,
+    "plan_failures": [
+      "eri_work_bytes",
+      "solvent_work_bytes",
+      "xc_work_bytes",
+      "ao_potential_work_bytes",
+      "gradient_work_upper_bound_bytes",
+      "solvent_gradient_work_bytes"
+    ],
+    "plan_scope": "estimated arrays by phase; not an RSS or wall-time guarantee; rank unknown"
+  },
+  "math_test_exit": 0,
+  "network_test_exit": 0,
+  "baseline_python_engine": 344,
+  "added_python_engine": 9,
+  "engine_python": 353,
+  "limitations": [
+    "D3 unavailable",
+    "LC SP/ENGRAD only",
+    "GC2 angular failure on one rotation",
+    "AE not general",
+    "no full Rota C or external quantum validation",
+    "no exact IRC"
+  ]
+}
