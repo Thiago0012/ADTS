@@ -31,3 +31,6 @@ Native R23 energy plus geometry-only PBE-D2; D3(0)/D3(BJ) optional adapters **un
 
 ## R27-ENERGY v0.39 experimental candidate
 `cd engine && ./adts-r27 --version`. R25 direct and R26 Cholesky LR exchange, R27 sampled grid preflight (`qualify`), native LC ENGRAD in restricted gas-phase singlets up to 40 AOs, NH3 saddle regression, displaced-minimum equivalence and H2 delta-learning pilot. See [R27 development](docs/R27_ENERGY.md) and [benchmarks](benchmarks/R27_ENERGY). R22 remains default. D3 dependency unavailable; LC solvent, diffuse/large-system qualification and transferable AE not ready. No public release.
+
+## Current branch — R27.1-STANDARD (0.39.1 internal)
+The standard executable on this branch is `engine/adts`; R22 is preserved as `engine/adts-r22` and the R27 experimental driver remains `engine/adts-r27`. One local OPTTS algorithm; OPTTS-CONNECT adds downhill branch verification, not another optimizer. See [standard contract and qualification handoff](docs/R27_1_STANDARD.md) and [recorded results](benchmarks/R27_1_STANDARD/results.json). Experimental LC is SP/ENGRAD/PLAN only; D3 unavailable in tested runtime; AE not activated. No public release or production claim.

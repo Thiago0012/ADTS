@@ -28,3 +28,6 @@ R24 v0.36 experimental: seven STO-3G molecular cases and three additional diffus
 
 ## R27 candidate (14 December 2026)
 340 cumulative engine Python sources. R25/R26 LR E/g verified internally on H2/H2O, R27 Si(OH)4 33-AO LC ENGRAD and directional FD pass, NH3 HF OPTTS regression passes. PBE0 angular pilot improved, sampled preflight implemented; LC angular qualification open. NH3 cross-model displaced endpoints correspond (not IRC). AE H2 within-family interpolation only, disabled. D3 and integrated scientific qualification pending. Stage 5 not closed. BFE/APR deferred.
+
+## R27.1-STANDARD (15 December 2026)
+Stage 5 operational development scope frozen; qualification open. Four new engine Python files (344 total), all previous 340 preserved. Standard local OPTTS, fixed default DFT grid, clear failures, explicit protocol identity. 19/19 contract checks, native NH3 HF OPTTS and OPTTS-CONNECT (537 E/g, 4/4 branches), PBE-D2 local equivalence, LC water ENGRAD and sampled grid audit, budget failure exit 2. No exact IRC or general performance claim. D3 missing, LC trajectory qualification and AE generalization open. BFE/APR deferred.

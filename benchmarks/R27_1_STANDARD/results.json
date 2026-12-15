@@ -1,0 +1,438 @@
+{
+  "scope": "internal native molecular regressions, not external chemical or production qualification",
+  "version": "0.39.1",
+  "prior_python_unchanged": 350,
+  "engine_python_count": 344,
+  "contract": {
+    "checks": {
+      "single_algorithm": true,
+      "standard_branch_budget": true,
+      "fixed_default_grid": true,
+      "explicit_grid_preserved": true,
+      "surrogate_rejected": true,
+      "ignored_control_rejected": true,
+      "ignored_fd_rejected": true,
+      "LC_search_rejected": true,
+      "LC_engrad_allowed": true,
+      "collision_rejected": true,
+      "valid_saddle": true,
+      "wrong_index_rejected": true,
+      "unconfirmed_rejected": true,
+      "nan_rejected": true,
+      "near_zero_rejected": true,
+      "no_hessian_rejected": true,
+      "inconsistent_spectrum_rejected": true,
+      "optimizer_failure_rejected": true,
+      "D3_no_silent_fallback": true
+    },
+    "passed": 19,
+    "total": 19,
+    "d3": "D3 unavailable: install optional dftd3 library; no fallback to D2"
+  },
+  "mathtest_exit": 0,
+  "networktest_exit": 0,
+  "packaged_optTS": {
+    "version": "0.39.1",
+    "standard_profile": "R27.1-local-v1",
+    "status": "index1_nuclear",
+    "exit_code": 0,
+    "E": -55.43766531021239,
+    "seconds": 35.556845003000035,
+    "new_evaluations": 39,
+    "peak_RSS_MiB": 408.37890625,
+    "protocol": "29c1ebe3aa71799f3cafe17d020cc37a48d2767141d17af75a30aab1d2a8a0db",
+    "energy_model": {
+      "schema": "adts-energy-v1",
+      "label": "HF",
+      "method": "hf",
+      "exact_exchange_fraction": 1.0,
+      "dispersion": "none",
+      "range_separation": "none",
+      "own_method": "not_implemented"
+    },
+    "grid": [
+      30,
+      12,
+      24
+    ],
+    "kind": "index1",
+    "gradient_norm": 1.2026973136275928e-06,
+    "frequencies_cm1": [
+      -1081.3768283275533,
+      1866.4452188461576,
+      1866.4505436272166,
+      4023.611243943194,
+      4363.447107221268,
+      4363.447833507883
+    ]
+  },
+  "connect": {
+    "version": "0.39.1",
+    "standard_profile": "R27.1-local-v1",
+    "status": "nuclear_connectivity",
+    "exit_code": 0,
+    "E": -55.43766531021239,
+    "seconds": 68.90873494700003,
+    "new_evaluations": 537,
+    "peak_RSS_MiB": 407.00390625,
+    "protocol": "d6a0e93af92789227c43b093ecd90746c8aa8d253596465844e90f8e8406efd9",
+    "energy_model": {
+      "schema": "adts-energy-v1",
+      "label": "HF",
+      "method": "hf",
+      "exact_exchange_fraction": 1.0,
+      "dispersion": "none",
+      "range_separation": "none",
+      "own_method": "not_implemented"
+    },
+    "grid": [
+      30,
+      12,
+      24
+    ],
+    "kind": "index1",
+    "gradient_norm": 1.2026973136275928e-06,
+    "frequencies_cm1": [
+      -1081.3768283275533,
+      1866.4452188461576,
+      1866.4505436272166,
+      4023.611243943194,
+      4363.447107221268,
+      4363.447833507883
+    ]
+  },
+  "connectivity": {
+    "accepted": true,
+    "scope": "nuclear downhill branch agreement, not certified IRC",
+    "path_agreement_tolerance_sqrt_amu_bohr": 0.02,
+    "path_errors_sqrt_amu_bohr": [
+      0.0029573789140510676,
+      0.0029482019878951985
+    ],
+    "endpoint_identity": {
+      "state": "distinct",
+      "rmsd_A": 0.36890076432114416,
+      "max_displacement_A": 0.638954866755148,
+      "max_pair_delta_A": 2.9525850162537133e-07,
+      "delta_E_kcal_mol": 0.0
+    },
+    "matched_endpoints": true,
+    "distinct_endpoints": true,
+    "independent_discretizations": true
+  },
+  "branches": [
+    {
+      "status": "minimum_recovered",
+      "E": -55.455419787533174
+    },
+    {
+      "status": "minimum_recovered",
+      "E": -55.455419787533174
+    },
+    {
+      "status": "minimum_recovered",
+      "E": -55.45541978753315
+    },
+    {
+      "status": "minimum_recovered",
+      "E": -55.45541978753308
+    }
+  ],
+  "barrier_HF_kcal": 11.141102724711107,
+  "pbe_d2": {
+    "version": "0.39.1",
+    "standard_profile": "R27.1-local-v1",
+    "status": "index1_nuclear",
+    "exit_code": 0,
+    "E": -55.69636231416933,
+    "seconds": 263.19383415100003,
+    "new_evaluations": 42,
+    "peak_RSS_MiB": 477.7265625,
+    "protocol": "c571c4bd2d4e3e356809decf8b25404f7b4554413631bcc755e733df5e44e72a",
+    "energy_model": {
+      "schema": "adts-energy-v2",
+      "label": "PBE-D2",
+      "method": "pbe",
+      "exact_exchange_fraction": 0.0,
+      "dispersion": {
+        "kind": "D2",
+        "backend": "native historical ADTS D2",
+        "s6": 0.75,
+        "atm": false,
+        "reference": "10.1002/jcc.20495"
+      },
+      "range_separation": "none",
+      "own_method": "not_implemented"
+    },
+    "grid": [
+      75,
+      41,
+      1
+    ],
+    "kind": "index1",
+    "gradient_norm": 6.723844345710429e-07,
+    "frequencies_cm1": [
+      -876.767442455735,
+      1676.0934000486254,
+      1676.1659707456593,
+      3653.3059113771205,
+      3975.513883826103,
+      3975.5637556646825
+    ]
+  },
+  "LC_engrad": {
+    "version": "0.39.1",
+    "standard_profile": "R27.1-local-v1",
+    "status": "gradient_computed",
+    "exit_code": 0,
+    "E": -74.53010642527643,
+    "seconds": 15.607752968,
+    "new_evaluations": 1,
+    "peak_RSS_MiB": 492.44921875,
+    "protocol": "8c844aa175ce951146423897fe8461858ed188e382f6d389d11aee47eb22cce7",
+    "energy_model": {
+      "schema": "adts-energy-v3",
+      "label": "LC-LDAx/PBEc experimental",
+      "method": "lc-lda-pbec",
+      "exact_exchange_fraction": "100% long range",
+      "range_separation": {
+        "omega": 0.3,
+        "operator": "erf"
+      },
+      "dispersion": "none",
+      "own_method": "not_implemented"
+    },
+    "grid": [
+      75,
+      41,
+      1
+    ],
+    "kind": null,
+    "gradient_norm": null,
+    "frequencies_cm1": null
+  },
+  "equivalence": {
+    "geometry": {
+      "rmsd_A": 0.018567844521053888,
+      "max_A": 0.0214406277516839,
+      "max_internal_distance_A": 0.03713637468351403
+    },
+    "imaginary_mode_overlap": 0.999999999994549,
+    "stationary_index1": true,
+    "candidate_equivalent": true,
+    "scope": "fixed atom order; local saddle/mode and optional displaced-minimum correspondence, not IRC"
+  },
+  "lc_preflight": {
+    "status": "sampled_protocol_passed",
+    "selected_grid": [
+      100,
+      65,
+      1
+    ],
+    "profiles": [
+      {
+        "grid": [
+          100,
+          65,
+          1
+        ],
+        "points_per_atom": 145400,
+        "max_rotation_gradient_error": 5.148763600540396e-07,
+        "max_rotation_energy_error": 1.1455441040197911e-08,
+        "max_reference_energy_difference": 0.0,
+        "max_reference_gradient_difference": 0.0,
+        "seconds": 103.68651073500001,
+        "evaluations": 6,
+        "passed": true
+      },
+      {
+        "grid": [
+          75,
+          41,
+          1
+        ],
+        "points_per_atom": 44250,
+        "max_rotation_gradient_error": 5.953353521652438e-06,
+        "max_rotation_energy_error": 3.458013537738225e-07,
+        "max_reference_energy_difference": 5.377568896847151e-07,
+        "max_reference_gradient_difference": 5.233088952089071e-06,
+        "seconds": 17.711872626,
+        "evaluations": 6,
+        "passed": false
+      },
+      {
+        "grid": [
+          50,
+          29,
+          1
+        ],
+        "points_per_atom": 15100,
+        "max_rotation_gradient_error": 4.924098954257189e-05,
+        "max_rotation_energy_error": 6.7700501915624045e-06,
+        "max_reference_energy_difference": 6.025735643788721e-06,
+        "max_reference_gradient_difference": 4.6421884354302945e-05,
+        "seconds": 6.60014963399999,
+        "evaluations": 6,
+        "passed": false
+      }
+    ],
+    "reference_grid": [
+      100,
+      65,
+      1
+    ],
+    "rotations": [
+      [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      [
+        [
+          -0.7522704150202559,
+          -0.5311343598809414,
+          -0.3898531960098758
+        ],
+        [
+          0.6489632265226852,
+          -0.4951910777721005,
+          -0.5776093204893525
+        ],
+        [
+          0.11373633239434948,
+          -0.687518791196843,
+          0.7172042654953426
+        ]
+      ],
+      [
+        [
+          -0.4109313153652665,
+          0.8719298718729884,
+          0.26622124743852765
+        ],
+        [
+          -0.5908315989616073,
+          -0.03231639805003999,
+          -0.8061474257761677
+        ],
+        [
+          -0.6943007098661517,
+          -0.48856314735418327,
+          0.5284435403396777
+        ]
+      ]
+    ],
+    "geometries_bohr": [
+      [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.4299999999975623,
+          0.0,
+          1.099999999993764
+        ],
+        [
+          -1.4299999999975623,
+          0.0,
+          1.099999999993764
+        ]
+      ],
+      [
+        [
+          0.0011236921212160304,
+          -0.029865525553877188,
+          0.022243164874444506
+        ],
+        [
+          1.4230023150856022,
+          0.008618092472553554,
+          1.1001800503615007
+        ],
+        [
+          -1.4241260072068183,
+          0.02124743308132364,
+          1.077576784751583
+        ]
+      ]
+    ],
+    "thresholds": {
+      "rotation_gradient": 1e-05,
+      "energy": 2e-06,
+      "reference_gradient": 5e-06
+    },
+    "scope": "sampled fixed-grid preflight; solvent and electronic root continuity not certified; no grid change in subsequent search"
+  },
+  "budget_failure": {
+    "status": "incomplete",
+    "exit_code": 2,
+    "new_evaluations": 1,
+    "error": "RuntimeError('New evaluation budget exhausted')"
+  },
+  "cli_checks": {
+    "d3": 2,
+    "lc_ts": 2,
+    "plan": 0
+  },
+  "doctor": {
+    "version": "0.39.1",
+    "python": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "dependencies": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "numba": "0.65.1",
+      "threadpoolctl": "3.6.0"
+    },
+    "affinity_cpus": 5,
+    "available_memory_bytes": 2967490560,
+    "scratch": "/mnt/data/r27close/package/ADTS_0.39.1_R27_STANDARD",
+    "scratch_free_bytes": 31913562112,
+    "slurm": {},
+    "thread_pools": [
+      {
+        "user_api": "blas",
+        "internal_api": "openblas",
+        "num_threads": 2,
+        "prefix": "libscipy_openblas",
+        "filepath": "/opt/pyvenv/lib/python3.13/site-packages/numpy.libs/libscipy_openblas64_-fdde5778.so",
+        "version": "0.3.30",
+        "threading_layer": "pthreads",
+        "architecture": "SkylakeX"
+      },
+      {
+        "user_api": "blas",
+        "internal_api": "openblas",
+        "num_threads": 2,
+        "prefix": "libscipy_openblas",
+        "filepath": "/opt/pyvenv/lib/python3.13/site-packages/scipy.libs/libscipy_openblas-6cdc3b4a.so",
+        "version": "0.3.30",
+        "threading_layer": "pthreads",
+        "architecture": "SkylakeX"
+      }
+    ],
+    "jit_smoke": "PASS",
+    "scratch_write": "PASS",
+    "standard_profile": "R27.1-local-v1",
+    "runtime_probe_origin": "R22 read-only runtime checks"
+  },
+  "notes": [
+    "Numerical CONNECT/PBE-D2/LC runs on prepackaging driver; final package presentation/diagnostic only edits, and final packaged OPTTS plus contract and doctor rerun.",
+    "Concurrent DFT/LC tests not controlled timing benchmarks.",
+    "D3 installation unavailable; LC nuclear search blocked in standard profile; AE not activated."
+  ]
+}
