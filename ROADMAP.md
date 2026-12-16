@@ -27,3 +27,5 @@ R28: strengthen standard input, evidence checks, output and dense solvent effici
 R29: qualification layer on R28; prioritize solvent/diffuse/reactive systems, controlled integral benchmarks, D3 dependency and LC trajectory qualification. Preserve OPTTS standard; no global search or new functional. Updated manual chapter 11 documents stages 1–9 and outstanding gates. Stage 5 remains open.
 
 R30 release candidate: use explicit qualification gates in docs/R30_RC1.md before stable v0.27. R29/R28 preserved. No new search functionality; D3, LC trajectories, GC2 silicate qualification, two-electron cost, full Rota C, IRC and independent broad validation remain open.
+
+R31.2 first electronic performance intervention: target met on SN2/HF ENGRAD; preserve gain, finish broader regression and characterize remaining electronic bottlenecks before R31.3 solvent work. No BFE/APR development. See docs/R31_2_ERI.md.

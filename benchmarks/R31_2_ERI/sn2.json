@@ -1,0 +1,115 @@
+{
+  "mode": "sn2",
+  "threads": 2,
+  "blas_threads": 1,
+  "python": "3.13.5",
+  "numpy": "2.3.5",
+  "records": [
+    {
+      "test": "warmup",
+      "engine": 0,
+      "seconds": 120.84917847299994,
+      "E": -958.6269687148039,
+      "rank": 848
+    },
+    {
+      "test": "warmup",
+      "engine": 1,
+      "seconds": 50.26247709099994,
+      "E": -958.6269687180967,
+      "rank": 849
+    },
+    {
+      "test": "native",
+      "engine": 0,
+      "rep": 0,
+      "seconds": 70.32609443699994,
+      "E": -958.6269687148039,
+      "energy_error": 0.0,
+      "gradient_error": 0.0,
+      "rank": 848,
+      "residual": 9.86994356303682e-09,
+      "rss_kib": 499164
+    },
+    {
+      "test": "native",
+      "engine": 1,
+      "rep": 0,
+      "seconds": 46.21187954800007,
+      "E": -958.6269687180967,
+      "energy_error": 3.2928255677688867e-09,
+      "gradient_error": 6.821312426800313e-09,
+      "rank": 849,
+      "residual": 9.920493845791626e-09,
+      "rss_kib": 499164
+    },
+    {
+      "test": "native",
+      "engine": 1,
+      "rep": 1,
+      "seconds": 38.49243067700013,
+      "E": -958.6269687180967,
+      "energy_error": 3.2928255677688867e-09,
+      "gradient_error": 6.821312426800313e-09,
+      "rank": 849,
+      "residual": 9.920493845791626e-09,
+      "rss_kib": 499164
+    },
+    {
+      "test": "native",
+      "engine": 0,
+      "rep": 1,
+      "seconds": 69.35164488600003,
+      "E": -958.6269687148039,
+      "energy_error": 0.0,
+      "gradient_error": 0.0,
+      "rank": 848,
+      "residual": 9.86994356303682e-09,
+      "rss_kib": 499164
+    },
+    {
+      "test": "native",
+      "engine": 0,
+      "rep": 2,
+      "seconds": 67.454655495,
+      "E": -958.6269687148039,
+      "energy_error": 0.0,
+      "gradient_error": 0.0,
+      "rank": 848,
+      "residual": 9.86994356303682e-09,
+      "rss_kib": 499164
+    },
+    {
+      "test": "native",
+      "engine": 1,
+      "rep": 2,
+      "seconds": 48.186592435999955,
+      "E": -958.6269687180967,
+      "energy_error": 3.2928255677688867e-09,
+      "gradient_error": 6.821312426800313e-09,
+      "rank": 849,
+      "residual": 9.920493845791626e-09,
+      "rss_kib": 499164
+    },
+    {
+      "test": "native_timing",
+      "seconds": [
+        [
+          70.32609443699994,
+          69.35164488600003,
+          67.454655495
+        ],
+        [
+          46.21187954800007,
+          38.49243067700013,
+          48.186592435999955
+        ]
+      ],
+      "medians": [
+        69.35164488600003,
+        46.21187954800007
+      ],
+      "speedup": 1.5007319668520471
+    }
+  ]
+}

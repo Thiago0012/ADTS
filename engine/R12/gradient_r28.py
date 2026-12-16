@@ -40,6 +40,11 @@ def gradient(els,x,charge=0,mult=1,name='sto-3g',method='pbe0',on_scf=None,**kw)
     b=basis(tuple(els),name);x=np.asarray(x,float).reshape(-1,3);z=np.array([Z[e] for e in els],float)
     if np.max(b[1].sum(1))>2:raise ValueError('s/p/d gradient domain')
     res=kw.get('res') or Resources();kw['res']=res
+    backend=kw.get('eri_backend','r30')
+    if backend=='r312':
+        from eri_control_r312 import evaluate as evaluate_eri
+    elif backend=='r30':evaluate_eri=evaluate
+    else:raise ValueError('Unknown internal ERI backend')
     out,d=scf(els,x,charge,mult,name,method,details=True,**kw)
     try:
         if on_scf is not None:on_scf(out,d['P'])
@@ -65,7 +70,7 @@ def gradient(els,x,charge=0,mult=1,name='sto-3g',method='pbe0',on_scf=None,**kw)
                 U.flush();emit(res,'GRADIENT_TWO_BODY_BEGIN',rank=rank)
                 for k in range(0,rank,chunk):
                     stop=min(k+chunk,rank)
-                    gg,stats=evaluate(len(x),b[0],f.ij,np.array(f.pivots[k:stop]),np.asarray(U[k:stop]),f.records,bounds,budget*(stop-k)/rank)
+                    gg,stats=evaluate_eri(len(x),b[0],f.ij,np.array(f.pivots[k:stop]),np.asarray(U[k:stop]),f.records,bounds,budget*(stop-k)/rank)
                     G2+=gg;screen_bound+=stats['bound'];screen_count+=stats['skipped'];entry_count+=stats['entries'];max_lane_ratio=max(max_lane_ratio,stats['estimated_lane_ratio']);exact_zero+=stats['zero_weights'];structural_zero+=stats['structural_zeros']
                     emit(res,'GRADIENT_TWO_BODY_PROGRESS',done=stop,total=rank)
             finally:U._mmap.close()
@@ -97,7 +102,7 @@ def gradient(els,x,charge=0,mult=1,name='sto-3g',method='pbe0',on_scf=None,**kw)
         out['gradient_components']={k:v.tolist() for k,v in parts.items()}
         audit=dict(component_norms_Eh_per_bohr={k:float(np.linalg.norm(v)) for k,v in parts.items()},net_gradient_Eh_per_bohr=G.sum(0).tolist(),net_gradient_norm_Eh_per_bohr=float(np.linalg.norm(G.sum(0))),net_torque_Eh=np.cross(x-x.mean(0),G).sum(0).tolist(),cholesky_rank=rank,cholesky_residual=out['eri_meta']['max_residual'],cholesky_tolerance=out['eri_meta']['tolerance'],pivot_derivative='fixed_pivots; discrete pivot changes not differentiated')
         out['gradient_diagnostics']=audit;emit(res,'GRADIENT_DIAGNOSTICS',**audit)
-        out['gradient_kind']='analytic_fixed_pivot_cholesky_with_Pulay_r20';out['gradient_norm']=float(np.linalg.norm(G));return out,G
+        out['gradient_kind']='analytic_fixed_pivot_cholesky_with_Pulay_'+('r312' if backend=='r312' else 'r20');out['gradient_norm']=float(np.linalg.norm(G));return out,G
     finally:
         if d['field'] is not None:d['field'].close()
         d['g'].close()

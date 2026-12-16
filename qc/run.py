@@ -82,32 +82,32 @@ def verify():
         if sha(Q/p)!=h:raise ValueError('catalog integrity: '+p)
     return read(Q/'catalog.json')
 
-def fingerprint(engine):
-    paths=[engine/'adts',engine/'requirements.txt']+sorted(p for p in (engine/'R12').rglob('*') if p.is_file() and p.suffix not in ('.pyc','.nbc','.nbi') and '__pycache__' not in p.parts)
+def fingerprint(engine,launcher="adts"):
+    paths=[engine/launcher,engine/'requirements.txt']+sorted(p for p in (engine/'R12').rglob('*') if p.is_file() and p.suffix not in ('.pyc','.nbc','.nbi') and '__pycache__' not in p.parts)
     # include exact bytes of native code and basis data, not generated caches
     d={str(p.relative_to(engine)):sha(p) for p in paths if p.is_file()}
     return hashlib.sha256(json.dumps(d,sort_keys=True).encode()).hexdigest(),len(d)
 
 def main():
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--engine',type=Path);p.add_argument('--output',type=Path);p.add_argument('--profile',choices=['smoke','electronic','sn2','reactive','angular','all'],default='smoke');p.add_argument('--cases',nargs='+');p.add_argument('--timeout',type=float,help='per-job cap in seconds');p.add_argument('--list',action='store_true');a=p.parse_args();cat=verify();cases=cat['cases'];ids={c['id'] for c in cases}
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--engine',type=Path);p.add_argument('--launcher',choices=['adts','adts-r312'],default='adts',help='explicit baseline/candidate executable');p.add_argument('--output',type=Path);p.add_argument('--profile',choices=['smoke','electronic','sn2','reactive','angular','all'],default='smoke');p.add_argument('--cases',nargs='+');p.add_argument('--timeout',type=float,help='per-job cap in seconds');p.add_argument('--list',action='store_true');a=p.parse_args();cat=verify();cases=cat['cases'];ids={c['id'] for c in cases}
     if a.list:
         for c in cases:print(c['id'],c['group'],c['status'],c['timeout'])
         return 0
     if not a.engine or not a.output:p.error('--engine and --output required')
     if a.timeout is not None and (not finite(a.timeout) or a.timeout<=0):p.error('invalid timeout')
     if a.cases and (len(set(a.cases))!=len(a.cases) or not set(a.cases)<=ids):p.error('unknown/duplicate case')
-    eng=a.engine.resolve();root=a.output.resolve();chosen=[c for c in cases if c['id'] in a.cases] if a.cases else [c for c in cases if a.profile=='all' or c['group']==a.profile];fp,n=fingerprint(eng)
-    if not (eng/'adts').is_file() or not (eng/'R12').is_dir():p.error('invalid engine root')
+    eng=a.engine.resolve();root=a.output.resolve();chosen=[c for c in cases if c['id'] in a.cases] if a.cases else [c for c in cases if a.profile=='all' or c['group']==a.profile];fp,n=fingerprint(eng,a.launcher)
+    if not (eng/a.launcher).is_file() or not (eng/'R12').is_dir():p.error('invalid engine root')
     root.mkdir(parents=True,exist_ok=False);env=os.environ.copy();env.update(OMP_NUM_THREADS='2',OPENBLAS_NUM_THREADS='2',MKL_NUM_THREADS='2',NUMBA_NUM_THREADS='2');env.pop('ADTS_SCRATCH',None)
-    meta=dict(schema=1,scope='selected checks only; no stable-release certificate',catalog_sha256=sha(Q/'catalog.json'),engine_fingerprint=fp,engine_files=n,platform=platform.platform(),python=platform.python_version(),cpu=platform.processor(),affinity=sorted(os.sched_getaffinity(0)),cases=[],angular=[],release_blockers=cat['release_blockers'],status='running');out=root/'report.json';save(out,meta)
+    meta=dict(schema=1,scope='selected checks only; no stable-release certificate',catalog_sha256=sha(Q/'catalog.json'),engine_fingerprint=fp,engine_files=n,launcher=a.launcher,launcher_sha256=sha(eng/a.launcher),platform=platform.platform(),python=platform.python_version(),cpu=platform.processor(),affinity=sorted(os.sched_getaffinity(0)),cases=[],angular=[],release_blockers=cat['release_blockers'],status='running');out=root/'report.json';save(out,meta)
     try:
-        wd=root/'doctor';wd.mkdir();code,timed,elapsed=invoke([str(eng/'adts'),'doctor'],wd,a.timeout or 300,env);meta['doctor']=dict(exit=code,timed_out=timed,log_sha256=sha(wd/'console.log'));save(out,meta)
+        wd=root/'doctor';wd.mkdir();code,timed,elapsed=invoke([str(eng/a.launcher),'doctor'],wd,a.timeout or 300,env);meta['doctor']=dict(exit=code,timed_out=timed,log_sha256=sha(wd/'console.log'));save(out,meta)
         if code!=0 or timed:raise RuntimeError('engine doctor did not complete')
         for name in (['contracttest','mathtest','networktest'] if not a.cases and a.profile in ('smoke','all') else []):
-            wd=root/name;wd.mkdir();code,timed,elapsed=invoke([str(eng/'adts'),name],wd,a.timeout or 300,env);meta['cases'].append(dict(id=name,status='PASS' if code==0 and not timed else 'TIMEOUT' if timed else 'FAIL',exit=code,seconds=elapsed));save(out,meta)
+            wd=root/name;wd.mkdir();code,timed,elapsed=invoke([str(eng/a.launcher),name],wd,a.timeout or 300,env);meta['cases'].append(dict(id=name,status='PASS' if code==0 and not timed else 'TIMEOUT' if timed else 'FAIL',exit=code,seconds=elapsed));save(out,meta)
         summaries={}
         for c in chosen:
-            name=c['id'];wd=root/name;wd.mkdir();inp=wd/(name+'.inp');shutil.copyfile(Q/c['input'],inp);code,timed,elapsed=invoke([str(eng/'adts'),str(inp)],wd,min(c['timeout'],a.timeout) if a.timeout else c['timeout'],env);s=wd/(name+'.adts')/(name+'.summary.json');d={}
+            name=c['id'];wd=root/name;wd.mkdir();inp=wd/(name+'.inp');shutil.copyfile(Q/c['input'],inp);code,timed,elapsed=invoke([str(eng/a.launcher),str(inp)],wd,min(c['timeout'],a.timeout) if a.timeout else c['timeout'],env);s=wd/(name+'.adts')/(name+'.summary.json');d={}
             try:
                 if s.exists():d=read(s)
                 failures,metrics=assert_case(c,d,code,timed)
@@ -124,7 +124,7 @@ def main():
     except BaseException:
         meta['status']='INTERRUPTED';raise
     finally:
-        meta['engine_unchanged']=fingerprint(eng)[0]==fp
+        meta['engine_unchanged']=fingerprint(eng,a.launcher)[0]==fp
         if not meta['engine_unchanged']:meta['status']='ENGINE_CHANGED'
         save(out,meta)
     return 0 if meta['status']=='PASS_SELECTED' else 2

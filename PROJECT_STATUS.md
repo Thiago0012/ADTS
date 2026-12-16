@@ -40,3 +40,6 @@ Stage 5 remains in qualification. Improved angular sampling and independent grid
 
 ## R30 / v0.27-rc1 (15 December 2026)
 Limited test candidate only. Independent H2 analytic s-integral RHF comparison at four distances and frequency check, native H2/NH3 regressions, stricter gradient/spectrum and budget contracts. DFT requalification interrupted; historical limitations remain explicitly open. Stage 5 remains in qualification. No BFE/APR implementation or stable release.
+
+## R31.2-ERI
+Native shared kernel optimization: downward Boys recurrence, reusable private scratch, algebraic zero pruning. SN2 HF E/g performance target met in three repetitions per version; frozen QC NH3 and SN2 pass, fixed-pivot FD and hybrid/open-shell pilot pass. Candidate launcher distinct; R30 branch frozen. Larger-scale trajectories, solvent angular, LC scope, rigorous IRC and Stage 5 qualification still open.

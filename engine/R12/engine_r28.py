@@ -26,7 +26,7 @@ class DIIS:
   except np.linalg.LinAlgError:return f
   if np.max(abs(c))>100:return f
   return np.einsum('i,ijkm->jkm',c,np.array(self.fs))
-def scf(elements,x,charge=0,mult=1,name='sto-3g',method='hf',maxiter=160,grid=(45,14,28),details=False,screen=1e-10,eri='packed',chol_tol=1e-8,dielectric=None,surface_n=74,solvent_model="smooth",initial_density=None,omega=.3,ax=.25,unrestricted=False,ghost=None,res=None,solver='auto',radii=None,fast=False,surface_scheme='fibonacci',surface_width=.25,surface_gamma=0.,nonpolar=None,scf_mode="adaptive",grid_cache=True,orbital_seed=None,on_orbitals=None,stability_check=False, fixed_pivots=None, adjoint_mode="reverse", derivative_budget=0.):
+def scf(elements,x,charge=0,mult=1,name='sto-3g',method='hf',maxiter=160,grid=(45,14,28),details=False,screen=1e-10,eri='packed',chol_tol=1e-8,dielectric=None,surface_n=74,solvent_model="smooth",initial_density=None,omega=.3,ax=.25,unrestricted=False,ghost=None,res=None,solver='auto',radii=None,fast=False,surface_scheme='fibonacci',surface_width=.25,surface_gamma=0.,nonpolar=None,scf_mode="adaptive",grid_cache=True,orbital_seed=None,on_orbitals=None,stability_check=False, fixed_pivots=None, adjoint_mode="reverse", derivative_budget=0.,eri_backend="r30"):
  if scf_mode not in ("adaptive","legacy","secondorder"):raise ValueError("Invalid SCF mode")
  elements=tuple(elements);x=np.asarray(x,float).reshape(-1,3);b=basis(elements,name);ghost=np.zeros(len(elements),bool) if ghost is None else np.asarray(ghost,bool)
  if ghost.shape!=(len(elements),) or np.all(ghost):raise ValueError('Invalid ghost center mask')
@@ -48,7 +48,13 @@ def scf(elements,x,charge=0,mult=1,name='sto-3g',method='hf',maxiter=160,grid=(4
  if len(x)!=len(elements) or not np.isfinite(x).all():raise ValueError('Invalid geometry')
  z=np.array([Z[e] for e in elements],float);z[ghost]=0.;i,j=np.triu_indices(len(x),1);dd=np.linalg.norm(x[i]-x[j],axis=1)
  if np.any(dd<.35):raise ValueError('Nuclear collision')
- S,h,g,meta=decompose(x,z,b,res,chol_tol,fast,fixed_pivots);En=float(np.sum(z[i]*z[j]/dd));gex=None
+ if eri_backend=="r30":
+  S,h,g,meta=decompose(x,z,b,res,chol_tol,fast,fixed_pivots)
+ elif eri_backend=="r312":
+  from eri_kernel_r312 import column as eri_column
+  S,h,g,meta=decompose(x,z,b,res,chol_tol,fast,fixed_pivots,column_fn=eri_column,kernel_name="hermite_boys_scratch_r312")
+ else:raise ValueError('Unknown internal ERI backend')
+ En=float(np.sum(z[i]*z[j]/dd));gex=None
  s,U=eigh(S)
  if s[0]<1e-8:raise ValueError('Near-linear overlap dependency')
  X=(U/np.sqrt(s))@U.T

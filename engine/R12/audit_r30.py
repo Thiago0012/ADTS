@@ -15,11 +15,11 @@ def rotation(seed):
 def write(path,result):
  from qualify_r30 import save
  save(path,json.loads(json.dumps(result,allow_nan=False,default=lambda z:z.item())))
-def run(d,path,mode):
+def run(d,path,mode,*,scf_fn=scf,gradient_fn=gradient,schema="adts-r30-audit-v1"):
  x=np.array(d['geometry'],float);els=d['elements'];
  if mode=='fd' and len(x)<2:raise ValueError('Directional nuclear audit requires at least two atoms')
  ne=sum(Z[e] for e in els)-d['charge'];spec=specification(d['method'],d['ax'],d['dispersion'],d['dispersion_s6'],d['dispersion_atm'],d['omega'])
- result=dict(schema='adts-r30-audit-v1',status='incomplete',mode=mode,model=spec,basis=d['basis'],charge=d['charge'],multiplicity=d['mult'],grid=d['grid'],surface_n=d['surface_n'] if d['dielectric'] is not None else None,geometry_bohr=x.tolist(),thresholds=dict(fd=1e-6,rotation_gradient=1e-5,rotation_energy=2e-6),evaluations=[],tests=[]);
+ result=dict(schema=schema,status='incomplete',mode=mode,model=spec,basis=d['basis'],charge=d['charge'],multiplicity=d['mult'],grid=d['grid'],surface_n=d['surface_n'] if d['dielectric'] is not None else None,geometry_bohr=x.tolist(),thresholds=dict(fd=1e-6,rotation_gradient=1e-5,rotation_energy=2e-6),evaluations=[],tests=[]);
  if path.exists() or path.is_symlink():raise FileExistsError('Choose fresh audit output')
  with path.open('x') as f:json.dump(result,f,indent=2)
  needed=(5 if d['fixed_pivots'] is not None else 6) if mode=='fd' else 3
@@ -37,8 +37,8 @@ def run(d,path,mode):
    def event(stage,**data):
     if stage in ('SCF_BEGIN','SCF_ITERATION','SCF_GUESS','SCF_COLD_FALLBACK','SCF_CONVERGED'):print(label,stage,data,flush=True)
    kw['res'].reporter=event
-   if eg:r,g=gradient(els,y,**args);validate_gradient(r,g,y.shape,ne,spec)
-   else:r=scf(els,y,**args);validate_electronic(r,ne,spec);g=None
+   if eg:r,g=gradient_fn(els,y,**args);validate_gradient(r,g,y.shape,ne,spec)
+   else:r=scf_fn(els,y,**args);validate_electronic(r,ne,spec);g=None
    rec=dict(label=label,E=r['E'],gradient=None if g is None else g.tolist(),seconds=time.perf_counter()-start,rank=r['eri_meta']['rank'],residual=r['residual'],S2=r['S2'],pivots=r['eri_meta']['pivots'],scf_control=r.get('scf_control'),components=r.get('gradient_components'),geometry_bohr=y.tolist());result['evaluations'].append(rec);write(path,result);print(label,rec['seconds'],flush=True);return r,g
   try:
    if mode=='fd':
@@ -61,10 +61,10 @@ def run(d,path,mode):
    result.update(status='incomplete',error=repr(e));write(path,result);raise
   finally:write(path,result)
  return 0 if result['status']=='sampled_pass' else 2
-def main():
+def main(run_fn=run):
  p=argparse.ArgumentParser(description=__doc__);p.add_argument('input');p.add_argument('--output',required=True);p.add_argument('--mode',choices=('fd','rotation'),required=True);a=p.parse_args();out=Path(a.output)
  if out.exists():raise FileExistsError('Choose fresh audit output')
- return run(parse(a.input),out,a.mode)
+ return run_fn(parse(a.input),out,a.mode)
 if __name__=='__main__':
  signal.signal(signal.SIGTERM,lambda *args: (_ for _ in ()).throw(KeyboardInterrupt('SIGTERM')))
  try:raise SystemExit(main())

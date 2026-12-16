@@ -1,0 +1,92 @@
+{
+  "schema": 1,
+  "scope": "selected checks only; no stable-release certificate",
+  "catalog_sha256": "0ca9e4fc0b3fa742f177b3cb8d35ae2e3da975d1278dd7460933018ac47e96cb",
+  "engine_fingerprint": "8370ae6fce07001c070a9024f6d65afa017290b301d1d129feaa51781d83bd1d",
+  "engine_files": 467,
+  "launcher": "adts-r312",
+  "launcher_sha256": "55793a7250466534ec36bc136661e13567c45996ce0ab8a55c78c3bd715f764f",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.13.5",
+  "cpu": "",
+  "affinity": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "cases": [
+    {
+      "id": "nh3_ts",
+      "status": "PASS",
+      "exit": 0,
+      "seconds": 65.29199717200004,
+      "engine_seconds": 60.371751685999925,
+      "rss_MiB": 400.20703125,
+      "new_evaluations": 39,
+      "observed": "index1_nuclear",
+      "metrics": {
+        "delta_energy_Eh": 0.0,
+        "max_frequency_error_cm1": 1.685020833974704e-08
+      },
+      "failures": [],
+      "input_sha256": "099072836aa1273a7e4342a944bdabc01397ff7b3254a97785100611a18cee25",
+      "summary_sha256": "71d96220b8cd36bd3993584577c574ec924dcde9c0c431cd7fdab9bb74fa3d71"
+    },
+    {
+      "id": "sn2_hf",
+      "status": "PASS",
+      "exit": 0,
+      "seconds": 87.87022867299993,
+      "engine_seconds": 84.46673710899972,
+      "rss_MiB": 447.33203125,
+      "new_evaluations": 1,
+      "observed": "gradient_computed",
+      "metrics": {
+        "geometry_max_bohr": 8.071321389024888e-13,
+        "delta_energy_Eh": 9.614120699552586e-08,
+        "max_gradient_error_Eh_bohr": 2.5846485840474998e-08
+      },
+      "failures": [],
+      "input_sha256": "4a6416aecf7d2023782fad4ca5d11576be6c8fb69f3f9bad49b90302e2287b84",
+      "summary_sha256": "e0f05d46bdbd5a559f4f3150ce80ea16102d46e418db4f4dd7e6293e598a8c21"
+    }
+  ],
+  "angular": [],
+  "release_blockers": [
+    "IRC rigoroso",
+    "LC trajet\u00f3rias e dom\u00ednio ampliado",
+    "Rota C 233 AOs",
+    "ADTS-AE generaliza\u00e7\u00e3o (pesquisa, n\u00e3o requisito do perfil padr\u00e3o)",
+    "qualifica\u00e7\u00e3o f\u00edsica ampla do solvente",
+    "benchmark de desempenho controlado"
+  ],
+  "status": "PASS_SELECTED",
+  "doctor": {
+    "exit": 0,
+    "timed_out": false,
+    "log_sha256": "dd376ec75dd8e233f5546e5da55d481f5aabe5cb63807b7d8209d672788b6116"
+  },
+  "not_run": [
+    "h2_opt",
+    "nh3_budget",
+    "sn2_d3bj",
+    "sn2_gas0",
+    "sn2_gas37",
+    "sn2_gas71",
+    "sn2_hf_hess",
+    "sn2_hf_ts",
+    "sn2_pbe0",
+    "sn2_search",
+    "sn2_sol0",
+    "sn2_sol37",
+    "sn2_sol71",
+    "water_d2",
+    "water_d3bj",
+    "water_d3zero",
+    "water_gc2",
+    "water_lc"
+  ],
+  "engine_unchanged": true
+}

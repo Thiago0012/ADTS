@@ -20,13 +20,13 @@ def save(p,r):
         except BaseException:temp.unlink(missing_ok=True);raise
     os.replace(temp,p)
 
-def run(d,path,rotations=2,displacements=1):
+def run(d,path,rotations=2,displacements=1,*,gradient_fn=gradient,schema="adts-r30-grid-qualification"):
     x=np.asarray(d['geometry']);els=d['elements'];spec=specification(d['method'],d['ax'],d['dispersion'],d['dispersion_s6'],d['dispersion_atm'],d['omega'])
     required=len(PROFILES)*(rotations+1)*(displacements+1)
     if path.exists() or path.is_symlink():raise FileExistsError('Choose a fresh report path')
     if not path.parent.is_dir():raise ValueError('Output parent directory must exist')
     # Exclusive initial creation: never overwrite an existing report.
-    report=dict(schema='adts-r30-grid-qualification',status='incomplete',model=spec,basis=d['basis'],budget=d['budget'],required_evaluations=required,evaluations=[],input_hashes=d['files'],geometry_bohr=x.tolist(),cavity=d['solvation'])
+    report=dict(schema=schema,status='incomplete',model=spec,basis=d['basis'],budget=d['budget'],required_evaluations=required,evaluations=[],input_hashes=d['files'],geometry_bohr=x.tolist(),cavity=d['solvation'])
     with path.open('x') as f:json.dump(report,f,indent=2)
     try:
         if not 2<=rotations<=4 or not 0<=displacements<=2:raise ValueError('Use 2-4 rotations, 0-2 displacements')
@@ -41,7 +41,7 @@ def run(d,path,rotations=2,displacements=1):
             if not pl['plan_passed']:raise MemoryError('Qualification plan failed: '+str(pl['plan_failures']))
             def evaluate(e,y,**settings):
                 if len(report['evaluations'])>=d['budget']:raise RuntimeError('Qualification budget exhausted')
-                start=time.monotonic();r,g=gradient(e,y,**settings)
+                start=time.monotonic();r,g=gradient_fn(e,y,**settings)
                 validate_gradient(r,g,y.shape,sum(Z[a] for a in e)-d['charge'],spec)
                 report['evaluations'].append(dict(grid=list(settings['grid']),geometry_bohr=y.tolist(),E=float(r['E']),gradient=g.tolist(),seconds=time.monotonic()-start));save(path,report)
                 print('Qualification E/g',len(report['evaluations']),'/',required,flush=True)
@@ -52,9 +52,9 @@ def run(d,path,rotations=2,displacements=1):
     except (Exception,KeyboardInterrupt) as exc:
         report.update(status='incomplete',error=repr(exc));save(path,report);print('ADTS QUALIFICATION INCOMPLETE:',exc);return 2
 
-def main():
+def main(run_fn=run):
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('input');p.add_argument('--output',required=True);p.add_argument('--rotations',type=int,default=2);p.add_argument('--displacements',type=int,default=1);a=p.parse_args()
     signal.signal(signal.SIGTERM,lambda *args: (_ for _ in ()).throw(KeyboardInterrupt('SIGTERM')))
-    try:return run(parse(a.input),Path(a.output),a.rotations,a.displacements)
+    try:return run_fn(parse(a.input),Path(a.output),a.rotations,a.displacements)
     except (ValueError,RuntimeError,OSError,MemoryError) as e:print('ADTS QUALIFICATION REJECTED:',e);return 2
 if __name__=='__main__':raise SystemExit(main())

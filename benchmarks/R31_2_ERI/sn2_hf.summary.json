@@ -1,0 +1,153 @@
+{
+  "version": "0.27-rc1-r312",
+  "internal_version": "0.41",
+  "standard_profile": "R30-local-v1",
+  "task": "engrad",
+  "status": "gradient_computed",
+  "warning": "Nuclear evidence on approximate PES only; no claim of global coverage, electronic stability or solvent convergence.",
+  "protocol": "448637cf90454ab34f32c96187d44f6a2f68829be5147d528b8e8a857029dbbd",
+  "elements": [
+    "C",
+    "H",
+    "H",
+    "H",
+    "Cl",
+    "Cl"
+  ],
+  "charge": -1,
+  "multiplicity": 1,
+  "masses_amu": [
+    12.0,
+    1.007825,
+    1.007825,
+    1.007825,
+    34.968853,
+    34.968853
+  ],
+  "energy_model": {
+    "schema": "adts-energy-v1",
+    "label": "HF",
+    "method": "hf",
+    "exact_exchange_fraction": 1.0,
+    "dispersion": "none",
+    "range_separation": "none",
+    "own_method": "not_implemented"
+  },
+  "grid": [
+    75,
+    41,
+    1
+  ],
+  "plan": {
+    "eri_control": {
+      "adjoint": "reverse",
+      "derivative_budget": 0.0,
+      "pivot_policy": "adaptive",
+      "fixed_rank": null
+    },
+    "scf_mode": "adaptive",
+    "xc_cache": null,
+    "atoms": 6,
+    "electrons": 44,
+    "orbitals": 80,
+    "pairs": 3240,
+    "primitive_pairs": 13905,
+    "surface_points": 0,
+    "grid_points": 0,
+    "requested_memory_bytes": 3145728000,
+    "effective_memory_bytes": 2523647180,
+    "eri_work_bytes": 11514208,
+    "gradient_work_upper_bound_bytes": 14208352,
+    "gradient_tile": 16,
+    "solvation": null,
+    "solvent_gradient_work_bytes": 0,
+    "nonpolar_work_bytes": 0,
+    "solvent_potential_bytes": 0,
+    "solvent_work_bytes": 0,
+    "xc_work_bytes": 0,
+    "ao_potential_work_bytes": 0,
+    "rank_unknown": true,
+    "disk_factor_plus_adjoint_worst_case_bytes": 167961600,
+    "free_disk_bytes": 31832932352,
+    "solvent_dense_work_bytes": 0,
+    "solvent_cached_matrix_bytes": 0,
+    "solvent_solver_planned": null,
+    "lr_additional_work_bytes": 0,
+    "lr_conservative_combined_bytes": 0,
+    "plan_passed": true,
+    "plan_failures": [],
+    "plan_scope": "estimated arrays by phase; not an RSS or wall-time guarantee; rank unknown"
+  },
+  "E": -958.6269687180967,
+  "gradient": [
+    [
+      -3.6728724707880273e-09,
+      -2.5651798631113243e-11,
+      2.20267186564968e-09
+    ],
+    [
+      0.003129789065254407,
+      3.4524302037580776e-12,
+      2.4205766822768494e-10
+    ],
+    [
+      -0.0015648936703414051,
+      0.00271047971559657,
+      -3.4059740456623906e-10
+    ],
+    [
+      -0.001564893658547284,
+      -0.0027104796883103965,
+      -3.3132089564578363e-10
+    ],
+    [
+      6.411762954378017e-10,
+      -2.5501368607408692e-12,
+      0.009268935177724202
+    ],
+    [
+      1.2952566003261723e-09,
+      -2.533727280048022e-12,
+      -0.009268936950375561
+    ]
+  ],
+  "geometry_bohr": [
+    [
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      2.012558322726445,
+      0.0,
+      0.0
+    ],
+    [
+      -1.0062791613632225,
+      1.7429266340780953,
+      0.0
+    ],
+    [
+      -1.0062791613632225,
+      -1.7429266340780953,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      -4.384164609131787
+    ],
+    [
+      0.0,
+      0.0,
+      4.384164609131787
+    ]
+  ],
+  "seconds": 84.46673710899972,
+  "peak_RSS_MiB": 447.33203125,
+  "new_evaluations": 1,
+  "reused": 0,
+  "scf_checkpoints": 1,
+  "gradient_checkpoints": 1,
+  "exit_code": 0
+}

@@ -43,3 +43,17 @@ Cada execução exige diretório novo. O catálogo usa duas threads e conserva o
 Wilson et al., Best Practices for Scientific Computing, PLOS Biology (2014), https://doi.org/10.1371/journal.pbio.1001745 — regressão, automação, profiling antes de otimizar.
 Wilson et al., Good enough practices in scientific computing, PLOS Computational Biology (2017), https://doi.org/10.1371/journal.pcbi.1005510 — proveniência, dados brutos, organização.
 MolSSI QCArchive, https://qcarchive.molssi.org/ — inspiração para separar geometria, especificação de cálculo e resultado, com metadados e rastreabilidade. ADTS-QC não depende do serviço QCArchive.
+
+## R31.2 — seleção explícita do candidato eletrônico
+
+O catálogo, referências e tolerâncias da R31.1 permanecem congelados. `--launcher adts-r312` seleciona o candidato de desempenho; sem essa opção, `adts` continua com a rota eletrônica R30. A seleção é registrada com hash do launcher e fingerprint do motor. Os checkpoints são incompatíveis entre os dois protocolos; não reutilizar diretórios de jobs de uma versão na outra.
+
+```bash
+python qc/run.py --engine engine --launcher adts-r312 --cases nh3_ts sn2_hf --output qc_runs/r312_native
+python qc/run.py --engine engine --launcher adts-r312 --profile smoke --output qc_runs/r312_smoke
+cd engine
+./adts-r312 perftest kernel /tmp/r312_kernel.json 3
+./adts-r312 perftest sn2 /tmp/r312_sn2.json 3
+```
+
+O candidato mantém o mesmo SCF, critérios de Cholesky, derivadas analíticas, modelo de dispersão, protocolo OPTTS e saídas. O único núcleo alterado é a avaliação Coulombiana de ERIs s/p/d e suas derivadas; LC permanece no backend experimental R26. Nenhuma mudança de tolerância, screening padrão ou funcional. O comando `perftest` mede o caminho de API molecular com uma inicialização SCF independente a cada avaliação; a repetição de uma geometria não usa cache de resultados. O primeiro par aquece JIT; a ordem dos pares medidos alterna. RSS registrado em um processo comum é máximo acumulado e não mede o consumo isolado de cada versão. `PASS_SELECTED` continua insuficiente para liberar versão estável.

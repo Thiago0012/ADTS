@@ -46,3 +46,6 @@ Restricted test candidate, NOT a stable release. `engine/adts` retains standard 
 
 ## R31.1 — ADTS-QC
 Permanent qualification infrastructure over frozen R30, no scientific-engine changes. See [QC protocol](qc/README.md), [case catalog](qc/catalog.json), and [agent instructions](AGENTS.md). Archived SN2 vacuum comparisons pass and solvent angular checks fail as before; new molecular smoke interrupted externally. Stage 5 remains open; no stable release.
+
+## R31.2-ERI — experimental performance candidate
+`engine/adts-r312` selects the optimized native Coulomb ERI kernel, while `engine/adts` retains the R30 path. No input or local OPTTS change. Native SN2 HF/80-AO median E/g 69.35 -> 46.21 s (33.4% reduction, three repetitions each); max gradient difference 6.82e-9 Eh/bohr. Final QC selected NH3 OPTTS and SN2 ENGRAD passed, including frozen PySCF comparison. See [technical report](docs/R31_2_ERI.md), [candidate usage](README_R312.md), and [evidence](benchmarks/R31_2_ERI). No stable release; LC and solvent unchanged.

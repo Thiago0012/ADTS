@@ -60,8 +60,8 @@ def check_outputs(folder,stem,files,resume):
         for q in root.rglob('*'):
             if q.is_symlink() or (q.is_file() and q.stat().st_nlink>1):raise ValueError('Linked work file rejected: '+str(q))
 
-def main():
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--version',action='version',version='ADTS 0.27-rc1 (R30 qualification; internal 0.41)');p.add_argument('input');p.add_argument('--report-level',choices=('NORMAL','VERBOSE','DEBUG'),default='NORMAL');p.add_argument('--resume',action='store_true');p.add_argument('--plan',action='store_true');p.add_argument('--output-dir');p.add_argument('--flat',action='store_true');a=p.parse_args();f=Path(a.input).resolve();d=parse(f);stem=f.stem
+def main(oracle_class=Oracle,report_class=Report,version="0.27-rc1",version_label="R30 qualification; internal 0.41"):
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--version',action='version',version=f'ADTS {version} ({version_label})');p.add_argument('input');p.add_argument('--report-level',choices=('NORMAL','VERBOSE','DEBUG'),default='NORMAL');p.add_argument('--resume',action='store_true');p.add_argument('--plan',action='store_true');p.add_argument('--output-dir');p.add_argument('--flat',action='store_true');a=p.parse_args();f=Path(a.input).resolve();d=parse(f);stem=f.stem
     if a.flat and a.output_dir:raise ValueError('Choose --flat OR --output-dir')
     folder=output_folder(f,a.flat,a.output_dir)
     if f.suffix.lower()!='.inp':raise ValueError('Expected a native .inp file')
@@ -86,7 +86,7 @@ def main():
     root.mkdir(parents=True,exist_ok=True);lock=root/'RUN.lock';fd=os.open(lock,os.O_CREAT|os.O_RDWR,0o600)
     try:fcntl.flock(fd,fcntl.LOCK_EX|fcntl.LOCK_NB)
     except BlockingIOError:os.close(fd);print('Calculation directory is locked by an active process',file=sys.stderr);return 2
-    os.ftruncate(fd,0);os.write(fd,f'{os.getpid()} {platform.node()}\n'.encode());r=None;rep=None;o=None;session=None;t=time.monotonic();out=dict(version='0.27-rc1',internal_version='0.41',standard_profile=d['standard_profile'],task=d['task'],status='incomplete',warning='Nuclear evidence on approximate PES only; no claim of global coverage, electronic stability or solvent convergence.')
+    os.ftruncate(fd,0);os.write(fd,f'{os.getpid()} {platform.node()}\n'.encode());r=None;rep=None;o=None;session=None;t=time.monotonic();out=dict(version=version,internal_version='0.41',standard_profile=d['standard_profile'],task=d['task'],status='incomplete',warning='Nuclear evidence on approximate PES only; no claim of global coverage, electronic stability or solvent convergence.')
     try:
         check_outputs(folder,stem,d['files'],a.resume)
         if d['threads']>(len(os.sched_getaffinity(0)) if hasattr(os,'sched_getaffinity') else (os.cpu_count() or 1)):raise ValueError('Requested threads exceed CPU affinity')
@@ -96,9 +96,9 @@ def main():
         scratch_base=Path(os.environ.get('ADTS_SCRATCH',str(root))).resolve();
         if not scratch_base.is_dir():raise ValueError('ADTS_SCRATCH must be an existing writable directory')
         session=Path(tempfile.mkdtemp(prefix='adts_'+stem+'_',dir=scratch_base));res=JobResources(d['memory_mib'],session,d['block']);kw={k:d[k] for k in ('charge','mult','method','ax','omega','unrestricted','dielectric','surface_n','surface_scheme','surface_width','surface_gamma','nonpolar','radii','chol_tol','solver','maxiter','scf_mode','grid_cache','stability_check','adjoint_mode','derivative_budget','fixed_pivots','dispersion','dispersion_s6','dispersion_atm')};kw.update(name=d['basis'],grid=tuple(d['grid']),res=res)
-        o=Oracle(els,kw,root,d['budget'],None);settings=dict(protocol=o.pid,input=d,masses=m.tolist());job=ident(settings);out.update(protocol=o.pid,elements=els,charge=d['charge'],multiplicity=d['mult'],masses_amu=m.tolist(),energy_model=specification(d['method'],d['ax'],d['dispersion'],d['dispersion_s6'],d['dispersion_atm'],d['omega']),grid=d['grid'])
+        o=oracle_class(els,kw,root,d['budget'],None);settings=dict(protocol=o.pid,input=d,masses=m.tolist());job=ident(settings);out.update(protocol=o.pid,elements=els,charge=d['charge'],multiplicity=d['mult'],masses_amu=m.tolist(),energy_model=specification(d['method'],d['ax'],d['dispersion'],d['dispersion_s6'],d['dispersion_atm'],d['omega']),grid=d['grid'])
         if a.resume and json.loads((root/'job.json').read_text())['job']!=job:raise ValueError('Resume identity mismatch: input, files, code or dependencies changed')
-        rep=Report(folder,stem,els,a.resume,a.report_level);o.report=rep;res.reporter=rep.event
+        rep=report_class(folder,stem,els,a.resume,a.report_level);o.report=rep;res.reporter=rep.event
         if a.resume:
             archive_exports(folder,stem,OUTPUT_SUFFIXES,rep.session);rep.event('PREVIOUS_EXPORTS_ARCHIVED',session=rep.session)
         rep.event('OUTPUT_LAYOUT',path=str(folder),layout='one directory per job by default')
