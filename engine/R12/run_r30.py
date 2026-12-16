@@ -62,6 +62,7 @@ def check_outputs(folder,stem,files,resume):
 
 def main(oracle_class=Oracle,report_class=Report,version="0.27-rc1",version_label="R30 qualification; internal 0.41"):
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--version',action='version',version=f'ADTS {version} ({version_label})');p.add_argument('input');p.add_argument('--report-level',choices=('NORMAL','VERBOSE','DEBUG'),default='NORMAL');p.add_argument('--resume',action='store_true');p.add_argument('--plan',action='store_true');p.add_argument('--output-dir');p.add_argument('--flat',action='store_true');a=p.parse_args();f=Path(a.input).resolve();d=parse(f);stem=f.stem
+    if hasattr(oracle_class, 'resolve_profile'):oracle_class.resolve_profile(d)
     if a.flat and a.output_dir:raise ValueError('Choose --flat OR --output-dir')
     folder=output_folder(f,a.flat,a.output_dir)
     if f.suffix.lower()!='.inp':raise ValueError('Expected a native .inp file')
@@ -96,7 +97,9 @@ def main(oracle_class=Oracle,report_class=Report,version="0.27-rc1",version_labe
         scratch_base=Path(os.environ.get('ADTS_SCRATCH',str(root))).resolve();
         if not scratch_base.is_dir():raise ValueError('ADTS_SCRATCH must be an existing writable directory')
         session=Path(tempfile.mkdtemp(prefix='adts_'+stem+'_',dir=scratch_base));res=JobResources(d['memory_mib'],session,d['block']);kw={k:d[k] for k in ('charge','mult','method','ax','omega','unrestricted','dielectric','surface_n','surface_scheme','surface_width','surface_gamma','nonpolar','radii','chol_tol','solver','maxiter','scf_mode','grid_cache','stability_check','adjoint_mode','derivative_budget','fixed_pivots','dispersion','dispersion_s6','dispersion_atm')};kw.update(name=d['basis'],grid=tuple(d['grid']),res=res)
+        if getattr(oracle_class,'uses_initial_geometry',False):kw['initial_geometry']=x.copy()
         o=oracle_class(els,kw,root,d['budget'],None);settings=dict(protocol=o.pid,input=d,masses=m.tolist());job=ident(settings);out.update(protocol=o.pid,elements=els,charge=d['charge'],multiplicity=d['mult'],masses_amu=m.tolist(),energy_model=specification(d['method'],d['ax'],d['dispersion'],d['dispersion_s6'],d['dispersion_atm'],d['omega']),grid=d['grid'])
+        if getattr(o,'frame',None) is not None:out['molecular_frame']=o.frame.metadata()
         if a.resume and json.loads((root/'job.json').read_text())['job']!=job:raise ValueError('Resume identity mismatch: input, files, code or dependencies changed')
         rep=report_class(folder,stem,els,a.resume,a.report_level);o.report=rep;res.reporter=rep.event
         if a.resume:

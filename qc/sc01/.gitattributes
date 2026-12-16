@@ -1,0 +1,3 @@
+# Keep original files from the frozen campaign byte-for-byte, including line endings.
+evidence/*.csv -text whitespace=cr-at-eol
+inputs/Si_gas_A.inp -text whitespace=-blank-at-eol

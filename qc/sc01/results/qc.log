@@ -1,0 +1,20 @@
+test_budget_violation (__main__.TestQC.test_budget_violation) ... ok
+test_catalog (__main__.TestQC.test_catalog) ... ok
+test_energy (__main__.TestQC.test_energy) ... ok
+test_exit (__main__.TestQC.test_exit) ... ok
+test_expected_failure (__main__.TestQC.test_expected_failure) ... ok
+test_false_saddle (__main__.TestQC.test_false_saddle) ... ok
+test_gradient (__main__.TestQC.test_gradient) ... ok
+test_hessian (__main__.TestQC.test_hessian) ... ok
+test_missing_gradient (__main__.TestQC.test_missing_gradient) ... ok
+test_nonfinite (__main__.TestQC.test_nonfinite) ... ok
+test_rotation (__main__.TestQC.test_rotation) ... ok
+test_spectrum (__main__.TestQC.test_spectrum) ... ok
+test_summary_exit (__main__.TestQC.test_summary_exit) ... ok
+test_timeout (__main__.TestQC.test_timeout) ... ok
+test_valid (__main__.TestQC.test_valid) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.042s
+
+OK

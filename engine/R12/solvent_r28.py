@@ -20,22 +20,45 @@ class Cavity:
         self.res=res;self.tol=tol;self.r=np.asarray(r);self.n=n;M=len(x)*n;B=min(res.block,M)
         res.check(8*(12*n*n+B*M*12+M*len(x)*6+M*20),'Cavity work blocks and sphere normalization')
         self.scheme=scheme;self.width=width
-        self.p,self.owner,self.s,self.shift=geometry(x,r,n,scheme,width)
-        self.w=np.concatenate([exposure_block(x,r,self.p[k:k+B],self.owner[k:k+B],width) for k in range(0,M,B)])
-        self.diag0=1/(np.sqrt(np.pi)*self.s);self.diag=(self.diag0+self.shift/r[self.owner])/self.w;self.correction=self.diag-self.diag0
+        if scheme == 'sc01':
+            from surface_sc01 import geometry as nodes, exposure
+            self.p,self.owner,self.s,self.shift = nodes(x,r,n)
+        else:
+            exposure = exposure_block
+            self.p,self.owner,self.s,self.shift=geometry(x,r,n,scheme,width)
+        self.w=np.concatenate([exposure(x,r,self.p[k:k+B],self.owner[k:k+B],width) for k in range(0,M,B)])
+        self.diag0 = 1/(np.sqrt(np.pi)*self.s)
+        self.scale = None
+        if scheme == 'sc01':
+            self.penalty = self.shift/r[self.owner]
+            self.correction = self.penalty/self.w
+            self.diag = self.diag0+self.correction
+        else:
+            self.diag = (self.diag0+self.shift/r[self.owner])/self.w
+            self.correction = self.diag-self.diag0
         if np.any(self.diag<=0):raise RuntimeError('Nonpositive cavity diagonal')
         if solver=='auto':solver='dense' if 8*M*M*3<res.limit*.40 else 'cg'
         self.solver=solver;self.cf=None;self.matrix=None
         if solver=='dense':
-            res.check(8*(3*M*M+12*B*M),'Dense cavity factorization');A=np.empty((M,M),order='F')
-            for k in range(0,M,B):A[k:k+B]=kernel(self.p[k:k+B],self.s[k:k+B],self.p,self.s)
+            res.check(8*(3*M*M+12*B*M),'Dense cavity factorization')
+            if scheme == 'sc01':
+                from surface_sc01 import gram
+                A = gram(self.p,self.s).T
+            else:
+                A=np.empty((M,M),order='F')
+                for k in range(0,M,B):A[k:k+B]=kernel(self.p[k:k+B],self.s[k:k+B],self.p,self.s)
             A[np.diag_indices(M)]+=self.correction
             # The original array is kept solely for independent residual evaluation.
             # Factor and matrix fit within the existing conservative 3M^2 estimate.
             if 8*(3*M*M+12*B*M)<=.4*res.limit:
-                self.matrix=A
-                self.cf=cho_factor(A.copy(order='F'),lower=True,overwrite_a=True,check_finite=False)
-            else:self.cf=cho_factor(A,lower=True,overwrite_a=True,check_finite=False)
+                self.matrix = A
+                A = A.copy(order='F')
+            if scheme == 'sc01':
+                # Congruence preconditioning only. Residual is always unscaled.
+                self.scale = 1/np.sqrt(self.diag)
+                A *= self.scale[:,None]
+                A *= self.scale[None,:]
+            self.cf = cho_factor(A,lower=True,overwrite_a=True,check_finite=False)
         elif solver!='cg':raise ValueError('Unknown cavity solver')
         emit(res,'CAVITY_RESIDUAL_OPERATOR',solver=solver,operator='dense_cached_exact_matrix' if self.matrix is not None else 'direct_kernel',retained_bytes=0 if self.matrix is None else self.matrix.nbytes)
     def matvec(self,v):
@@ -44,7 +67,10 @@ class Cavity:
         for k in range(0,len(v),self.res.block):out[k:k+self.res.block]+=kernel(self.p[k:k+self.res.block],self.s[k:k+self.res.block],self.p,self.s)@v
         return out
     def solve(self,rhs):
-        if self.cf is not None:q=cho_solve(self.cf,rhs,check_finite=False);info=0
+        if self.scale is not None:
+            q = self.scale*cho_solve(self.cf,self.scale*rhs,check_finite=False)
+            info = 0
+        elif self.cf is not None:q=cho_solve(self.cf,rhs,check_finite=False);info=0
         else:
             n=len(rhs);op=LinearOperator((n,n),matvec=self.matvec,dtype=float);pre=LinearOperator((n,n),matvec=lambda x:x/self.diag,dtype=float);q,info=cg(op,rhs,M=pre,rtol=self.tol*.1,atol=1e-13,maxiter=4*n)
         residual=float(np.linalg.norm(self.matvec(q)-rhs));bound=max(1e-10,self.tol*np.linalg.norm(rhs));
@@ -80,6 +106,11 @@ from solvent_r16 import SolvationField as PreviousField
 class SolvationField(PreviousField):
     def __init__(self,*a,**kw):BlockField.__init__(self,*a,**kw)
     def compute(self,D):
-        e,v,meta=super().compute(D);meta['residual_operator']='dense_cached_exact_matrix' if self.cav.matrix is not None else 'direct_kernel';meta['retained_cavity_bytes']=0 if self.cav.matrix is None else self.cav.matrix.nbytes;return e,v,meta
+        e,v,meta=super().compute(D)
+        if self.cav.scheme == 'sc01':
+            from surface_sc01 import SIGMA
+            meta.update(model='ADTS-SOLV-Water-SC01', sigma_over_radius=SIGMA,
+                        exposure='normal-cdf-planar-convolution', diagonal='born-penalty')
+        meta['residual_operator']='dense_cached_exact_matrix' if self.cav.matrix is not None else 'direct_kernel';meta['retained_cavity_bytes']=0 if self.cav.matrix is None else self.cav.matrix.nbytes;return e,v,meta
     def close(self):
         super().close();self.cav.matrix=None;self.cav.cf=None

@@ -1,0 +1,211 @@
+{
+  "sphere_boundary_probe": {
+    "n": 974,
+    "offset_fraction": 0.85,
+    "error_kcal_mol": 11.781542986141089,
+    "gradient_error_Eh_bohr": 0.24045997187870205,
+    "scope": "diagnostic only"
+  },
+  "aqueous_peak_net": 1.1449503482845948e-17,
+  "aqueous_peak_torque": 5.5293885617803503e-17,
+  "profile": "SC01 experimental",
+  "gates": {
+    "perm_E_Eh": {
+      "status": "PASS",
+      "measured": 3.410605131648481e-13,
+      "upper_bound": 2e-06,
+      "evidence": "SC01_RESULTS.csv"
+    },
+    "perm_g_Eh_bohr": {
+      "status": "PASS",
+      "measured": 2.748832698219829e-12,
+      "upper_bound": 1e-05,
+      "evidence": "SC01_RESULTS.csv"
+    },
+    "rot_E_Eh": {
+      "status": "PASS",
+      "measured": 1.0231815394945443e-12,
+      "upper_bound": 2e-06,
+      "evidence": "SC01_RESULTS.csv"
+    },
+    "rot_g_Eh_bohr": {
+      "status": "PASS",
+      "measured": 7.47839535736553e-09,
+      "upper_bound": 1e-05,
+      "evidence": "SC01_RESULTS.csv"
+    },
+    "path_E_Eh": {
+      "status": "PASS",
+      "measured": 1.1368683772161603e-13,
+      "upper_bound": 2e-06,
+      "evidence": "SC01_RESULTS.csv"
+    },
+    "path_g_Eh_bohr": {
+      "status": "PASS",
+      "measured": 3.392734736154373e-09,
+      "upper_bound": 1e-05,
+      "evidence": "SC01_RESULTS.csv"
+    },
+    "FD_Eh_bohr": {
+      "status": "PASS",
+      "measured": 9.920430073945274e-08,
+      "upper_bound": 1e-06,
+      "evidence": "directional.csv"
+    },
+    "SP_ENGRAD_Eh": {
+      "status": "PASS",
+      "measured": 0.0,
+      "upper_bound": 1e-09,
+      "evidence": "SC01_RESULTS.csv"
+    },
+    "trace_error_e": {
+      "status": "PASS",
+      "measured": 6.394884621840902e-14,
+      "upper_bound": 1e-06,
+      "evidence": "SC01_RESULTS.csv"
+    },
+    "residual": {
+      "status": "PASS",
+      "measured": 8.910530239716884e-09,
+      "upper_bound": 1.00001e-08,
+      "evidence": "SC01_RESULTS.csv"
+    },
+    "g_closure_Eh_bohr": {
+      "status": "PASS",
+      "measured": 6.637268859521761e-15,
+      "upper_bound": 1e-10,
+      "evidence": "SC01_RESULTS.csv"
+    },
+    "closure_Eh": {
+      "status": "PASS",
+      "measured": 1.1368683772161603e-13,
+      "upper_bound": 1e-10,
+      "evidence": "SC01_RESULTS.csv"
+    },
+    "surface_max_dg_Eh_bohr": {
+      "status": "PASS",
+      "measured": 1.5207764864655358e-06,
+      "upper_bound": 1e-05,
+      "evidence": "grids.csv"
+    },
+    "relative_B_minus_A_kcal_mol": {
+      "status": "PASS",
+      "measured": 0.00014561504404957712,
+      "upper_bound": 0.1,
+      "evidence": "grids.csv"
+    },
+    "fixed_density_dE_dD": {
+      "status": "PASS",
+      "measured": 2.964961609563943e-12,
+      "upper_bound": 1e-08,
+      "evidence": "mathematics.json"
+    },
+    "fixed_density_dE_dx": {
+      "status": "PASS",
+      "measured": 2.5478560233826997e-12,
+      "upper_bound": 1e-07,
+      "evidence": "mathematics.json"
+    },
+    "sphere_Born_Eh": {
+      "status": "PASS",
+      "measured": 1.1102230246251565e-16,
+      "upper_bound": 1e-12,
+      "evidence": "mathematics.json"
+    },
+    "gas_Si_Eh": {
+      "status": "PASS",
+      "measured": 0.0,
+      "upper_bound": 1e-09,
+      "evidence": "SC01_RESULTS.csv"
+    },
+    "resume": {
+      "status": "PASS",
+      "evidence": "H2O_HF_590__orig/resume_ok"
+    },
+    "warm_wall_ratio_Si_974": {
+      "status": "PASS",
+      "measured": 0.7851521914455523,
+      "upper_bound": 1.2,
+      "evidence": "cost.json"
+    },
+    "NH3_OPT": {
+      "status": "PASS",
+      "evidence": "NH3_OPT.summary.json",
+      "engine_status": "minimum_nuclear",
+      "gradient_norm": 9.30308950131815e-09,
+      "frequencies_cm1": [
+        1495.8397788576544,
+        2058.199497873658,
+        2058.1999042081375,
+        3845.7382516726584,
+        4101.642700002013,
+        4101.645416115856
+      ],
+      "audits": [
+        {
+          "step": 0.003,
+          "asymmetry": 2.7274833349365546e-06
+        },
+        {
+          "step": 0.0015,
+          "asymmetry": 1.4154260261454398e-06,
+          "delta": 2.4530060224197545e-06,
+          "cut": 5.454966669873109e-06
+        }
+      ],
+      "calls": 31
+    },
+    "TS_connectivity": {
+      "status": "OUT_OF_SCOPE"
+    },
+    "nonpolar": {
+      "status": "OUT_OF_SCOPE"
+    },
+    "experimental_hydration": {
+      "status": "OUT_OF_SCOPE"
+    },
+    "general_compositions": {
+      "status": "OUT_OF_SCOPE"
+    },
+    "linear": {
+      "status": "OUT_OF_SCOPE"
+    }
+  },
+  "grid_XC_75_41_to_100_65": {
+    "590": {
+      "dE_Eh": -1.5142565246151207e-07,
+      "dg_Eh_bohr": 8.072660433761092e-06
+    },
+    "974": {
+      "dE_Eh": -1.5142560982894793e-07,
+      "dg_Eh_bohr": 8.072660442823287e-06
+    }
+  },
+  "runs": 31,
+  "SCF_calls": 73,
+  "peak_net": 2.6275275828840597e-13,
+  "peak_torque": 1.5679810678279827e-09,
+  "peak_surface_residual": 1.7020526781014984e-13,
+  "cost": {
+    "r312": {
+      "times_s": [
+        29.29602010799863,
+        31.268166738002037,
+        30.031536288006464
+      ],
+      "median_s": 30.031536288006464,
+      "sample_sd_s": 0.996627751565529,
+      "peak_process_KiB": 1859660
+    },
+    "SC01": {
+      "times_s": [
+        23.579326529004902,
+        24.434922038999503,
+        23.54082138400554
+      ],
+      "median_s": 23.579326529004902,
+      "sample_sd_s": 0.5054605662454418,
+      "peak_process_KiB": 1859660
+    }
+  }
+}

@@ -1,0 +1,16 @@
+! HF STO-3G ENGRAD GridLebedev ADTS-SOLV(Water-GC2-Tight)
+%pal
+ nprocs 2
+end
+%maxcore 500
+%resources
+ block 256
+end
+%scf
+ chol_tol 1e-10
+end
+* xyz 0 1
+O 0 0 0
+H 0.75672341159 0 0.58209493199
+H -0.75672341159 0 0.58209493199
+*

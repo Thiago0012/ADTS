@@ -90,11 +90,17 @@ def explicit_gradient(els,x,b,z,field,D,n,return_components=False):
         gn=zero.copy(); gi=zero.copy(); gx=zero.copy()
         for a in range(len(x)):
             delta=p-x[a];dist=np.linalg.norm(delta,axis=1);vv=(q*z[a]*radial_derivative(dist,s))[:,None]*delta/np.maximum(dist[:,None],1e-100);np.add.at(gn,owner,vv);gn[a]-=vv.sum(0)
+        if field.cav.scheme == 'sc01':
+            from surface_sc01 import interaction, exposure
+            gi = interaction(p,s,q,f,field.cav.n)
+            diag = field.cav.penalty
+        else:
+            exposure = exposure_block
+            for k in range(0,len(p),B):
+                stop=min(k+B,len(p));delta=p[k:stop,None]-p[None,:];dist=np.linalg.norm(delta,axis=-1);sig=np.sqrt(s[k:stop,None]**2+s[None,:]**2);vv=(q[k:stop,None]*q[None,:]/f*radial_derivative(dist,sig))[:,:,None]*delta/np.maximum(dist[:,:,None],1e-100);np.add.at(gi,owner[k:stop],vv.sum(1))
+            diag=1/np.sqrt(np.pi)/s+shift/r[owner]
         for k in range(0,len(p),B):
-            stop=min(k+B,len(p));delta=p[k:stop,None]-p[None,:];dist=np.linalg.norm(delta,axis=-1);sig=np.sqrt(s[k:stop,None]**2+s[None,:]**2);vv=(q[k:stop,None]*q[None,:]/f*radial_derivative(dist,sig))[:,:,None]*delta/np.maximum(dist[:,:,None],1e-100);np.add.at(gi,owner[k:stop],vv.sum(1))
-        diag=1/np.sqrt(np.pi)/s+shift/r[owner]
-        for k in range(0,len(p),B):
-            ix=slice(k,k+B);_,dw=exposure_block(x,r,p[ix],owner[ix],field.cav.width,derivative=True);gx+=np.einsum('p,pak->ak',(-.5/f*q*q*diag/w**2)[ix],dw,optimize=True)
+            ix=slice(k,k+B);_,dw=exposure(x,r,p[ix],owner[ix],field.cav.width,derivative=True);gx+=np.einsum('p,pak->ak',(-.5/f*q*q*diag/w**2)[ix],dw,optimize=True)
         parts=dict(electronic=ge,nuclear=gn,interaction=gi,exposure=gx,area=area)
     G=sum(parts.values()); emit(field.res,'SOLVENT_GRADIENT_COMPONENTS',**{k+'_norm_Eh_per_bohr':float(np.linalg.norm(v)) for k,v in parts.items()})
     return (G,parts) if return_components else G
