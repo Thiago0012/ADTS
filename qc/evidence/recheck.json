@@ -1,0 +1,105 @@
+{
+  "scope": "archived R30 records only, no new chemistry",
+  "results": [
+    {
+      "id": "sn2_hf",
+      "status": "PASS",
+      "metrics": {
+        "geometry_max_bohr": 8.071321389024888e-13,
+        "delta_energy_Eh": 9.943403256329475e-08,
+        "max_gradient_error_Eh_bohr": 2.696649659128525e-08
+      },
+      "failures": []
+    },
+    {
+      "id": "sn2_hf_ts",
+      "status": "PASS",
+      "metrics": {
+        "geometry_max_bohr": 8.126832540256146e-13,
+        "delta_energy_Eh": 9.003872492030496e-08,
+        "max_gradient_error_Eh_bohr": 2.4011807653323558e-08
+      },
+      "failures": []
+    },
+    {
+      "id": "sn2_pbe0",
+      "status": "PASS",
+      "metrics": {
+        "geometry_max_bohr": 8.071321389024888e-13,
+        "delta_energy_Eh": 1.2575941354953102e-06,
+        "max_gradient_error_Eh_bohr": 6.889044889521294e-06
+      },
+      "failures": []
+    },
+    {
+      "id": "sn2_d3bj",
+      "status": "PASS",
+      "metrics": {
+        "geometry_max_bohr": 8.071321389024888e-13,
+        "delta_energy_Eh": 1.628797804187343e-06,
+        "max_gradient_error_Eh_bohr": 9.094504915656016e-06
+      },
+      "failures": []
+    },
+    {
+      "id": "sn2_sol0",
+      "status": "PASS",
+      "metrics": {},
+      "failures": []
+    },
+    {
+      "id": "sn2_sol37",
+      "status": "PASS",
+      "metrics": {},
+      "failures": []
+    },
+    {
+      "id": "sn2_sol71",
+      "status": "PASS",
+      "metrics": {},
+      "failures": []
+    },
+    {
+      "id": "sn2_gas37",
+      "status": "PASS",
+      "metrics": {},
+      "failures": []
+    },
+    {
+      "id": "sn2_gas71",
+      "status": "PASS",
+      "metrics": {},
+      "failures": []
+    },
+    {
+      "id": "sn2_gas0",
+      "status": "PASS",
+      "metrics": {},
+      "failures": []
+    },
+    {
+      "group": [
+        "sn2_gas0",
+        "sn2_gas37",
+        "sn2_gas71"
+      ],
+      "status": "PASS",
+      "max_errors_Eh_bohr": [
+        7.68854866199143e-09,
+        1.4332591172298003e-08
+      ]
+    },
+    {
+      "group": [
+        "sn2_sol0",
+        "sn2_sol37",
+        "sn2_sol71"
+      ],
+      "status": "FAIL",
+      "max_errors_Eh_bohr": [
+        2.36418872457497e-05,
+        2.0218886337227878e-05
+      ]
+    }
+  ]
+}

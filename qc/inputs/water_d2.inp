@@ -1,0 +1,13 @@
+! PBE STO-3G ENGRAD GridLebedev
+%method
+ dispersion d2
+end
+%pal
+ nprocs 2
+end
+%maxcore 400
+* xyz 0 1
+O 0 0 0
+H 0.75672341159 0 0.58209493199
+H -0.75672341159 0 0.58209493199
+*

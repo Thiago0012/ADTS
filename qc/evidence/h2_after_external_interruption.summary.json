@@ -1,0 +1,320 @@
+{
+  "version": "0.27-rc1",
+  "internal_version": "0.41",
+  "standard_profile": "R30-local-v1",
+  "task": "opt",
+  "status": "minimum_nuclear",
+  "warning": "Nuclear evidence on approximate PES only; no claim of global coverage, electronic stability or solvent convergence.",
+  "protocol": "bd78de8800244e5600ad5ce06ac2b1fed0606efb2ce5adc74742acdc2ebc0f75",
+  "elements": [
+    "H",
+    "H"
+  ],
+  "charge": 0,
+  "multiplicity": 1,
+  "masses_amu": [
+    1.007825,
+    1.007825
+  ],
+  "energy_model": {
+    "schema": "adts-energy-v1",
+    "label": "HF",
+    "method": "hf",
+    "exact_exchange_fraction": 1.0,
+    "dispersion": "none",
+    "range_separation": "none",
+    "own_method": "not_implemented"
+  },
+  "grid": [
+    30,
+    12,
+    24
+  ],
+  "plan": {
+    "eri_control": {
+      "adjoint": "reverse",
+      "derivative_budget": 0.0,
+      "pivot_policy": "adaptive",
+      "fixed_rank": null
+    },
+    "scf_mode": "adaptive",
+    "xc_cache": null,
+    "atoms": 2,
+    "electrons": 2,
+    "orbitals": 2,
+    "pairs": 3,
+    "primitive_pairs": 27,
+    "surface_points": 0,
+    "grid_points": 0,
+    "requested_memory_bytes": 734003200,
+    "effective_memory_bytes": 734003200,
+    "eri_work_bytes": 14632,
+    "gradient_work_upper_bound_bytes": 247600,
+    "gradient_tile": 16,
+    "solvation": null,
+    "solvent_gradient_work_bytes": 0,
+    "nonpolar_work_bytes": 0,
+    "solvent_potential_bytes": 0,
+    "solvent_work_bytes": 0,
+    "xc_work_bytes": 0,
+    "ao_potential_work_bytes": 0,
+    "rank_unknown": true,
+    "disk_factor_plus_adjoint_worst_case_bytes": 144,
+    "free_disk_bytes": 31910629376,
+    "solvent_dense_work_bytes": 0,
+    "solvent_cached_matrix_bytes": 0,
+    "solvent_solver_planned": null,
+    "lr_additional_work_bytes": 0,
+    "lr_conservative_combined_bytes": 0,
+    "plan_passed": true,
+    "plan_failures": [],
+    "plan_scope": "estimated arrays by phase; not an RSS or wall-time guarantee; rank unknown"
+  },
+  "optimization": {
+    "x": [
+      0.038390122926078296
+    ],
+    "E": -1.1175058851573247,
+    "gradient_norm": 1.4727615158195848e-08,
+    "status": "gradient_converged",
+    "history": [
+      {
+        "iteration": 1,
+        "accepted": true,
+        "strategy": "damped_bfgs",
+        "E_before": -1.1167143251757676,
+        "E_trial": -1.1174785940722316,
+        "gradient_before": 0.04008359208816213,
+        "gradient_trial": 0.007959919376985841,
+        "step": 0.04528292146354556,
+        "radius": 0.3,
+        "ratio": 0.8421221862463172,
+        "predicted_reduction": 0.0009075510762525209,
+        "actual_reduction": 0.000764268896463971,
+        "model_index": 0,
+        "model_min_eigenvalue": 0.8851812293169052,
+        "surrogate_used": false,
+        "surrogate": null,
+        "multisecant_rank": 0,
+        "x_trial": [
+          0.04528292146354556
+        ],
+        "chart_epoch": 0
+      },
+      {
+        "iteration": 2,
+        "accepted": true,
+        "strategy": "damped_bfgs",
+        "E_before": -1.1174785940722316,
+        "E_trial": -1.1175056740048432,
+        "gradient_before": 0.007959919376985841,
+        "gradient_trial": 0.0006922935833288584,
+        "step": 0.007502540780469036,
+        "radius": 0.3,
+        "ratio": 0.9069023792102962,
+        "predicted_reduction": 2.9859809867540977e-05,
+        "actual_reduction": 2.707993261163999e-05,
+        "model_index": 0,
+        "model_min_eigenvalue": 1.0609631603346261,
+        "surrogate_used": false,
+        "surrogate": null,
+        "multisecant_rank": 0,
+        "x_trial": [
+          0.03778038068307652
+        ],
+        "chart_epoch": 0
+      },
+      {
+        "iteration": 3,
+        "accepted": true,
+        "strategy": "damped_bfgs",
+        "E_before": -1.1175056740048432,
+        "E_trial": -1.1175058851068271,
+        "gradient_before": 0.0006922935833288584,
+        "gradient_trial": 1.071569460893211e-05,
+        "step": 0.0006003043226981417,
+        "radius": 0.3,
+        "ratio": 1.0159223937106032,
+        "predicted_reduction": 2.0779341532424994e-07,
+        "actual_reduction": 2.1110198389351353e-07,
+        "model_index": 0,
+        "model_min_eigenvalue": 1.1532377115281456,
+        "surrogate_used": false,
+        "surrogate": null,
+        "multisecant_rank": 0,
+        "x_trial": [
+          0.03838068500577466
+        ],
+        "chart_epoch": 0
+      },
+      {
+        "iteration": 4,
+        "accepted": true,
+        "strategy": "damped_bfgs",
+        "E_before": -1.1175058851068271,
+        "E_trial": -1.1175058851573247,
+        "gradient_before": 1.071569460893211e-05,
+        "gradient_trial": 1.4727615158195848e-08,
+        "step": 9.437920303630084e-06,
+        "radius": 0.3,
+        "ratio": 0.9986289507019318,
+        "predicted_reduction": 5.0566935858569895e-11,
+        "actual_reduction": 5.0497606096655545e-11,
+        "model_index": 0,
+        "model_min_eigenvalue": 1.1353872743352746,
+        "surrogate_used": false,
+        "surrogate": null,
+        "multisecant_rank": 0,
+        "x_trial": [
+          0.038390122926078296
+        ],
+        "chart_epoch": 0
+      }
+    ],
+    "accepted_steps": 4,
+    "rejected_steps": 0,
+    "curvature_models": 0,
+    "curvature_audits": [],
+    "model_index_not_certificate": 0,
+    "surrogate_failure_count": 0,
+    "charts": [
+      {
+        "epoch": 0,
+        "dimension": 1,
+        "origin_bohr": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.4000000000000001
+          ]
+        ],
+        "metric": {
+          "rows": 1,
+          "rank": 1,
+          "counts": {
+            "distance": 1
+          },
+          "minimum_eigenvalue": 0.8851812293169052
+        },
+        "transported_model": false
+      }
+    ],
+    "cartesian_bohr": [
+      [
+        0.0,
+        0.0,
+        0.02704032712794299
+      ],
+      [
+        0.0,
+        0.0,
+        1.3729596728720572
+      ]
+    ],
+    "classification": {
+      "E": -1.1175058851573247,
+      "gradient_norm": 1.4785124668749333e-08,
+      "index": 0,
+      "near_zero": 0,
+      "stationary": true,
+      "kind": "minimum",
+      "hessian_audits": [
+        {
+          "step": 0.003,
+          "asymmetry": 0.0
+        },
+        {
+          "step": 0.0015,
+          "asymmetry": 0.0,
+          "delta": 2.6202855354595656e-05,
+          "cut": 5.240571070919131e-05
+        }
+      ],
+      "certification": "independent_numerical_hessian",
+      "projected_gradient_norm": 1.4727615158195848e-08,
+      "hessian_evaluations_requested": 4,
+      "eigenvalues": [
+        1.1369806571257726
+      ],
+      "projected_hessian": [
+        [
+          1.1369806571257726
+        ]
+      ],
+      "cut": 5.240571070919131e-05,
+      "hessian_step_error": 2.6202855354595656e-05,
+      "asymmetry": 0.0,
+      "error_indicator_not_bound": true,
+      "vibrational_dimension": 1,
+      "chart_bohr_per_sqrt_amu": [
+        [
+          0.0
+        ],
+        [
+          0.0
+        ],
+        [
+          0.7043563569726049
+        ],
+        [
+          0.0
+        ],
+        [
+          0.0
+        ],
+        [
+          -0.7043563569726049
+        ]
+      ],
+      "frequencies_cm1": [
+        5481.265052261133
+      ],
+      "normal_modes_cartesian_bohr_per_sqrt_amu": [
+        [
+          [
+            0.0,
+            0.0,
+            0.7043563569726049
+          ],
+          [
+            0.0,
+            0.0,
+            -0.7043563569726049
+          ]
+        ]
+      ]
+    },
+    "success": true,
+    "drift_A": [
+      0.014309124891469585,
+      0.014309124891469615
+    ],
+    "coordinate_system": "recharted mass-weighted tangent; redundant internal metric",
+    "identity_requires_review": false
+  },
+  "E": -1.1175058851573247,
+  "geometry_bohr": [
+    [
+      0.0,
+      0.0,
+      0.02704032712794299
+    ],
+    [
+      0.0,
+      0.0,
+      1.3729596728720572
+    ]
+  ],
+  "seconds": 36.25044329800002,
+  "peak_RSS_MiB": 404.30859375,
+  "new_evaluations": 9,
+  "reused": 0,
+  "scf_checkpoints": 9,
+  "gradient_checkpoints": 9,
+  "exit_code": 0
+}

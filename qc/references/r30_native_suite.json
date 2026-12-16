@@ -1,0 +1,77 @@
+[
+  {
+    "name": "H2_opt",
+    "args": [],
+    "exit": 0,
+    "expected": 0,
+    "status": "minimum_nuclear",
+    "E": -1.1175058851573247,
+    "new_evaluations": 9,
+    "reused": 0,
+    "seconds": 29.235128357000008,
+    "gradient_norm": 1.4785124668749333e-08,
+    "frequencies_cm1": [
+      5481.265052261133
+    ]
+  },
+  {
+    "name": "NH3",
+    "args": [],
+    "exit": 0,
+    "expected": 0,
+    "status": "index1_nuclear",
+    "E": -55.43766531021239,
+    "new_evaluations": 39,
+    "reused": 0,
+    "seconds": 2.9551873529999853,
+    "gradient_norm": 1.2026973136275928e-06,
+    "frequencies_cm1": [
+      -1081.3768283275533,
+      1866.4452188461576,
+      1866.4505436272166,
+      4023.611243943194,
+      4363.447107221268,
+      4363.447833507883
+    ]
+  },
+  {
+    "name": "H2_opt",
+    "args": [
+      "--resume"
+    ],
+    "exit": 0,
+    "expected": 0,
+    "status": "minimum_nuclear",
+    "E": -1.1175058851573247,
+    "new_evaluations": 0,
+    "reused": 9,
+    "seconds": 0.04927061800003685,
+    "gradient_norm": 1.4785124668749333e-08,
+    "frequencies_cm1": [
+      5481.265052261133
+    ]
+  },
+  {
+    "name": "NH3_limit",
+    "args": [],
+    "exit": 2,
+    "expected": 2,
+    "status": "incomplete",
+    "E": null,
+    "new_evaluations": 1,
+    "reused": 0,
+    "seconds": 0.09666434999996909,
+    "gradient_norm": null,
+    "frequencies_cm1": null
+  },
+  {
+    "name": "qualify_budget",
+    "exit": 2,
+    "expected": 2
+  },
+  {
+    "name": "audit_budget",
+    "exit": 2,
+    "expected": 2
+  }
+]

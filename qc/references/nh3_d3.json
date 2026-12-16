@@ -1,0 +1,84 @@
+{
+  "scope": "D3 library and ADTS adapter only, water dimer in atomic units",
+  "status": "passed",
+  "cases": [
+    {
+      "mode": "d3zero",
+      "model": {
+        "schema": "adts-energy-v2",
+        "label": "PBE-D3(0)",
+        "method": "pbe",
+        "exact_exchange_fraction": 0.0,
+        "dispersion": {
+          "kind": "d3zero",
+          "backend": "simple-dftd3",
+          "version": "1.7.0",
+          "parameter_method": "pbe",
+          "atm": false,
+          "reference": "10.1063/1.3382344"
+        },
+        "range_separation": "none",
+        "own_method": "not_implemented"
+      },
+      "E_Eh": -0.000875099657773565,
+      "gradient_norm": 0.0002352276566608561,
+      "fd": [
+        {
+          "h_bohr": 0.001,
+          "error": 7.191834573618688e-11
+        },
+        {
+          "h_bohr": 0.0005,
+          "error": 1.7979667125793408e-11
+        }
+      ],
+      "rotation_energy_error": 0.0,
+      "rotation_gradient_error": 0.0,
+      "translation_energy_error": 0.0,
+      "translation_gradient_error": 0.0,
+      "permutation_energy_error": 0.0,
+      "permutation_gradient_error": 2.1177116151064623e-22,
+      "net_force": 0.0,
+      "passed": true
+    },
+    {
+      "mode": "d3bj",
+      "model": {
+        "schema": "adts-energy-v2",
+        "label": "PBE-D3(BJ)",
+        "method": "pbe",
+        "exact_exchange_fraction": 0.0,
+        "dispersion": {
+          "kind": "d3bj",
+          "backend": "simple-dftd3",
+          "version": "1.7.0",
+          "parameter_method": "pbe",
+          "atm": false,
+          "reference": "10.1063/1.3382344"
+        },
+        "range_separation": "none",
+        "own_method": "not_implemented"
+      },
+      "E_Eh": -0.001350955140571603,
+      "gradient_norm": 0.00020587670683712748,
+      "fd": [
+        {
+          "h_bohr": 0.001,
+          "error": 2.6294184115194935e-12
+        },
+        {
+          "h_bohr": 0.0005,
+          "error": 6.572546597683609e-13
+        }
+      ],
+      "rotation_energy_error": 0.0,
+      "rotation_gradient_error": 0.0,
+      "translation_energy_error": 0.0,
+      "translation_gradient_error": 0.0,
+      "permutation_energy_error": 0.0,
+      "permutation_gradient_error": 1.3552527156068805e-20,
+      "net_force": 0.0,
+      "passed": true
+    }
+  ]
+}

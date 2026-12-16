@@ -43,3 +43,6 @@ Standard `engine/adts`, fixed local OPTTS; preflight input/resource checks, vali
 
 ## v0.27-rc1 / R30 (internal 0.41)
 Restricted test candidate, NOT a stable release. `engine/adts` retains standard local OPTTS and R28 energy equations, with R30 evidence contracts and bounded incremental audit/qualify. See [release notes and unresolved gates](docs/R30_RC1.md), [test inputs](engine/examples/R30_RC1), [benchmarks](benchmarks/R30_RC1). Independent H2 RHF reference, H2 OPT/replay, NH3 OPTTS and three expected budget failures recorded; 16 synthetic contracts and mathematical/network tests passed. Current DFT battery interrupted in water XC, LC/GC2 not started. D3 unavailable; larger reactive systems, IRC and external validation pending. R29 launcher retained. No stable/public release tag.
+
+## R31.1 — ADTS-QC
+Permanent qualification infrastructure over frozen R30, no scientific-engine changes. See [QC protocol](qc/README.md), [case catalog](qc/catalog.json), and [agent instructions](AGENTS.md). Archived SN2 vacuum comparisons pass and solvent angular checks fail as before; new molecular smoke interrupted externally. Stage 5 remains open; no stable release.

@@ -1,0 +1,27 @@
+{
+  "ADTS_RC1_testes_adicionais.zip": {
+    "sha256": "2ef3ab4bd9b533d1a25516beb681dda31fce8cb329e26bf8571aa75cb1134211",
+    "bad_crc": null,
+    "entries": 81
+  },
+  "water_d2": {
+    "E_original": -75.22447817446147,
+    "E_local": -75.22447817446147,
+    "max_dG": 0.0,
+    "dE": 0.0
+  },
+  "water_gc2": {
+    "E_original": -75.25418456518601,
+    "E_local": -75.25418456518601,
+    "max_dG": 0.0,
+    "dE": 0.0
+  },
+  "same_input": true,
+  "ADTS_v0.27_RC1_qualificacao_local.zip": {
+    "sha256": "901fd3d04a2b11337fe7aba2218a2cc9c98842ec5b1d711da29297c2a140ac68",
+    "bad_crc": null,
+    "entries": 2299
+  },
+  "matching_engine_files": 368,
+  "differences": 0
+}

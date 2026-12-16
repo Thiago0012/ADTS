@@ -1,0 +1,114 @@
+{
+  "status": "nuclear_network",
+  "nodes": 3,
+  "edges": 2,
+  "evaluations": 412,
+  "exact_trajectory_reuse": true,
+  "ambiguous_identity_rejected": true,
+  "minimum_distances": [
+    1.0,
+    2.0,
+    3.0
+  ],
+  "saddle_distances": [
+    1.422649708048403,
+    2.577350291951597
+  ],
+  "saddle_energies": [
+    0.029629629629629495,
+    0.029629629629629495
+  ],
+  "route": {
+    "nodes": [
+      0,
+      1,
+      2
+    ],
+    "edges": [
+      0,
+      1
+    ],
+    "max_TS_E": 0.029629629629629495,
+    "barrier_kcal": 18.59287330370362
+  },
+  "verified_audits": [
+    {
+      "accepted": true,
+      "scope": "nuclear downhill branch agreement, not certified IRC",
+      "path_agreement_tolerance_sqrt_amu_bohr": 0.02,
+      "path_errors_sqrt_amu_bohr": [
+        0.00016601562499958213,
+        6.515502929668228e-05
+      ],
+      "endpoint_identity": {
+        "state": "distinct",
+        "rmsd_A": 0.2645886029569589,
+        "max_displacement_A": 0.2645886029569589,
+        "max_pair_delta_A": 0.5291772059139178,
+        "delta_E_kcal_mol": 4.004580235438195e-14
+      },
+      "matched_endpoints": true,
+      "distinct_endpoints": true,
+      "independent_discretizations": true
+    },
+    {
+      "accepted": true,
+      "scope": "nuclear downhill branch agreement, not certified IRC",
+      "path_agreement_tolerance_sqrt_amu_bohr": 0.02,
+      "path_errors_sqrt_amu_bohr": [
+        0.0001660156250009952,
+        6.515502929770284e-05
+      ],
+      "endpoint_identity": {
+        "state": "distinct",
+        "rmsd_A": 0.2645886029576256,
+        "max_displacement_A": 0.2645886029576256,
+        "max_pair_delta_A": 0.5291772059152512,
+        "delta_E_kcal_mol": 4.0046109401026665e-14
+      },
+      "matched_endpoints": true,
+      "distinct_endpoints": true,
+      "independent_discretizations": true
+    },
+    {
+      "accepted": true,
+      "scope": "nuclear downhill branch agreement, not certified IRC",
+      "path_agreement_tolerance_sqrt_amu_bohr": 0.02,
+      "path_errors_sqrt_amu_bohr": [
+        0.00016601562499973915,
+        6.515502929676079e-05
+      ],
+      "endpoint_identity": {
+        "state": "distinct",
+        "rmsd_A": 0.2645886029649815,
+        "max_displacement_A": 0.2645886029649815,
+        "max_pair_delta_A": 0.529177205929963,
+        "delta_E_kcal_mol": 3.9775901158568736e-14
+      },
+      "matched_endpoints": true,
+      "distinct_endpoints": true,
+      "independent_discretizations": true
+    },
+    {
+      "accepted": true,
+      "scope": "nuclear downhill branch agreement, not certified IRC",
+      "path_agreement_tolerance_sqrt_amu_bohr": 0.02,
+      "path_errors_sqrt_amu_bohr": [
+        0.0001660156250009952,
+        6.515502929770284e-05
+      ],
+      "endpoint_identity": {
+        "state": "distinct",
+        "rmsd_A": 0.2645886029576256,
+        "max_displacement_A": 0.2645886029576256,
+        "max_pair_delta_A": 0.5291772059152512,
+        "delta_E_kcal_mol": 4.0046109401026665e-14
+      },
+      "matched_endpoints": true,
+      "distinct_endpoints": true,
+      "independent_discretizations": true
+    }
+  ],
+  "manifest_files": 246,
+  "max_output_width": 98
+}

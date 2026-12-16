@@ -1,0 +1,260 @@
+{
+  "schema": 1,
+  "baseline_commit": "2c638959f33bb76a48dd9907c890c87c4e8450fa",
+  "cases": [
+    {
+      "id": "h2_opt",
+      "input": "inputs/h2_opt.inp",
+      "status": "minimum_nuclear",
+      "group": "smoke",
+      "energy": -1.1175058851573247,
+      "energy_tol": 1e-07,
+      "frequencies": [
+        5481.265052261133
+      ],
+      "freq_tol": 0.1,
+      "max_gradient": 1e-05,
+      "timeout": 300,
+      "sha256": "752938306b685ade6ddf478bcd21042f11b242e3ee79478671cfb421cd7625c6"
+    },
+    {
+      "id": "nh3_ts",
+      "input": "inputs/nh3_ts.inp",
+      "status": "index1_nuclear",
+      "group": "smoke",
+      "energy": -55.43766531021239,
+      "energy_tol": 1e-07,
+      "frequencies": [
+        -1081.3768283275533,
+        1866.4452188461576,
+        1866.4505436272166,
+        4023.611243943194,
+        4363.447107221268,
+        4363.447833507883
+      ],
+      "freq_tol": 0.1,
+      "max_gradient": 1e-05,
+      "timeout": 300,
+      "sha256": "099072836aa1273a7e4342a944bdabc01397ff7b3254a97785100611a18cee25"
+    },
+    {
+      "id": "nh3_budget",
+      "input": "inputs/nh3_budget.inp",
+      "status": "incomplete",
+      "group": "smoke",
+      "exit": 2,
+      "max_evaluations": 1,
+      "timeout": 300,
+      "sha256": "efaa0e789f62c06f0a20827f02fa9bc4ae79c0432127550edcd8a20c07585538"
+    },
+    {
+      "id": "water_d2",
+      "input": "inputs/water_d2.inp",
+      "status": "gradient_computed",
+      "group": "electronic",
+      "timeout": 900,
+      "energy": -75.22447817446147,
+      "energy_tol": 2e-07,
+      "sha256": "77d682bba56a810499705d5f497871f06688b5f2c723fde4cd1487221f9dd73f"
+    },
+    {
+      "id": "water_gc2",
+      "input": "inputs/water_gc2.inp",
+      "status": "gradient_computed",
+      "group": "electronic",
+      "timeout": 900,
+      "energy": -75.25418456518601,
+      "energy_tol": 2e-07,
+      "sha256": "5622a3412af60e99c0b0ff455c35f990111e055fcb3a52ee6fe7c33a41454e96"
+    },
+    {
+      "id": "water_d3zero",
+      "input": "inputs/water_d3zero.inp",
+      "status": "gradient_computed",
+      "group": "electronic",
+      "timeout": 900,
+      "sha256": "d7a01848728b4c4e7b17c0db8d406c95ff5fcde8f44d2b694852a7828e8e2c28"
+    },
+    {
+      "id": "water_d3bj",
+      "input": "inputs/water_d3bj.inp",
+      "status": "gradient_computed",
+      "group": "electronic",
+      "timeout": 900,
+      "sha256": "be27fd083df29937973d1eaf8a66de0cf0dac21a9bec66386b780fd4a4e658f4"
+    },
+    {
+      "id": "water_lc",
+      "input": "inputs/water_lc.inp",
+      "status": "gradient_computed",
+      "group": "electronic",
+      "timeout": 900,
+      "sha256": "3a8560271fa853b9038cd4b012107f7d62d2d41c70e6b37ff3f44ded8ba7c80f"
+    },
+    {
+      "id": "sn2_hf",
+      "input": "inputs/sn2_hf.inp",
+      "status": "gradient_computed",
+      "group": "sn2",
+      "reference": "references/sn2_hf.json",
+      "energy_tol": 3e-07,
+      "gradient_tol": 1e-07,
+      "timeout": 1800,
+      "sha256": "4a6416aecf7d2023782fad4ca5d11576be6c8fb69f3f9bad49b90302e2287b84"
+    },
+    {
+      "id": "sn2_hf_ts",
+      "input": "inputs/sn2_hf_ts.inp",
+      "status": "gradient_computed",
+      "group": "sn2",
+      "reference": "references/sn2_hf_ts.json",
+      "energy_tol": 3e-07,
+      "gradient_tol": 1e-07,
+      "timeout": 1800,
+      "sha256": "3635e66ae4ad66dbb183423c5da51c501e961c7ac824d5e6569db4520eace82f"
+    },
+    {
+      "id": "sn2_pbe0",
+      "input": "inputs/sn2_pbe0.inp",
+      "status": "gradient_computed",
+      "group": "sn2",
+      "reference": "references/sn2_pbe0.json",
+      "energy_tol": 3e-06,
+      "gradient_tol": 1e-05,
+      "timeout": 1800,
+      "sha256": "e0bad7ef9f85c6e72bbb906e46d371839e6b6443c4c384f16a65c934a4f1cd37"
+    },
+    {
+      "id": "sn2_d3bj",
+      "input": "inputs/sn2_d3bj.inp",
+      "status": "gradient_computed",
+      "group": "sn2",
+      "reference": "references/sn2_d3bj.json",
+      "energy_tol": 3e-06,
+      "gradient_tol": 1e-05,
+      "timeout": 1800,
+      "sha256": "ef8b9bc4fc22ead7e9e6641029d11cf6fd9cd762674fa90642a7c81759f36c65"
+    },
+    {
+      "id": "sn2_search",
+      "input": "inputs/sn2_search.inp",
+      "status": "index1_nuclear",
+      "group": "reactive",
+      "energy": -958.6282542226992,
+      "energy_tol": 1e-06,
+      "frequencies": [
+        -425.5969559987729,
+        196.42545562308567,
+        196.4254574887769,
+        205.77640798060477,
+        980.7515683992466,
+        980.7515683995937,
+        1225.1273456140575,
+        1537.6306211767796,
+        1537.630621956362,
+        3389.609084027599,
+        3603.6244293025834,
+        3603.6244295265487
+      ],
+      "max_gradient": 1e-05,
+      "timeout": 14400,
+      "freq_tol": 2.0,
+      "sha256": "4a50d79e662dd958e91c5b1923005b4729d5725e886e7d7453f5b6222ab24ddc"
+    },
+    {
+      "id": "sn2_hf_hess",
+      "input": "inputs/sn2_hf_hess.inp",
+      "status": "index1_nuclear",
+      "group": "reactive",
+      "energy": -958.6282542226992,
+      "energy_tol": 1e-06,
+      "max_gradient": 1e-05,
+      "timeout": 14400,
+      "frequencies": [
+        -425.5969559987729,
+        196.42545562308567,
+        196.4254574887769,
+        205.77640798060477,
+        980.7515683992466,
+        980.7515683995937,
+        1225.1273456140575,
+        1537.6306211767796,
+        1537.630621956362,
+        3389.609084027599,
+        3603.6244293025834,
+        3603.6244295265487
+      ],
+      "freq_tol": 2.0,
+      "sha256": "69bf746001c5bd2f012c0e5b2c4b49e40460c7df9219f33cb8384c718bba548e"
+    },
+    {
+      "id": "sn2_sol0",
+      "input": "inputs/sn2_sol0.inp",
+      "status": "gradient_computed",
+      "group": "angular",
+      "timeout": 3600,
+      "sha256": "2ead71fa6f253eb53976606b1ca215ab1dc1ea48b1ce22abf4ce13dc95f6d6cb"
+    },
+    {
+      "id": "sn2_sol37",
+      "input": "inputs/sn2_sol37.inp",
+      "status": "gradient_computed",
+      "group": "angular",
+      "timeout": 3600,
+      "sha256": "2b231651f66501fae4bc381249240ce07740cd3c12c180b3815682a58c24e43a"
+    },
+    {
+      "id": "sn2_sol71",
+      "input": "inputs/sn2_sol71.inp",
+      "status": "gradient_computed",
+      "group": "angular",
+      "timeout": 3600,
+      "sha256": "03d5c36ff1d6d03cbad8396c767a1f221408049213013a76cbe14ed19db2735c"
+    },
+    {
+      "id": "sn2_gas37",
+      "input": "inputs/sn2_gas37.inp",
+      "status": "gradient_computed",
+      "group": "angular",
+      "timeout": 3600,
+      "sha256": "6ecd51cd04df2ae89b22666aedad394475185daa640e997cc478ff7be9356fcf"
+    },
+    {
+      "id": "sn2_gas71",
+      "input": "inputs/sn2_gas71.inp",
+      "status": "gradient_computed",
+      "group": "angular",
+      "timeout": 3600,
+      "sha256": "50247ea162e6c1bcdaabcae565901ea0934d9a700f602afdacf37f3d375d085f"
+    },
+    {
+      "id": "sn2_gas0",
+      "input": "inputs/sn2_gas0.inp",
+      "status": "gradient_computed",
+      "group": "angular",
+      "timeout": 1800,
+      "sha256": "4a6416aecf7d2023782fad4ca5d11576be6c8fb69f3f9bad49b90302e2287b84"
+    }
+  ],
+  "angular_groups": [
+    [
+      "sn2_gas0",
+      "sn2_gas37",
+      "sn2_gas71"
+    ],
+    [
+      "sn2_sol0",
+      "sn2_sol37",
+      "sn2_sol71"
+    ]
+  ],
+  "angular_tol": 1e-05,
+  "release_blockers": [
+    "IRC rigoroso",
+    "LC trajet\u00f3rias e dom\u00ednio ampliado",
+    "Rota C 233 AOs",
+    "ADTS-AE generaliza\u00e7\u00e3o (pesquisa, n\u00e3o requisito do perfil padr\u00e3o)",
+    "qualifica\u00e7\u00e3o f\u00edsica ampla do solvente",
+    "benchmark de desempenho controlado"
+  ]
+}

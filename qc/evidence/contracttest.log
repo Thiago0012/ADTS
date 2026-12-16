@@ -1,0 +1,22 @@
+{
+  "checks": {
+    "valid_evidence": true,
+    "missing_zero_component": true,
+    "unexpected_component": true,
+    "wrong_units": true,
+    "negative_residual": true,
+    "negative_spin": true,
+    "wrong_norm": true,
+    "invalid_norm": true,
+    "saddle_valid": true,
+    "saddle_reject_dimension": true,
+    "saddle_reject_wrong_sign_frequency": true,
+    "saddle_reject_wrong_index": true,
+    "saddle_reject_zero_curvature": true,
+    "stationary_flag_inconsistent": true,
+    "not_a_minimum": true,
+    "minimum_valid": true
+  },
+  "passed": 16,
+  "total": 16
+}

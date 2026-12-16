@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "scope": "selected checks only; no stable-release certificate",
+  "catalog_sha256": "0ca9e4fc0b3fa742f177b3cb8d35ae2e3da975d1278dd7460933018ac47e96cb",
+  "engine_fingerprint": "c0650e19b114f722aa4dc283fad36f92a83b0d60ba962629a2f55d38c7bc8bb5",
+  "engine_files": 457,
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.13.5",
+  "cpu": "",
+  "affinity": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "cases": [
+    {
+      "id": "contracttest",
+      "status": "PASS",
+      "exit": 0,
+      "seconds": 2.0791376970000215
+    },
+    {
+      "id": "mathtest",
+      "status": "PASS",
+      "exit": 0,
+      "seconds": 2.6213700179999933
+    },
+    {
+      "id": "networktest",
+      "status": "PASS",
+      "exit": 0,
+      "seconds": 4.245468287999984
+    }
+  ],
+  "angular": [],
+  "release_blockers": [
+    "IRC rigoroso",
+    "LC trajet\u00f3rias e dom\u00ednio ampliado",
+    "Rota C 233 AOs",
+    "ADTS-AE generaliza\u00e7\u00e3o (pesquisa, n\u00e3o requisito do perfil padr\u00e3o)",
+    "qualifica\u00e7\u00e3o f\u00edsica ampla do solvente",
+    "benchmark de desempenho controlado"
+  ],
+  "status": "running"
+}

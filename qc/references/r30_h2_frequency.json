@@ -1,0 +1,8 @@
+{
+  "R_bohr": 1.3459193457441143,
+  "curvature_Eh_per_bohr2": 0.5729344874083608,
+  "frequency_reference_cm1": 5481.244588676754,
+  "frequency_ADTS_cm1": 5481.265052261133,
+  "error_cm1": 0.02046358437928575,
+  "scope": "independent RHF energy second difference with same isotopic masses and conversion factor"
+}
