@@ -5,7 +5,7 @@ coverage, electronic stability, chemical accuracy or kinetics.
 """
 from dataclasses import dataclass, replace
 from pathlib import Path
-import json, os, heapq
+import json, os, heapq, hashlib
 import numpy as np
 from scipy.optimize import minimize
 from optts_r314 import (Oracle, BudgetExhausted, GeometryDomainRejected, Settings as OptSettings,
@@ -14,8 +14,8 @@ from freq_r314 import chart, empirical_from_oracle
 from irc_r314 import Settings as IRCSettings, connect_molecular
 from r22_local_reference import local as legacy_local
 
-BASE='3cccfe2970ce6b6a7adb42b4d2852bc1edd7cdfa'
-VERSION='R31.4-INTEGRATED-Q01'
+BASE='53fc3bb84385f4246747a324dc0a28c744c149ff'
+VERSION='R31.4-INTEGRATED-Q02'
 EH_TO_KCAL=627.509474
 
 def jsonable(a):
@@ -79,6 +79,12 @@ class Policy:
     def opt(self):return OptSettings(gtol=self.gtol,ctol=self.ctol,h=self.h,radius=self.radius,maxdist=self.maxdist,maxiter=self.maxiter,max_modes=self.max_modes)
     def irc(self):return IRCSettings(gtol=self.gtol,ctol=self.ctol,cert_h=self.h,max_steps=self.max_steps,max_step=self.branch_step,integrator=self.irc_integrator,monitor_every=self.monitor_every)
 
+def evidence_digest(c):
+    # Only accounting can differ across cache hits.
+    payload={k:v for k,v in c.items() if k not in ('oracle_requests','exact_certificate_reuse','new_Eg')}
+    return hashlib.sha256(json.dumps(jsonable(payload),allow_nan=False,sort_keys=True).encode()).digest()
+
+
 class Session(Oracle):
     """One immutable native oracle, exact cache and one attempted-call budget.
     Protocol checked even on a cache hit. Guard applied to EVERY E/g, including
@@ -92,11 +98,26 @@ class Session(Oracle):
         if self.m.ndim!=1 or len(self.m)<2 or not np.isfinite(self.m).all() or np.any(self.m<=0):raise ValueError('invalid masses')
         self.m.setflags(write=False);self.s=np.repeat(np.sqrt(self.m),3);self.s.setflags(write=False)
         self._identity=(self.m.tobytes(), self.policy, self.units)
+        self._seals={}
+        self._connections=set()
+        self._root=getattr(native,'root_id',None)
+        self._ranks=set()
+        self._occ=None
         self.native_before=getattr(native,'calls',None);self.refusals=0;self.certificates={};self.audit=[]
         super().__init__(native.eg,budget)
     units=('Eh','bohr','u')
+    def verify(self,x,c):
+        """Local provenance check, not a trust mechanism for imported records."""
+        from freq_r314 import spectrum_ok
+        self.check()
+        key=np.ascontiguousarray(x,float).tobytes()
+        if (not spectrum_ok(c) or not np.array_equal(x,c.get('geometry_bohr'))
+                or self._seals.get(key)!=evidence_digest(c)):
+            raise ValueError('untrusted, stale or altered Q01 evidence')
+
     def check(self):
-        if (self.m.tobytes(), self.policy, self.units)!=self._identity:
+        if getattr(self.native,'root_id',None)!=self._root:raise RuntimeError('electronic root changed')
+        if (self.m.tobytes(), self.policy, self.units)!=self._identity or not np.array_equal(self.s,np.repeat(np.sqrt(self.m),3)):
             raise RuntimeError('mass, policy or units changed: new session required')
         if getattr(self.native,'pid',None)!=self.pid:raise RuntimeError('native protocol changed: stop, do not reuse cache')
     def eg(self,x):
@@ -106,7 +127,22 @@ class Session(Oracle):
             self.refusals+=1;raise GeometryDomainRejected('nuclei too close')
         ch=chart(x,self.m)
         if ch.geometry_status=='near_linear_ambiguous':self.refusals+=1;raise GeometryDomainRejected('near-linear rank ambiguous')
+        before=self.calls
         e,g=super().eg(x);self.check()
+        if self.calls>before and hasattr(self.native,'cache'):
+            key=self.native.key(x)
+            record=json.loads((self.native.cache/(key+'.json')).read_text())
+            a=record['electronic']
+            sc=a['scf_control']
+            occ=(a['na'],a['nb'])
+            gap=min(sc['orbital_gaps_Eh'])
+            if self._occ is None:self._occ=occ
+            self._ranks.add(a['eri_meta']['rank'])
+            if (occ!=self._occ or not 0<=a['residual']<1.e-8 or not np.isfinite(gap)
+                    or gap<=0 or record['protocol']!=self.pid or record['E']!=e
+                    or not np.array_equal(record['g'],g) or not np.array_equal(record['x'],x)):
+                self.memo.pop((x.shape,x.tobytes()),None)
+                raise RuntimeError('electronic record or root control failed')
         if norm(ch.rigid.T@(g.ravel()/self.s))>self.policy.rigid_tol:
             self.refusals+=1;raise GeometryDomainRejected('rigid force inconsistency')
         return e,g
@@ -114,21 +150,24 @@ class Session(Oracle):
     def accounting(self):
         after=getattr(self.native,'calls',None)
         return dict(protocol=self.pid,budget=self.budget,attempted_new_Eg=self.calls,requests=self.requests,unique_successful_Eg=len(self.memo),
-                    native_new_evaluations=after-self.native_before if isinstance(after,int) and isinstance(self.native_before,int) else None,geometry_refusals=self.refusals)
+                    native_new_evaluations=after-self.native_before if isinstance(after,int) and isinstance(self.native_before,int) else None,geometry_refusals=self.refusals,occupations=self._occ,eri_ranks=sorted(self._ranks))
     def certify(self,x,o=None):
         # Exact same protocol/geometry/masses/policy. No accepted certificate from outside.
         self.check();x=np.ascontiguousarray(x,float);key=x.tobytes();o=self if o is None else o
-        if o is not self and not (isinstance(o,Quota) and o.parent is self):
+        if o is not self and not (type(o) is Quota and o.parent is self):
             raise ValueError('certificate requires this session or its quota')
         if key in self.certificates:
             import copy
             # Check actual geometry/domain and native protocol even when reusing.
-            o.eg(x);c=copy.deepcopy(self.certificates[key]);c.update(exact_certificate_reuse=True,new_Eg=0,oracle_requests=1);return c
+            o.eg(x);c=copy.deepcopy(self.certificates[key]);self.verify(x,c);c.update(exact_certificate_reuse=True,new_Eg=0,oracle_requests=1);return c
         before=self.calls;c=empirical_from_oracle(o,x,self.m,h=self.policy.h,gtol=self.policy.gtol,ctol=self.policy.ctol)
         self.check()
         c.update(version=VERSION,protocol=self.pid,geometry_bohr=x.copy(),new_Eg=self.calls-before,exact_certificate_reuse=False)
         if c.get('kind') in ('minimum','index1','higher_index'):
             import copy
+            from freq_r314 import spectrum_ok
+            if not spectrum_ok(c):raise ValueError('invalid Q01 spectrum')
+            self._seals[key]=evidence_digest(c)
             self.certificates[key]=copy.deepcopy(c)
         return c
 
@@ -139,6 +178,11 @@ class Quota:
     def calls(self):return self.parent.calls
     @property
     def budget(self):return self.limit
+    def classify(self,x,m,gtol,ctol,h):
+        p=self.parent.policy
+        if not np.array_equal(m,self.parent.m) or (gtol,ctol,h)!=(p.gtol,p.ctol,p.h):
+            raise ValueError('incompatible molecular certification policy')
+        return self.parent.certify(x,self)
     def eg(self,x):
         self.parent.check();a=np.ascontiguousarray(x,float)
         if (a.shape,a.tobytes()) not in self.parent.memo and self.calls>=self.limit:raise BudgetExhausted('stage or global E/g budget exhausted')
@@ -175,9 +219,13 @@ def saddle(session,x,tangent=None):
     try:
         # Leave some of a stage quota to the alternative policy when selected.
         first=Quota(session,max(1,int(p.refine_budget*.7))) if p.fallback else o
-        r=molecular_refine(first,x,session.m,settings=p.opt(),tangent_cart=tangent);attempts.append(dict(policy='P01',result=r))
+        r=molecular_refine(first,x,session.m,settings=p.opt(),tangent_cart=tangent);attempts.append(dict(policy='Q02',result=r))
         if r['success']:
-            c=session.certify(r['x'],o);return dict(status='index1' if c['kind']=='index1' else 'saddle_unconfirmed',x=r['x'],certificate=c,attempts=attempts,new_calls=o.calls-start)
+            c=session.certify(r['x'],o)
+            if c['kind']=='index1':
+                session.verify(r['x'],c)
+                return dict(status='index1',x=r['x'],certificate=c,attempts=attempts,new_calls=o.calls-start)
+            r.update(status='saddle_unconfirmed',success=False,certificate=c)
         if p.fallback and o.calls<o.budget and r['status'] not in ('geometry_domain_rejected','geometry_rank_ambiguous'):
             # Legacy policy on the original fixed molecular tangent space; full
             # Cartesian verification, guarded E/g and displacement cap retained.
@@ -186,7 +234,9 @@ def saddle(session,x,tangent=None):
             def limit(z):return z*min(1.,.20/max(np.max(np.linalg.norm((Q@z).reshape(x.shape),axis=1)),1e-30))
             raw=legacy_local(red.eg,np.zeros(Q.shape[1]),'index1',tangent=t,gtol=p.gtol/(2*np.sqrt(max(session.m))),maxiter=p.maxiter,radius=p.radius,maxdist=p.maxdist,h=p.h,max_modes=p.max_modes,surrogate=False,step_limit=limit)
             z=red.unpack(np.asarray(raw['x']));c=session.certify(z,o);attempts.append(dict(policy='R22_fixed_chart_fallback',result=raw,certificate=c))
-            if c['kind']=='index1':return dict(status='index1',x=z,certificate=c,attempts=attempts,new_calls=o.calls-start)
+            if c['kind']=='index1':
+                session.verify(z,c)
+                return dict(status='index1',x=z,certificate=c,attempts=attempts,new_calls=o.calls-start)
         return dict(status=r['status'],x=r['x'],certificate=r.get('certificate'),attempts=attempts,new_calls=o.calls-start)
     except BudgetExhausted:status='budget_exhausted'
     except GeometryDomainRejected:status='geometry_domain_rejected'
@@ -194,17 +244,20 @@ def saddle(session,x,tangent=None):
 
 def connection(session,x):
     p=session.policy;o=session.view(p.irc_budget);start=o.calls
-    # The low-level molecular IRC recomputes independent FREQ with precisely
-    # the same policy. Its gradient stencils use the shared exact cache; no
-    # external certificate or a model Hessian is passed as a positive verdict.
+    # A verified certificate is reusable only at the identical geometry.
     try:r=connect_molecular(o,x,session.m,p.irc(),path_tol=p.path_tol,endpoint_tol=p.identity_tol,energy_tol=p.energy_tol)
     except (BudgetExhausted,GeometryDomainRejected) as e:r=dict(status=type(e).__name__,branches=[],edges=[],error=str(e))
     r['shared_stage_new_calls']=o.calls-start
+    if r['status']=='empirical_irc_agreement':
+        session.verify(x,r['saddle_certificate'])
+        for b in r['branches']:session.verify(b['path'][-1]['cartesian_bohr'],b['endpoint'])
+        session._connections.add(evidence_digest(r))
     return r
 
 class Network:
     def __init__(self,session):self.s=session;self.nodes=[];self.saddles=[];self.edges=[];self.ambiguities=[];self.conflicting_saddles=set()
     def register(self,bank,x,c):
+        self.s.verify(x,c)
         p=self.s.policy;kind=c.get('kind')
         if kind not in ('minimum','index1') or c.get('status') not in ('empirical_complete','conditional_bound') or c.get('gradient_norm',np.inf)>p.gtol:raise ValueError('unqualified stationary point')
         member=dict(x=np.asarray(x,float),E=float(c['E']),eigenvalues=np.asarray(c['eigenvalues']),error=float(c['error_indicator']))
@@ -226,6 +279,8 @@ class Network:
         i=len(bank);bank.append(dict(id=i,x=member['x'],E=member['E'],kind=kind,members=[member]));return i,True
     def add_connection(self,ts,c,r):
         if r.get('status')!='empirical_irc_agreement' or len(r.get('branches',[]))!=4:return None
+        if evidence_digest(r) not in self.s._connections or not np.array_equal(r['origin_bohr'],ts):
+            raise ValueError('untrusted connection')
         p=self.s.policy;sid,_=self.register(self.saddles,ts,c)
         if sid is None or sid in self.conflicting_saddles:return None
         ends=[];energies=[]

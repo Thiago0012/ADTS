@@ -1,7 +1,7 @@
 """Explicit R31.4 dispatch for the pinned SC01 native driver, not a new engine.
 The ordinary run_sc01.py and all historical executors remain unchanged.
 """
-import hashlib
+import hashlib, csv
 from pathlib import Path
 import numpy as np
 from integrated_r314 import Policy, Session, execute, save_json, VERSION, jsonable
@@ -15,12 +15,12 @@ def fingerprint():
     return h.hexdigest()
 
 def policy_from_input(d):
-    if d.get('surrogate'):raise ValueError('R31.4 Q01 does not support the optional R22 GP surrogate')
+    if d.get('surrogate'):raise ValueError('R31.4 Q02 does not support the optional R22 GP surrogate')
     # Branch controls have new meanings. Legacy branch_integrator is retained in
-    # input provenance; P01 explicitly uses hybrid. No silent accuracy change.
+    # input provenance; Q02 explicitly uses trap_exp. No silent accuracy change.
     s=d.get('search',{});mesh=int(s.get('mesh',7));budget=int(d['budget'])
     return Policy(gtol=d['gtol'],ctol=d['ctol'],h=d['hess_step'],radius=d['trust_radius'],maxiter=d['geom_maxiter'],
-                  max_steps=d['branch_maxiter'],branch_step=d.get('branch_step',.12),max_modes=d.get('mode_directions',0) or 6,min_pair_bohr=.35,path_tol=d['path_agreement_tol'],mesh=mesh,samples=max(mesh,2*mesh+1),
+                  max_steps=d['branch_maxiter'],irc_integrator='trap_exp',monitor_every=12,branch_step=d.get('branch_step',.12),max_modes=d.get('mode_directions',0) or 6,min_pair_bohr=.35,path_tol=min(.005,d['path_agreement_tol']),mesh=mesh,samples=max(mesh,2*mesh+1),
                   max_pairs=s.get('max_pairs',4),max_seeds=s.get('candidates',12),relax=s.get('relax',True),
                   min_budget=min(budget,600),refine_budget=min(budget,1400),irc_budget=min(budget,8000),sample_budget=min(budget,500))
 
@@ -35,22 +35,34 @@ def export_cert(root,els,x,c):
 
 def export_irc(root,els,r):
     root.mkdir(parents=True,exist_ok=True)
+    rows=[]
     for i,b in enumerate(r.get('branches',[])):
         p=root/f'branch_{i+1:02d}';p.mkdir(exist_ok=True);save_json(p/'path.json',b)
         lines=[]
         for k,v in enumerate(b.get('path',[])):
             if 'cartesian_bohr' not in v:continue
             x=np.asarray(v['cartesian_bohr'])*.529177210903
+            rows.append([i+1,b['sign'],b['level'],k,v['stage'],b['sign']*v['arc'],v['E'],
+                         v['E']-b['path'][0]['E'],v['stationarity_norm'],v['step'],v.get('method'),
+                         v.get('local_indicator'),v.get('tolerance'),v.get('evaluation_id'),
+                         'SCF_checked' if v.get('evaluation_id') else 'analytic',
+                         any(t.get('warning') and t['arc']==v['arc'] for t in b.get('warnings',[]))])
             lines.append(str(len(els))+f'\npoint={k} E_Eh={v["E"]:.16g}\n'+''.join(f'{e:2s} {a:.12f} {bb:.12f} {c:.12f}\n' for e,(a,bb,c) in zip(els,x)))
         (p/'trajectory.xyz').write_text(''.join(lines))
         if lines and b.get('endpoint'):export_cert(p/'endpoint',els,b['path'][-1]['cartesian_bohr'],b['endpoint'])
+
+    with open(root/'path_profile.csv','w',newline='') as stream:
+        w=csv.writer(stream,lineterminator='\n')
+        w.writerow('branch sign level point stage arc_signed E_Eh delta_vs_TS_Eh g_cart step method indicator tolerance id electronic transverse_alert'.split())
+        w.writerows(rows)
+
 
 def dispatch(native,d,x,m,els,structures,memory,rep):
     """Call inside the original resource/thread/lock/checkpoint lifecycle."""
     from dataclasses import asdict
     p=policy_from_input(d);task=d['task'];session=Session(native,m,p,budget=d['budget'])
     root=rep.results/'r314';root.mkdir(parents=True,exist_ok=True)
-    save_json(root/'policy.json',dict(policy=asdict(p),protocol=native.pid,version=VERSION,legacy_branch_integrator=d.get('branch_integrator'),legacy_branch_displacement=d.get('branch_displacement'),note='P01 hybrid and fixed launch kick .015; legacy branch_integrator/displacement not used; no external engine'))
+    save_json(root/'policy.json',dict(policy=asdict(p),protocol=native.pid,version=VERSION,legacy_branch_integrator=d.get('branch_integrator'),legacy_branch_displacement=d.get('branch_displacement'),effective_kick=p.irc().kick,note='Standard parser rejects explicit branch_integrator, branch_step, branch_displacement and path_agreement_tol. Implicit historical defaults overridden by Q02 as recorded in policy.'))
     rep.event('R314_POLICY',**asdict(p))
     def checkpoint(r):
         save_json(root/'progress.json',r)
@@ -62,7 +74,7 @@ def dispatch(native,d,x,m,els,structures,memory,rep):
             if not spectrum_ok(r['certificate']):
                 raise ValueError('invalid Q01 spectral contract')
     except (Exception, KeyboardInterrupt) as exc:
-        if task=='freq':
+        if task in TASKS:
             err=dict(status='interrupted' if isinstance(exc,KeyboardInterrupt) else 'incomplete',
                      reason=repr(exc),x=x,protocol=session.pid,version=VERSION,
                      accounting=session.accounting(),certificate=None)
@@ -92,5 +104,5 @@ def dispatch(native,d,x,m,els,structures,memory,rep):
         elif task=='freq' and r['status'] in ('minimum','index1','higher_index'):status={'minimum':'minimum_nuclear','index1':'index1_nuclear','higher_index':'higher_index_nuclear'}[r['status']]
         elif task=='optts' and r['status']=='index1':status='index1_nuclear'
         elif task in ('connect','optts-connect'):status='nuclear_connectivity' if r['status']=='empirical_irc_agreement' else 'connectivity_inconclusive'
-    summary['status']=status;rep.line('R31.4 Q01 integrated nuclear workflow | '+r['status']);rep.event('R314_RESULT',status=status,r314_status=r['status'],accounting=r['accounting'])
+    summary['status']=status;rep.line('R31.4 Q02 integrated nuclear workflow | '+r['status']);rep.event('R314_RESULT',status=status,r314_status=r['status'],accounting=r['accounting'])
     return summary

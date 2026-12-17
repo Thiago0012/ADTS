@@ -1,4 +1,4 @@
-"""R31.4 IRC P01: adaptive mass-weighted steepest descent, empirical evidence.
+"""R31.4 IRC Q02: adaptive mass-weighted steepest descent, empirical evidence.
 q is Euclidean mass-weighted coordinate (bohr sqrt(u)); E in Eh.
 No surrogate energy acceptance, no global path error bound or dynamics claim.
 """
@@ -37,7 +37,7 @@ class Settings:
     monitor_modes: int=2
     def __post_init__(self):
         vals=[self.max_step,self.min_step,self.atol,self.rtol,self.kick,self.launch_fd,self.gtol,self.ctol,self.cert_h,self.max_arc,self.monitor_h]
-        if not np.isfinite(vals).all() or min(vals)<=0 or self.min_step>=self.max_step or self.max_steps<1 or self.max_rejections<1 or self.monitor_every<0 or self.monitor_modes<1 or self.integrator not in ('pc2','rk23','ab2_control','exp_pc','hybrid'):
+        if not np.isfinite(vals).all() or min(vals)<=0 or self.min_step>=self.max_step or self.max_steps<1 or self.max_rejections<1 or self.monitor_every<0 or self.monitor_modes<1 or self.integrator not in ('pc2','rk23','ab2_control','exp_pc','hybrid','trap_exp'):
             raise ValueError('invalid IRC controls')
 
 
@@ -89,11 +89,11 @@ def trace(o,x,v,sign,settings=Settings(),*,accel=None,guard=None,prior=None):
         return o.eg(q)
     def field(q):
         E,g=eg(q);ng=norm(g);return E,g,-g/ng if ng>1e-15 else None
-    def row(q,E,g,ds,**kw):return dict(q=q.copy(),E=float(E),gradient_norm=norm(g),stationarity_norm=statnorm(o,g),arc=float(arc),step=float(ds),**kw)
+    def row(q,E,g,ds,**kw):return dict(q=q.copy(),E=float(E),gradient_mw=g.copy(),gradient_norm=norm(g),stationarity_norm=statnorm(o,g),arc=float(arc),step=float(ds),**kw)
     Hmodel=None if prior is None else np.asarray(prior,float).copy();time_cap=None
     method=s.integrator;switches=[]
     if Hmodel is not None and (Hmodel.shape!=(x.size,x.size) or not np.isfinite(Hmodel).all()):raise ValueError('invalid Hessian prior')
-    if method in ('exp_pc','hybrid') and Hmodel is None:raise ValueError('curvature integrator requires initial Hessian model')
+    if method in ('exp_pc','hybrid','trap_exp') and Hmodel is None:raise ValueError('curvature integrator requires initial Hessian model')
     if method=='hybrid':
         method='exp_pc' if accel is not None and norm(accel)*s.max_step>.03 else 'pc2'
         switches.append(dict(arc=0.,method=method,reason='launch curvature heuristic'))
@@ -118,12 +118,43 @@ def trace(o,x,v,sign,settings=Settings(),*,accel=None,guard=None,prior=None):
             # A heuristic step cap, not a proof of endpoint identity.
             if s.integrator=='hybrid' and method=='pc2' and accepted>=5 and (consecutive>=3 or h<.12*s.max_step) and prev is not None and abs(float(d@prev[0]))<.999999:
                 method='exp_pc';time_cap=None;switches.append(dict(arc=arc,method=method,reason='small normalized steps or repeated rejects'));h=min(s.max_step,max(h,.025))
-            if prev is not None and method in ('pc2','rk23'):
+            if prev is not None and method in ('pc2','rk23','trap_exp'):
                 old_g,old_q=prev[1:];p=q-old_q;kap=float(p@(g-old_g)/(p@p)) if p@p>0 else 0.
-                if kap>0:h=min(h,max(s.min_step,.75*ng/kap))
+                if method=='trap_exp' and kap>0 and ng/kap<.025:
+                    method='exp_pc';time_cap=None;prev=None
+                    switches.append(dict(arc=arc,method=method,reason='positive secant, estimated tail below .025',distance=ng/kap))
+                elif kap>0:h=min(h,max(s.min_step,.75*ng/kap))
             if h<s.min_step:status='step_floor';break
             midrow=None;dt=None
-            if method=='exp_pc':
+            if method=='trap_exp':
+                # Normalized flow: solve p=h(d0+d1)/2. The model affects
+                # Newton corrections only, never the accepted vector field.
+                I=np.eye(len(q))
+                chord=h*d
+                if prev is not None:
+                    chord+=.5*h*h/last_h*(d-prev[0])
+                elif accel is not None:
+                    chord+=.5*h*h*accel
+                for correction in range(4):
+                    y=q+chord;en,gn,dn=field(y)
+                    if dn is None:break
+                    residual=chord-.5*h*(d+dn)
+                    if norm(residual)<=s.atol+s.rtol*norm(chord) or correction==3:break
+                    J=I+(.5*h/norm(gn))*(I-np.outer(dn,dn))@Hmodel
+                    if np.linalg.cond(J)>1e6:break
+                    update=np.linalg.solve(J,residual)
+                    if norm(update)>.5*h:break
+                    chord-=update
+                if dn is None:
+                    err=h
+                else:
+                    turn=norm(dn-d)
+                    # Tangent error indicator for a circular arc; sagitta
+                    # controlled independently of the algebraic residual.
+                    err=max(norm(residual),h*turn**2/12)
+                    if h*turn/8>min(.0006,.006*s.max_step):err=max(err,h)
+                order=3
+            elif method=='exp_pc':
                 w,V=np.linalg.eigh((Hmodel+Hmodel.T)/2);z=V.T@g
                 # Integrate dq/dt=-g(q), whose oriented curves equal normalized IRC.
                 # Local model g(q+p)=g+Hp. Cap negative exponent to avoid overflow.
@@ -175,7 +206,7 @@ def trace(o,x,v,sign,settings=Settings(),*,accel=None,guard=None,prior=None):
             ok=bool(en<E and ds<=min(s.max_step,s.max_arc-arc)*1.000001 and (angle>0 or statnorm(o,gn)<=s.gtol) and err<=tol)
             if midrow is not None:ok=bool(ok and E>midrow[1]>en and midrow[3] is not None and d@midrow[3]>0 and (dn is not None and midrow[3]@dn>0 or statnorm(o,gn)<=s.gtol))
             if not ok:
-                rejections.append(dict(arc=arc,h=h,local_indicator=err,tolerance=tol,energy_delta=float(en-E),direction_cosine=angle));consecutive+=1
+                rejections.append(dict(arc=arc,h=h,trial=y.copy(),method=method,local_indicator=err,tolerance=tol,energy_delta=float(en-E),direction_cosine=angle));consecutive+=1
                 if consecutive>=s.max_rejections:status='rejection_limit';break
                 factor=max(.15,min(.5,.8*(tol/max(err,1e-30))**(1/order)))
                 if dt is not None:time_cap=dt*factor
@@ -191,9 +222,10 @@ def trace(o,x,v,sign,settings=Settings(),*,accel=None,guard=None,prior=None):
                 path.append(row(q,E,g,d2,stage='integrated',flow_time=dt/2,method=method,local_indicator=err,tolerance=tol,midpoint_sagitta=sag,direction_cosine=angle))
                 time_cap=dt*np.clip(.85*(tol/max(err,1e-30))**.5,.5,2.)
             else:
-                if Hmodel is not None and s.integrator=='hybrid':Hmodel=bofill(Hmodel,y-q,gn-g)
+                if Hmodel is not None and s.integrator in ('hybrid','trap_exp'):Hmodel=bofill(Hmodel,y-q,gn-g)
                 q,E,g,d=y,en,gn,dn;arc+=ds;accepted+=1;consecutive=0
-                path.append(row(q,E,g,ds,stage='integrated',parameter_step=h,method=method,local_indicator=err,tolerance=tol,energy_work_defect=work_defect,direction_cosine=angle))
+                path.append(row(q,E,g,ds,stage='integrated',parameter_step=h,method=method,local_indicator=err,tolerance=tol,energy_work_defect=work_defect,direction_cosine=angle,
+                    corrections=correction if method=='trap_exp' else None))
             if s.monitor_every and accepted%s.monitor_every==0 and d is not None:
                 probe_oracle=GuardedOracle(o,guard) if guard is not None and not hasattr(o,'transverse_basis') else o;p=transverse_probe(probe_oracle,q,d,s,Hmodel if Hmodel is not None else prior);p.update(q=q.copy(),arc=arc);warnings.append(p)
             h=min(s.max_step,h*np.clip(.85*(tol/max(err,1e-30))**(1/order),.5,1.6))
@@ -214,7 +246,14 @@ def polyline_distance(A,B):
     return max(one(A,B),one(B,A))
 
 
-def connect(o,x,settings=Settings(),*,path_tol=.005,endpoint_tol=.002,energy_tol=1e-6,guard=None,certificate=None,launch_H=None,launch_v=None,endpoint_classifier=None,endpoint_distance=None):
+def connect(o,x,settings=Settings(),**kwargs):
+    """Public fixed-chart path always performs its own independent tests."""
+    forbidden={'certificate','launch_H','launch_v','endpoint_classifier','endpoint_distance','acceleration'}
+    if forbidden.intersection(kwargs):raise ValueError('external launch or classification forbidden')
+    return _connect(o,x,settings,**kwargs)
+
+
+def _connect(o,x,settings=Settings(),*,path_tol=.005,endpoint_tol=.002,energy_tol=1e-6,guard=None,certificate=None,launch_H=None,launch_v=None,endpoint_classifier=None,endpoint_distance=None):
     """Two signs, two resolutions, independently classify endpoints. Fixed chart
     default, or molecular adapter with independently computed FREQ certificates.
     No positive evidence from merely matching endpoints or a preliminary path.
@@ -232,19 +271,32 @@ def connect(o,x,settings=Settings(),*,path_tol=.005,endpoint_tol=.002,energy_tol
         accel=None
         count=o.calls
         if s.curved_launch:
-            a,diag=launch_curvature(o,x,H,v,s.launch_fd);b,diag2=launch_curvature(o,x,H,v,s.launch_fd/np.sqrt(2.));diff=norm(a-b)
+            if isinstance(o,MassOracle):
+                # Project T[v,v] at the origin, never integrate in this chart.
+                U=o.s[:,None]*c['chart_Q']
+                class Internal:
+                    def eg(self,q):
+                        e,g=o.eg(U@q)
+                        return e,U.T@g
+                def estimate(h):
+                    a,diag=launch_curvature(Internal(),np.zeros(U.shape[1]),c['projected_hessian'],U.T@v,h)
+                    return U@a,diag
+            else:
+                def estimate(h):return launch_curvature(o,x,H,v,h)
+            a,diag=estimate(s.launch_fd);b,diag2=estimate(s.launch_fd/np.sqrt(2.));diff=norm(a-b)
             use=diff<=max(.01*norm(b),1e-5) and .5*s.kick*norm(b)<=.25
-            accel=b if use else None;result['launch']=dict(diag,second=diag2,disagreement=diff,used=bool(use))
+            accel=b if use else None
+            result['launch']=dict(diag,second=diag2,disagreement=diff,used=bool(use),acceleration=accel)
         result['launch_new_calls']=o.calls-count
         for sign in (-1,1):
             for level in (0,1):
                 cfg=replace(s,max_step=s.max_step/2**level,kick=s.kick/2**level,atol=s.atol/4**level,rtol=s.rtol/2**level,monitor_every=s.monitor_every if level==0 else 0)
                 t=trace(o,x,v,sign,cfg,accel=accel,guard=guard,prior=H);t['level']=level
+                result['branches'].append(t)
                 if t['status']=='budget_exhausted':
-                    result['branches'].append(t);result['status']='budget_exhausted';return result
+                    result['status']='budget_exhausted';return result
                 if t['status']=='stationary_zone':
                     q=t['path'][-1]['q'];count=o.calls;t['endpoint']=fixed_certificate(o,q,gtol=s.gtol,ctol=s.ctol,h=s.cert_h) if endpoint_classifier is None else endpoint_classifier(q);t['endpoint_new_calls']=o.calls-count
-                result['branches'].append(t)
         br=result['branches'];good=all(b.get('endpoint',{}).get('kind')=='minimum' for b in br)
         if not good:result['status']='endpoint_unconfirmed';return result
         dist=endpoint_distance or (lambda a,b:norm(a-b));errors=[];ends=[]
@@ -292,26 +344,42 @@ class MassOracle:
 def connect_molecular(parent,x,masses,settings=Settings(),**kwargs):
     """Native adapter: independent FREQ at TS and endpoints, full MW descent.
     Linear/near-linear changes not hidden by a fixed reduced chart. Current
-    adapter uses straight launch until molecular curved launch is qualified.
+    adapter checks launch curvature only for the experimental trap_exp policy.
     """
-    s=replace(settings,curved_launch=False);o=MassOracle(parent,x,masses);z=np.zeros(o.x.size);start=o.calls
-    try:c=empirical_from_oracle(parent,x,masses,gtol=s.gtol,ctol=s.ctol,h=s.cert_h)
+    if set(kwargs)-{'path_tol','endpoint_tol','energy_tol'}:
+        raise ValueError('unsupported molecular path override')
+    s=replace(settings,curved_launch=settings.curved_launch and settings.integrator=='trap_exp');o=MassOracle(parent,x,masses);z=np.zeros(o.x.size);start=o.calls
+    def classify(z):
+        if hasattr(parent,'classify'):
+            from integrated_r314 import Quota
+            if type(parent) is not Quota:raise ValueError('external molecular classification forbidden')
+            c=parent.classify(z,masses,s.gtol,s.ctol,s.cert_h)
+        else:
+            c=empirical_from_oracle(parent,z,masses,gtol=s.gtol,ctol=s.ctol,h=s.cert_h)
+        from freq_r314 import spectrum_ok
+        if c['kind']!='unconfirmed' and not spectrum_ok(c):raise ValueError('invalid spectrum')
+        return c
+    try:c=classify(x)
     except BudgetExhausted:return dict(status='budget_exhausted',edges=[],branches=[],total_new_calls=o.calls-start)
     before=o.calls
     if c.get('kind')!='index1':return dict(status='seed_not_index1',saddle_certificate=c,edges=[],branches=[],total_new_calls=o.calls-start)
     H=c['projected_hessian'];w,V=np.linalg.eigh(H);Q=c['chart_Q'];U=o.s[:,None]*Q;v=U@V[:,0];Hmw=U@H@U.T
-    def ep(q):return empirical_from_oracle(parent,o.unpack(q),masses,gtol=s.gtol,ctol=s.ctol,h=s.cert_h)
+    def ep(q):return classify(o.unpack(q))
     def guard(q):
         xx=o.unpack(q);return min(norm(xx[i]-xx[j]) for i in range(len(xx)) for j in range(i))>.15
     def aligned_distance(a,b):
         A=o.unpack(a);B=o.unpack(b);A=A-np.average(A,axis=0,weights=o.m);B=B-np.average(B,axis=0,weights=o.m)
         U,_,Vt=np.linalg.svd((B*o.m[:,None]).T@A);R=U@np.diag([1,1,np.linalg.det(U@Vt)])@Vt
         return norm((A-B@R)*np.sqrt(o.m)[:,None])
-    r=connect(o,z,s,certificate=c,launch_H=Hmw,launch_v=v,endpoint_classifier=ep,guard=guard,endpoint_distance=aligned_distance,**kwargs)
+    r=_connect(o,z,s,certificate=c,launch_H=Hmw,launch_v=v,endpoint_classifier=ep,guard=guard,endpoint_distance=aligned_distance,**kwargs)
+    r['saddle_new_calls']=before-start
     r['coordinate_system']='full mass-weighted Cartesian displacement from TS';r['origin_bohr']=o.x;r['masses_amu']=o.m
-    r['total_new_calls_from_after_saddle_freq']=o.calls-before;r['total_new_calls']=o.calls-start;r['molecular_curved_launch_enabled']=False
+    r['total_new_calls_from_after_saddle_freq']=o.calls-before;r['total_new_calls']=o.calls-start;r['molecular_curved_launch_enabled']=r.get('launch',{}).get('used',False)
     for b in r['branches']:
-        for p in b['path']:p['cartesian_bohr']=o.unpack(p['q'])
+        for p in b['path']:
+            p['cartesian_bohr']=o.unpack(p['q'])
+            native=getattr(getattr(parent,'parent',parent),'native',None)
+            if hasattr(native,'key'):p['evaluation_id']=native.key(p['cartesian_bohr'])
     return r
 
 

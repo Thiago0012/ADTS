@@ -1,10 +1,10 @@
-"""ADTS OPTTS P01: experimental, bounded local saddle refinement and seed bank.
+"""ADTS OPTTS Q02: experimental, bounded local saddle refinement and seed bank.
 Fixed Euclidean chart; mass-weighted molecular adapter below. No electronic backend.
 All model indices are provisional; independent numerical classification required.
 """
 from dataclasses import dataclass
 import numpy as np
-from hess_r314 import sym,hvp,residual_probe
+from hess_r314 import sym,hvp,residual_probe,reconstruct
 from freq_r314 import chart,empirical_from_oracle
 
 class BudgetExhausted(RuntimeError): pass
@@ -82,10 +82,10 @@ def bofill(H,s,y):
     """Symmetric indefinite PSB/SR1 interpolation, unchanged secant equation."""
     ss=s@s;r=y-H@s;rr=r@r;rs=r@s
     if ss<1e-24 or rr<1e-24:return H.copy()
-    psb=H+(np.outer(r,s)+np.outer(s,r))/ss-rs*np.outer(s,s)/ss**2
+    psb=(np.outer(r,s)+np.outer(s,r))/ss-rs*np.outer(s,s)/ss**2
     phi=float(np.clip(rs*rs/(ss*rr),0,1))
-    if abs(rs)>1e-14*np.sqrt(ss*rr):psb=(1-phi)*psb+phi*(H+np.outer(r,r)/rs)
-    return sym(psb)
+    # Cancel r.s algebraically, including the PSB limit at orthogonality.
+    return sym(H+(1-phi)*psb+np.outer(r,r)*(rs/ss/rr))
 
 def tracked_mode(w,V,previous,ctol=1e-6,gap=1e-4):
     """Unique model negative mode takes priority. Else follow previous subspace.
@@ -141,6 +141,9 @@ class Settings:
     model_defect:float=.6
     max_modes:int=6
     dense_dimension:int=12
+    directional_repair:bool=True
+    complete_probes:bool=True
+    transverse_correction:bool=False
     escape:bool=True
     escape_step:float=.2
     max_escapes:int=3
@@ -152,6 +155,65 @@ class Settings:
         for v in (self.maxiter,self.reject_limit,self.stall_window,self.max_modes,self.dense_dimension):
             if int(v)!=v or v<1:raise ValueError('invalid integer setting')
         if any(int(v)!=v or v<0 for v in (self.max_recoveries,self.max_escapes)):raise ValueError('invalid recovery cap')
+
+class ProbeTable:
+    """One central probe sequence in an immutable local chart, at one center."""
+    def __init__(self,o,x,h):
+        self.o=o;self.x=x.copy();self.h=h;self.rows=[]
+    @property
+    def calls(self):return self.o.calls
+    def eg(self,z):
+        e,g=self.o.eg(z)
+        self.rows.append((z.copy(),g.copy()))
+        return e,g
+    def complete(self,max_extra):
+        # Promote the *previous* holdouts only for constructing a new model.
+        # Their old errors are retained, never recycled as validation.
+        n=len(self.x)
+        if not self.rows or len(self.rows)%2:return None
+        k=len(self.rows)//2
+        if k>=n or 2*(n-k)>max_extra:return None
+        U=[];Y=[]
+        for (a,ga),(b,gb) in zip(self.rows[::2],self.rows[1::2]):
+            if norm((a-self.x)+(b-self.x))>1e-12*self.h:return None
+            U.append((a-b)/(2*self.h));Y.append((ga-gb)/(2*self.h))
+        S=np.column_stack(U)
+        if norm(S.T@S-np.eye(k))>1e-10:return None
+        W=np.linalg.qr(S,mode='complete')[0][:,k:]
+        F=np.column_stack([S,W])
+        Y.extend(hvp(self.o.eg,self.x,u,self.h) for u in W.T)
+        A=np.column_stack(Y)@F.T
+        skew=norm(A-A.T)
+        return sym(A),dict(type='completed_central',dimension=n,rank=n,
+                           promoted_pairs=k,additional_pairs=n-k,asymmetry=skew,
+                           provisional=True,usable=skew<=max(1e-5,1e-3*norm(A)))
+
+
+def repair(o,x,H,directions,h):
+    """Select independent directions, test additivity and reciprocity at x.
+    Returns a model, never a classification or a bound on the complement.
+    """
+    U=[]
+    for a in directions:
+        if a is None or norm(a)<1e-12:continue
+        v=unit(a)
+        for _ in range(2):
+            for u in U:v-=u*(u@v)
+        if norm(v)>1e-5:U.append(unit(v))
+    if not U:return H,dict(usable=False,cause='no_resolved_direction')
+    S=np.column_stack(U)
+    Y=np.column_stack([hvp(o.eg,x,u,h) for u in U])
+    z=unit(S.sum(axis=1))
+    check=hvp(o.eg,x,z,h/np.sqrt(2.))
+    defect=norm(check-Y@(S.T@z))
+    reciprocity=np.linalg.norm(S.T@Y-Y.T@S,2)
+    delta=norm(Y-H@S)
+    threshold=max(1.e-5,1.e-3*norm(Y))
+    ok=max(defect,reciprocity)<=threshold and delta>max(2*defect,1e-7)
+    info=dict(usable=bool(ok),rank=len(U),S=S,Y=Y,nonlinearity=defect,
+              reciprocity=reciprocity,threshold=threshold,prior_error=delta)
+    return (reconstruct(H,S,Y).H if ok else H),info
+
 
 def refine(o,x0,*,tangent=None,H0=None,initial_probe=False,settings=Settings(),verify=None,step_limit=None,region=None,admissible=None):
     """Single local search. region is an optional (center,radius) bound on trial centers.
@@ -188,18 +250,22 @@ def refine(o,x0,*,tangent=None,H0=None,initial_probe=False,settings=Settings(),v
                 p*=.5
             else:return np.zeros_like(p)
         return p
+    table=None
     def rebuild(reason,force=False,directions=None):
-        nonlocal H,model_age
+        nonlocal H,model_age,table
+        table=None
         start=o.calls
         if force or n<=s.dense_dimension:
             H,a=full_hessian(o,x,s.h);diag=dict(type='full_central',asymmetry=a,rank=n)
         else:
             prior=H if H is not None else np.eye(n)*.25
-            model,diag=residual_probe(o,x,prior,last_mode,h=s.h,max_directions=s.max_modes if directions is None else directions,holdouts=2)
+            table=ProbeTable(o,x,s.h)
+            model,diag=residual_probe(table,x,prior,last_mode,h=s.h,max_directions=s.max_modes if directions is None else directions,holdouts=2)
             H=model.H;diag=dict(diag,type='residual_probe')
         model_age=0;models.append(dict(reason=reason,new_calls=o.calls-start,**{k:v for k,v in diag.items() if k!='new_calls'}))
+    defect_vector=None
     def recover(reason):
-        nonlocal recoveries,rad,rejects,progress,last_recovery_x,last_recovery_level
+        nonlocal H,model_age,recoveries,rad,rejects,progress,last_recovery_x,last_recovery_level
         if recoveries>=s.max_recoveries:return False
         same=last_recovery_x is not None and np.array_equal(x,last_recovery_x)
         # Large systems: expand the residual subspace first, then full central
@@ -207,7 +273,46 @@ def refine(o,x0,*,tangent=None,H0=None,initial_probe=False,settings=Settings(),v
         # same geometry is never repeated as independent evidence.
         if same and last_recovery_level==2:return False
         force=n<=s.dense_dimension or same or 2*s.max_modes>=n
+        # If independent probes already contradict the model, completing the
+        # basis can cost no more than another residual search with two tests.
+        if (s.complete_probes and not same and reason=='rejected_steps' and
+                table is not None and np.array_equal(x,table.x) and
+                models[-1].get('status')=='sampled_unresolved'):
+            count=o.calls
+            pair=table.complete(2*(2*s.max_modes+2))
+            if pair is not None:
+                candidate,info=pair
+                models.append(dict(reason=reason,x=x.copy(),radius_before=rad,
+                                   new_calls=o.calls-count,**info))
+                if not info['usable'] or o.calls==count:return False
+                H=candidate;model_age=0;recoveries+=1
+                last_recovery_x=x.copy();last_recovery_level=2
+                rad=min(s.radius_max,max(rad,min(s.radius,.125)))
+                models[-1]['radius_after']=rad
+                rejects=0;progress=[]
+                return True
+        # At most three directions plus a validation pair. For n <= 4
+        # a dense central refresh costs no more than this upper envelope.
+        if s.directional_repair and not same and n>4:
+            count=o.calls
+            candidate,info=repair(o,x,H,[v,g,defect_vector],s.h)
+            models.append(dict(reason=reason,type='residual_probe',subtype='directional_check',x=x.copy(),
+                               radius_before=rad,new_calls=o.calls-count,**info))
+            if info['usable'] and o.calls>count:
+                H=candidate;model_age=0;recoveries+=1
+                rad=min(s.radius_max,max(rad,min(s.radius,.125)))
+                models[-1].update(radius_after=rad)
+                last_recovery_level=1;last_recovery_x=x.copy()
+                rejects=0;progress=[]
+                return True
+            if not info['usable'] and info.get('nonlinearity',0)>info.get('threshold',0):
+                return False
+        start=o.calls
         recoveries+=1;rebuild(reason,force=force,directions=min(n,2*s.max_modes))
+        if start==o.calls:
+            models[-1]['repeat_not_independent']=True
+            last_recovery_level=2;last_recovery_x=x.copy()
+            return False
         last_recovery_level=2 if force else 1;last_recovery_x=x.copy()
         # Restore a bounded useful radius only AFTER refreshing the model.
         rad=min(s.radius_max,max(rad,min(s.radius,.25)))
@@ -270,6 +375,13 @@ def refine(o,x0,*,tangent=None,H0=None,initial_probe=False,settings=Settings(),v
             # Model index is not proof; residual merit only in putative index-one region.
             strategy='residual_trust' if idx==1 else 'reflected_auxiliary'
             p,shift=spectral_step(w,V,g,rad,None if idx==1 else v)
+            if idx==1:
+                kkt=norm(H@(g+H@p)+shift*p)
+            else:
+                kkt=norm(V@(np.maximum(abs(w),1e-4)*(V.T@p))+shift*p+g-2*v*(v@g))
+            complementarity=abs(shift*(norm(p)-rad))
+            if max(kkt,complementarity)>1e-9*max(1.,norm(g),norm(H)*norm(g)):
+                status='unresolved_trust_step';break
             proposed_norm=norm(p);p=limited(p)
             if norm(p)<s.radius_min*.1:
                 if proposed_norm>=s.radius_min*.1 and (norm(x-origin)>=s.maxdist-1e-7 or (region is not None and norm(x-np.asarray(region[0]))>=region[1]-1e-7)):
@@ -290,7 +402,31 @@ def refine(o,x0,*,tangent=None,H0=None,initial_probe=False,settings=Settings(),v
                 if recover('nonpositive_prediction'):continue
                 status='nonpositive_prediction';break
             en,gg=o.eg(x+p)
-            if strategy=='residual_trust':actual=.5*(g@g-gg@gg)
+            transverse=None
+            if strategy=='residual_trust':
+                actual=.5*(g@g-gg@gg)
+                if (s.transverse_correction and actual<=s.accept_ratio*pred and
+                        n>s.dense_dimension and last_recovery_x is not None):
+                    # Second-order correction of a rejected linear prediction.
+                    # Filter stiff positive modes. Never correct the uphill mode.
+                    stiff=w>max(1e-2,4*abs(w[0]),2*np.sqrt(shift))
+                    W=V[:,stiff];r=gg-g-H@p
+                    transverse=dict(p=p.copy(),E=en,g=gg.copy(),predicted=pred,actual=actual,
+                                    positive_rank=int(stiff.sum()),spill=norm(W.T@r),used=False)
+                    if norm(W.T@r)>.7*norm(r) and norm(r)>1e-10:
+                        dp=-W@((W.T@r)/w[stiff])
+                        # Stay inside the original trust and geometry bounds.
+                        a=limited(p+dp*min(1.,.2*norm(p)/max(norm(dp),1e-30)))
+                        alpha=float(a@p/(p@p))
+                        model=g+H@a+alpha**2*r
+                        pred2=.5*(g@g-model@model)
+                        if pred2>=.25*pred and norm(a-p)>1e-12 and norm(a-p)<=.25*norm(p):
+                            e2,g2=o.eg(x+a)
+                            act2=.5*(g@g-g2@g2)
+                            transverse.update(corrected=a.copy(),E2=e2,g2=g2.copy(),pred2=pred2,act2=act2)
+                            if act2>s.accept_ratio*pred2:
+                                transverse['used']=True
+                                p,en,gg,pred,actual=a,e2,g2,pred2,act2
             else:
                 # Exact frozen-projector auxiliary energy: F(p)=E(x+p)-2E(x+Pp)+E(x).
                 # F(0)=0. May need one additional E/g, counted in the same budget.
@@ -302,11 +438,22 @@ def refine(o,x0,*,tangent=None,H0=None,initial_probe=False,settings=Settings(),v
                     if rad<s.radius_min:status='trust_radius_exhausted';break
                     continue
                 ep,_=o.eg(x+vp);actual=2*(ep-E)-(en-E)
-            ratio=float(actual/pred);defect=norm(gg-g-H@p)/max(norm(gg-g),norm(H@p),1e-14)
-            ok=bool(ratio>s.accept_ratio and (strategy=='residual_trust' or norm(gg)<=max(4*gn,.1)))
-            history.append(dict(iteration=it,accepted=ok,strategy=strategy,E_before=E,E_trial=en,gradient_before=gn,gradient_trial=norm(gg),step=norm(p),radius=rad,shift=shift,ratio=ratio,predicted_reduction=float(pred),actual_reduction=float(actual),model_defect=defect,energy_model_error=float((en-E)-(g@p+.5*p@H@p)),model_index=idx,mode_overlap=overlap,mode_cluster=cluster,x_trial=x+p))
+            ratio=float(actual/pred)
+            defect_vector=gg-g-H@p
+            scale=max(norm(gg-g),norm(H@p))
+            resolved=scale>max(1e-12,s.gtol*1e-3)
+            defect=norm(defect_vector)/scale if resolved else None
+            noise=64*np.finfo(float).eps*max(abs(E),abs(en),1.) if idx!=1 else 0.
+            ok=bool(pred>noise and actual>noise and ratio>s.accept_ratio and (strategy=='residual_trust' or norm(gg)<=max(4*gn,.1)))
+            history.append(dict(iteration=it,accepted=ok,strategy=strategy,E_before=E,E_trial=en,gradient_before=gn,gradient_trial=norm(gg),step=norm(p),radius=rad,shift=shift,ratio=ratio,predicted_reduction=float(pred),actual_reduction=float(actual),model_defect=defect,defect_resolved=resolved,step_effective=p.copy(),transverse=transverse,kkt=kkt,
+                complementarity=complementarity,proposed=proposed_norm,mode_ritz=norm(H@v-v*(v@H@v)),
+                lowest_gap=float(w[1]-w[0]) if n>1 else None,
+                mode_gap=min((abs(w[i]-w[j]) for i in cluster for j in range(n) if j not in cluster),default=None),reason='accepted' if ok else
+                ('unresolved_energy' if pred<=noise else 'merit_or_gradient'),energy_model_error=float((en-E)-(g@p+.5*p@H@p)),model_index=idx,mode_overlap=overlap,mode_cluster=cluster,x_trial=x+p))
             if ok:
-                H=bofill(H,p,gg-g);x=x+p;E,g=en,gg;last_mode=v;accepted+=1;rejects=0;model_age+=1
+                H=bofill(H,p,gg-g)
+                history[-1]['secant_residual']=norm(H@p-(gg-g))
+                x=x+p;E,g=en,gg;last_mode=v;accepted+=1;rejects=0;model_age+=1
                 if not np.isfinite(H).all():
                     H=np.eye(n)*.25
                     if recover('nonfinite_secant_update'):continue
@@ -316,7 +463,7 @@ def refine(o,x0,*,tangent=None,H0=None,initial_probe=False,settings=Settings(),v
                 if strategy=='residual_trust':progress.append(norm(g));progress=progress[-(s.stall_window+1):]
                 else:progress=[]
                 stalled=len(progress)>s.stall_window and progress[-1]>=s.stall_ratio*progress[0]
-                if norm(g)>s.gtol and (stalled or (defect>s.model_defect and model_age>=2)):
+                if norm(g)>s.gtol and (stalled or (resolved and defect>s.model_defect and model_age>=2)):
                     recover('accepted_stagnation' if stalled else 'secant_model_defect')
             else:
                 rejects+=1;rad*=.4
@@ -365,7 +512,7 @@ def molecular_refine(o,x,masses,*,settings=Settings(),tangent_cart=None,max_epoc
     """Experimental bridge for immutable Cartesian E/g oracle (bohr, Eh).
     Rechart after excessive local displacement or projected stationarity without
     Cartesian stationarity. SC01 domain failures propagate, no silent fallback.
-    Final classification at actual geometry uses independent FREQ P01.
+    Final classification at actual geometry uses independent FREQ Q01.
     """
     settings.validate()
     if int(max_epochs)!=max_epochs or max_epochs<1 or min(chart_radius,max_atom_step,min_pair_bohr)<=0:raise ValueError('invalid molecular chart settings')
@@ -381,7 +528,13 @@ def molecular_refine(o,x,masses,*,settings=Settings(),tangent_cart=None,max_epoc
         tangent=None if tangent_cart is None else Q.T@(ch.scale**2*np.asarray(tangent_cart).ravel())
         def limit(p):
             ma=float(np.max(np.linalg.norm((Q@p).reshape(x.shape),axis=1)));return p*min(1.,max_atom_step/max(ma,1e-30))
-        def verify(q):return empirical_from_oracle(guarded,red.unpack(q),m,h=settings.h,gtol=settings.gtol,ctol=settings.ctol)
+        def verify(q):
+            z=red.unpack(q)
+            if hasattr(o,'classify'):
+                from integrated_r314 import Quota
+                if type(o) is not Quota:raise ValueError('external molecular classification forbidden')
+                return o.classify(z,m,settings.gtol,settings.ctol,settings.h)
+            return empirical_from_oracle(guarded,z,m,h=settings.h,gtol=settings.gtol,ctol=settings.ctol)
         def admissible(q):
             return geometry_ok(red.unpack(q))
         prior=None if prior_factory is None else np.asarray(prior_factory(x,Q),float);transported=False
@@ -397,7 +550,8 @@ def molecular_refine(o,x,masses,*,settings=Settings(),tangent_cart=None,max_epoc
         if margin<=0:break
         local_settings=replace(settings,gtol=settings.gtol/(2*np.sqrt(max(m))),maxdist=min(chart_radius,margin),maxiter=max(1,remaining))
         last=refine(red,np.zeros(Q.shape[1]),tangent=tangent,H0=prior,initial_probe=prior is not None,settings=local_settings,verify=verify,step_limit=limit,admissible=admissible)
-        previous_Q=Q;previous_H=last['curvature_model'];last['transported_prior']=transported
+        previous_Q=Q;previous_H=last['curvature_model'];last.update(transported_prior=transported,origin_bohr=x.copy(),chart_Q=Q,
+            displacement_MW=norm(last['x']),transport_min_overlap=float(np.linalg.svd(T,compute_uv=False)[-1]) if transported else None)
         y=red.unpack(last['x']);epochs.append(last);remaining-=max(1,last['iterations']);moved=norm(ch.scale*(y-x).ravel());x=y
         if last['success'] or last['status']=='budget_exhausted' or remaining<=0:break
         if moved<.02 or norm(ch.scale*(x-origin).ravel())>=settings.maxdist:break
