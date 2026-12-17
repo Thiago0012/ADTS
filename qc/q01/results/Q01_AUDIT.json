@@ -1,0 +1,131 @@
+{
+  "counts": {
+    "manifest_entries": 326,
+    "manifests": 52,
+    "checkpoints": 1595,
+    "reference_samples": 242,
+    "diagnostic_coordinate_errata": 1,
+    "matching_progress": 27,
+    "matched_samples": 320,
+    "attempts": 797,
+    "new_scf_records": 795
+  },
+  "catalog": {
+    "H2": {
+      "dE": 4.440892098500626e-16,
+      "max_dcm": 0.02090070049962378,
+      "passed": true
+    },
+    "TS": {
+      "dE": 7.105427357601002e-15,
+      "max_dcm": 0.006255650817365677,
+      "passed": true
+    }
+  },
+  "controls": {
+    "one": {
+      "dx": 0.0,
+      "dE": 0.0,
+      "dg": 0.0
+    },
+    "adaptive": {
+      "dx": 0.0,
+      "dE": 0.0,
+      "dg": 0.0
+    },
+    "chol": {
+      "dx": 0.0,
+      "dE": 0.0,
+      "dg": 0.0
+    },
+    "warm": {
+      "dx": 0.0,
+      "dE": -2.842170943040401e-14,
+      "dg": 1.7089566663824394e-09
+    },
+    "mesh974": {
+      "dx": 0.0,
+      "dE": 2.866869408535422e-09,
+      "dg": 1.98195404850368e-08
+    },
+    "xcTight": {
+      "dx": 0.0,
+      "dE": 6.804199870202865e-08,
+      "dg": 9.483385080451078e-06
+    }
+  },
+  "stability": {
+    "TS": {
+      "status": "LOCALLY_STABLE_TESTED_SPACE",
+      "dimension": 30,
+      "space": "independent_real_spin",
+      "lowest_Eh": [
+        0.6643742728658859,
+        1.0108465879034276,
+        1.0108465912630014
+      ],
+      "residuals": [
+        3.1564690774367756e-08,
+        3.1792850504281685e-08,
+        3.283017514277233e-08
+      ],
+      "asymmetry": 1.0321930810075486e-11,
+      "classification_threshold_Eh": 1e-05,
+      "fock_calls": 66
+    },
+    "WT": {
+      "status": "LOCALLY_STABLE_TESTED_SPACE",
+      "dimension": 30,
+      "space": "independent_real_spin",
+      "lowest_Eh": [
+        0.6878497807024987,
+        1.015352941284449,
+        1.01535294245773
+      ],
+      "residuals": [
+        4.7137305424743714e-08,
+        3.719216444258269e-08,
+        3.825527400213786e-08
+      ],
+      "asymmetry": 1.556627160503865e-09,
+      "classification_threshold_Eh": 1e-05,
+      "fock_calls": 66
+    }
+  },
+  "replay_cm": 0.00011458908738859463,
+  "adjusted_cm": 9.094947017729282e-13,
+  "python": "3.12.14",
+  "numpy": "2.3.5",
+  "scipy": "1.17.0",
+  "numba": "0.65.1",
+  "CM": 5140.4871436115645,
+  "fingerprint": "ed9ac40afa3b92338e6ea4d175f7ea7798779ba986799973b2405ea081c9d853",
+  "base": "3cccfe2970ce6b6a7adb42b4d2852bc1edd7cdfa",
+  "original_engine_files_changed": [],
+  "angular": {
+    "DFT": [
+      {
+        "step_rad": 0.002,
+        "energy_slope": 5.6352433830397786e-06,
+        "gradient_slope": 5.641293717257731e-06
+      },
+      {
+        "step_rad": 0.0005,
+        "energy_slope": 5.641055622618296e-06,
+        "gradient_slope": 5.641293717257731e-06
+      }
+    ],
+    "XT": [
+      {
+        "step_rad": 0.002,
+        "energy_slope": 6.351612569233112e-07,
+        "gradient_slope": 6.364582396143383e-07
+      },
+      {
+        "step_rad": 0.0005,
+        "energy_slope": 6.364331284203217e-07,
+        "gradient_slope": 6.364582396143383e-07
+      }
+    ]
+  }
+}

@@ -1,4 +1,4 @@
-"""R31.4-HESS P01: bounded curvature reconstruction in a fixed Euclidean chart.
+"""R31.4-HESS Q01: bounded curvature reconstruction in a fixed Euclidean chart.
 Atomic units; chart coordinates may be mass-weighted. No external engine.
 Conditional analytic bounds assume supplied derivative/noise bounds are valid;
 ordinary SCF residuals or stencil agreement do NOT establish those bounds.
@@ -142,25 +142,99 @@ def adaptive_hessian(oracle,x,H0,*,M4,eta,complement_bound=None,target=1e-5,max_
     return m,dict(step=h,per_column_bound=err,new_calls=oracle.calls-before,history=history,spectrum=s,accuracy_target_met=m.bound is not None and m.bound<=target)
 
 
-def empirical_hessian(oracle,x,h=.003,ctol=1e-6,gtol=1e-5,max_stencils=3):
-    """Native-compatible fallback: complete central stencils, R22-like indicator.
-    Richardson is diagnostic only: may amplify numerical/electronic noise.
-    No true error bound or proof of index; empirical nuclear evidence only.
+def complete_stencils(eg, E, g, *, h=.003, ctol=1e-6, max_stencils=5, critical=True):
+    """Empirical reference at q=0 in ONE fixed Euclidean chart.
+
+    eg accepts a displacement. Only converged, independent full stencils plus
+    held-out vector probes can assign an index. No analytic remainder implied.
     """
-    x=vec(x);n=len(x);before=oracle.calls;E,g=oracle.eg(x)
-    if np.linalg.norm(g)>gtol:return dict(status='nonstationary',index=None,new_calls=oracle.calls-before)
-    if max_stencils<2:raise ValueError('two complete stencils required')
-    audits=[];old=None;last=None
+    g=vec(g)
+    h=nonneg(h,'step')
+    ctol=nonneg(ctol,'ctol')
+    if not h or not isinstance(max_stencils,(int,np.integer)) or max_stencils<2:
+        raise ValueError('positive step and two or more complete stencils required')
+    if not np.isfinite(E):raise ValueError('invalid reference energy')
+    n=len(g)
+    axes=np.eye(n)
+    audits=[]
+    def pair(u,t):
+        ep,gp=eg(t*u)
+        em,gm=eg(-t*u)
+        y=(vec(gp)-vec(gm))/(2*t)
+        if y.shape!=g.shape or not np.isfinite([ep,em,*y]).all():
+            raise ValueError('invalid displaced E/g')
+        scale=max(abs(ep),abs(em),abs(E),1.)
+        return dict(hvp=y,d1=(ep-em)/(2*t),d2=((ep-E)+(em-E))/t**2,
+                    roundoff=64*np.finfo(float).eps*scale/t**2)
+
     for k in range(max_stencils):
-        raw=np.column_stack([hvp(oracle.eg,x,u,h) for u in np.eye(n)]);H=sym(raw);a=float(np.linalg.norm(raw-raw.T,2));row=dict(step=h,asymmetry=a)
-        if old is not None:
-            delta=float(np.linalg.norm(H-old,2));cut=max(ctol,2*delta,2*a,2*old_a);w=np.linalg.eigvalsh(H);near=int(np.sum(abs(w)<=cut));R=sym((4*H-old)/3);row.update(delta=delta,indicator=cut,near=near)
-            last=dict(status='empirical_resolved' if near==0 else 'inconclusive',index=int(np.sum(w<-cut)) if near==0 else None,H=H,richardson_candidate=R,eigenvalues=w,indicator=cut,rigorous_bound=None)
+        t=h/np.sqrt(2.)**k
+        cols=[pair(u,t) for u in axes]
+        raw=np.column_stack([a['hvp'] for a in cols])
+        A=sym(raw)
+        asym=float(np.linalg.norm(raw-raw.T,2))
+        row=dict(step=t,asymmetry=asym,raw=raw,symmetric=A,
+                 d1=np.array([a['d1'] for a in cols]),d2=np.array([a['d2'] for a in cols]))
         audits.append(row)
-        if last is not None and last['index'] is not None:break
-        old,old_a=H,a;h*=.5
-    last.update(E=E,gradient_norm=float(np.linalg.norm(g)),new_calls=oracle.calls-before,audits=audits)
-    return last
+        if not k:continue
+        old=audits[-2]
+        B=old['symmetric']
+        diff=float(np.linalg.norm(A-B,2))
+        delta=max(ctol,2*diff,2*asym,2*old['asymmetry'],32*np.finfo(float).eps*n*max(1.,np.linalg.norm(A,2)))
+        # t_old^2/t^2 = 2. Use two independent scalar identities at no E/g cost.
+        R=2*A-B
+        floor=max(a['roundoff'] for a in cols)
+        mismatch=max(abs(row['d2']-A.diagonal()))
+        slope=max(abs(2*row['d1']-old['d1']-g))
+        w,V=np.linalg.eigh(A)
+        near=int(np.sum(abs(w)<=ctol+delta))
+        row.update(delta=diff,indicator=delta,near=near,energy_curvature_error=mismatch,
+                   energy_slope_error=slope,energy_roundoff_scale=floor)
+        reason=None
+        if near:reason='spectral_ambiguity'
+        elif not critical:reason='critical_probes_disabled'
+        elif max(diff,asym)>1e-5 and n>1:reason='stencil_not_converged'
+        elif mismatch>delta+floor or slope>t*(delta+3*floor):reason='energy_gradient_disagreement'
+        else:
+            # Include all negative modes, both lowest modes, soft modes and
+            # complete clusters at the boundary. Do not split a degenerate pair.
+            count=max(min(2,n),int(np.sum(w<=10*(ctol+delta))))
+            while count<n and w[count]-w[count-1]<=2*delta:count+=1
+            test=t/np.sqrt(3.)
+            probes=[pair(u,test) for u in V[:,:count].T]
+            checks=[float(np.linalg.norm(a['hvp']-w[i]*V[:,i])) for i,a in enumerate(probes)]
+            row.update(critical_step=test,critical_vectors=V[:,:count],
+                       critical_residuals=checks,probes=probes)
+            if max(checks)>delta:reason='critical_probe_disagreement'
+            elif any(abs(p['d2']-w[i])>delta+p['roundoff'] for i,p in enumerate(probes)):
+                reason='critical_energy_disagreement'
+            elif n==1:
+                # Only in dimension one does a single held-out HVP check the
+                # entire Richardson matrix. Predict H(test) before using it.
+                fit=abs(float(probes[0]['hvp'][0]*V[0,0]-(R+(A-R)/3)[0,0]))
+                row['prediction_defect']=fit
+                if fit<=min(1e-6,delta/4) and abs(R[0,0])>ctol+delta:
+                    A=R
+                    row['extrapolated']=True
+                elif diff>1e-5:reason='scalar_not_asymptotic'
+        row['decision']=reason or 'empirical_resolved'
+        if reason is None or not critical:break
+    w=np.linalg.eigvalsh(A)
+    return dict(status='empirical_resolved' if reason is None else 'inconclusive',
+                reason=reason,index=int(np.sum(w<0)) if reason is None else None,
+                H=A,richardson_candidate=R,eigenvalues=w,indicator=delta,
+                rigorous_bound=None,audits=audits)
+
+
+def empirical_hessian(oracle,x,h=.003,ctol=1e-6,gtol=1e-5,max_stencils=5):
+    x=vec(x)
+    before=oracle.calls
+    E,g=oracle.eg(x)
+    if np.linalg.norm(g)>nonneg(gtol,'gtol'):
+        return dict(status='nonstationary',index=None,new_calls=oracle.calls-before)
+    result=complete_stencils(lambda q:oracle.eg(x+q),E,g,h=h,ctol=ctol,max_stencils=max_stencils)
+    result.update(E=E,gradient_norm=float(np.linalg.norm(g)),new_calls=oracle.calls-before)
+    return result
 
 
 def secant_sample(a,b,ga,gb,x,*,L=None,eta=None):

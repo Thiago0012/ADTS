@@ -1,0 +1,485 @@
+{
+  "decision": "CONDITIONAL",
+  "gates": {
+    "G0a": {
+      "status": "PASS",
+      "value": 19,
+      "limit": 19,
+      "units": "grupos",
+      "evidence": "initial/integration2.log, checks/integration2.log",
+      "reason": "P01 id\u00eantica ao pacote e interfaces preservadas na Q01. Primeiro ensaio sem install_r314 no path foi corrigido."
+    },
+    "G0b": {
+      "status": "PASS",
+      "value": [
+        0,
+        0
+      ],
+      "limit": [
+        1e-11,
+        1e-10
+      ],
+      "units": [
+        "Eh",
+        "Eh/bohr"
+      ],
+      "evidence": "G0/{P01,Q01}.json",
+      "reason": "SP e ENGRAD vs SC01 nos tr\u00eas controles. Nenhum arquivo do motor original modificado."
+    },
+    "G0_P01_SCF": {
+      "status": "FAIL",
+      "value": 0,
+      "limit": 2,
+      "units": "arquivos progress e result",
+      "evidence": "P01/failed/",
+      "reason": "Falha eletr\u00f4nica sem os dois JSONs na P01, sa\u00edda 2."
+    },
+    "G0_Q01": {
+      "status": "PASS",
+      "value": {
+        "manifest_entries": 326,
+        "manifests": 52,
+        "checkpoints": 1595,
+        "reference_samples": 242,
+        "diagnostic_coordinate_errata": 1,
+        "matching_progress": 27,
+        "matched_samples": 320,
+        "attempts": 797,
+        "new_scf_records": 795
+      },
+      "limit": 0,
+      "units": "sucessos indevidos",
+      "evidence": "Q01_AUDIT.json",
+      "reason": "Sa\u00edda 2 em falha SCF, quota, lock e altera\u00e7\u00e3o da entrada. Sete reusos de disco. Cache em mem\u00f3ria testado em test_q01.py."
+    },
+    "G1a_H2": {
+      "status": "PASS",
+      "value": [
+        1.4783992004049639e-08,
+        1,
+        0,
+        0
+      ],
+      "limit": [
+        1e-05,
+        1,
+        0,
+        0
+      ],
+      "units": [
+        "Eh/bohr",
+        "d",
+        "index",
+        "ambiguous"
+      ],
+      "evidence": "Q01_RESULTS.csv",
+      "reason": "Local na orienta\u00e7\u00e3o declarada. Validade sob rota\u00e7\u00e3o avaliada em G2."
+    },
+    "G1b_NH3": {
+      "status": "PASS",
+      "value": [
+        5.416979636607044e-07,
+        6,
+        0,
+        0
+      ],
+      "limit": [
+        1e-05,
+        6,
+        0,
+        0
+      ],
+      "units": [
+        "Eh/bohr",
+        "d",
+        "index",
+        "ambiguous"
+      ],
+      "evidence": "Q01_RESULTS.csv",
+      "reason": "Local na orienta\u00e7\u00e3o declarada. Validade sob rota\u00e7\u00e3o avaliada em G2."
+    },
+    "G1b_TS": {
+      "status": "PASS",
+      "value": [
+        1.203644551665919e-06,
+        6,
+        1,
+        0
+      ],
+      "limit": [
+        1e-05,
+        6,
+        1,
+        0
+      ],
+      "units": [
+        "Eh/bohr",
+        "d",
+        "index",
+        "ambiguous"
+      ],
+      "evidence": "Q01_RESULTS.csv",
+      "reason": "Local na orienta\u00e7\u00e3o declarada. Validade sob rota\u00e7\u00e3o avaliada em G2."
+    },
+    "G1c_W": {
+      "status": "PASS",
+      "value": [
+        8.752091165758522e-09,
+        6,
+        0,
+        0
+      ],
+      "limit": [
+        1e-05,
+        6,
+        0,
+        0
+      ],
+      "units": [
+        "Eh/bohr",
+        "d",
+        "index",
+        "ambiguous"
+      ],
+      "evidence": "Q01_RESULTS.csv",
+      "reason": "Local na orienta\u00e7\u00e3o declarada. Validade sob rota\u00e7\u00e3o avaliada em G2."
+    },
+    "G1c_WT": {
+      "status": "PASS",
+      "value": [
+        1.2992337599249477e-09,
+        6,
+        1,
+        0
+      ],
+      "limit": [
+        1e-05,
+        6,
+        1,
+        0
+      ],
+      "units": [
+        "Eh/bohr",
+        "d",
+        "index",
+        "ambiguous"
+      ],
+      "evidence": "Q01_RESULTS.csv",
+      "reason": "Local na orienta\u00e7\u00e3o declarada. Validade sob rota\u00e7\u00e3o avaliada em G2."
+    },
+    "G1d_DFT": {
+      "status": "PASS",
+      "value": [
+        9.183751754816066e-09,
+        3,
+        0,
+        0
+      ],
+      "limit": [
+        1e-05,
+        3,
+        0,
+        0
+      ],
+      "units": [
+        "Eh/bohr",
+        "d",
+        "index",
+        "ambiguous"
+      ],
+      "evidence": "Q01_RESULTS.csv",
+      "reason": "Local na orienta\u00e7\u00e3o declarada. Validade sob rota\u00e7\u00e3o avaliada em G2."
+    },
+    "G1d_DW": {
+      "status": "PASS",
+      "value": [
+        2.828875790827461e-07,
+        3,
+        0,
+        0
+      ],
+      "limit": [
+        1e-05,
+        3,
+        0,
+        0
+      ],
+      "units": [
+        "Eh/bohr",
+        "d",
+        "index",
+        "ambiguous"
+      ],
+      "evidence": "Q01_RESULTS.csv",
+      "reason": "Local na orienta\u00e7\u00e3o declarada. Validade sob rota\u00e7\u00e3o avaliada em G2."
+    },
+    "G1c_replay": {
+      "status": "PASS",
+      "value": [
+        0.00011458908738859463,
+        9.094947017729282e-13
+      ],
+      "limit": [
+        0.000115,
+        1e-06
+      ],
+      "units": "cm^-1",
+      "evidence": "Q01_AUDIT.json",
+      "reason": "Convers\u00e3o original e harmonizada."
+    },
+    "G1e": {
+      "status": "PASS",
+      "value": [
+        0.04624580000247275,
+        0.05028087575503724
+      ],
+      "limit": 1e-05,
+      "units": "Eh/bohr",
+      "evidence": "Q01_RESULTS.csv",
+      "reason": "Duas recusas corretas. HVP local, sem atribui\u00e7\u00e3o de \u00edndice."
+    },
+    "G1e_spectrum": {
+      "status": "OUT_OF_SCOPE",
+      "value": null,
+      "limit": null,
+      "units": null,
+      "evidence": "ref/{Si,SN2}/",
+      "reason": "Nenhuma refer\u00eancia estacion\u00e1ria nestas geometrias."
+    },
+    "G1f": {
+      "status": "PASS",
+      "value": 0,
+      "limit": 0,
+      "units": "falsos positivos",
+      "evidence": "checks/{guards.log,hess/updated.log,HF_TS2_historical_diagnosis.json}",
+      "reason": "Inclui caso oscilat\u00f3rio, dire\u00e7\u00e3o oculta, quase linear, cache incompat\u00edvel e erro de SCF. HF_TS2 hist\u00f3rico exclu\u00eddo por ||g||."
+    },
+    "G2_isotopes": {
+      "status": "PASS",
+      "value": [
+        0.003029476595656888,
+        0.0
+      ],
+      "limit": [
+        1,
+        1e-10
+      ],
+      "units": [
+        "cm^-1",
+        "ratio"
+      ],
+      "evidence": "ref/H2/data.json",
+      "reason": "3N reaproveitada. Massas f\u00edsicas e idealizadas."
+    },
+    "G2_Ward": {
+      "status": "PASS",
+      "value": [
+        2.0084516142218152e-07,
+        7.406850453474815e-08,
+        5.531393619848152e-06
+      ],
+      "limit": 1e-05,
+      "units": "Eh/(bohr^2 u)",
+      "evidence": "ref/{H2,NH3}/data.json, Q01_STRAIN_CORRECTED.json",
+      "reason": "H2, H2 deslocado e NH3. Meta diagn\u00f3stica de H, distinta do teste de for\u00e7a r\u00edgida."
+    },
+    "G2_DW": {
+      "status": "PASS",
+      "value": [
+        1.5575332217041718e-06,
+        7.641685248884911e-06
+      ],
+      "limit": [
+        1e-05,
+        0.001
+      ],
+      "units": [
+        "Eh/(bohr^2 u)",
+        "1"
+      ],
+      "evidence": "Q01_COMPARISONS.json",
+      "reason": "Rota\u00e7\u00e3o, transla\u00e7\u00e3o e permuta\u00e7\u00e3o conjunta, alinhamento fixo."
+    },
+    "G2_NH3": {
+      "status": "PASS",
+      "value": [
+        1.6189154243356873e-06,
+        1.0510400360316312e-05
+      ],
+      "limit": [
+        1e-05,
+        0.001
+      ],
+      "units": [
+        "Eh/(bohr^2 u)",
+        "1"
+      ],
+      "evidence": "Q01_COMPARISONS.json",
+      "reason": "Rota\u00e7\u00e3o, transla\u00e7\u00e3o e permuta\u00e7\u00e3o conjunta, alinhamento fixo."
+    },
+    "G2_TS": {
+      "status": "PASS",
+      "value": [
+        2.3284857020176617e-06,
+        1.6414174714455606e-05
+      ],
+      "limit": [
+        1e-05,
+        0.001
+      ],
+      "units": [
+        "Eh/(bohr^2 u)",
+        "1"
+      ],
+      "evidence": "Q01_COMPARISONS.json",
+      "reason": "Rota\u00e7\u00e3o, transla\u00e7\u00e3o e permuta\u00e7\u00e3o conjunta, alinhamento fixo."
+    },
+    "G2_W": {
+      "status": "PASS",
+      "value": [
+        1.4108325093054873e-06,
+        9.488578841768947e-06
+      ],
+      "limit": [
+        1e-05,
+        0.001
+      ],
+      "units": [
+        "Eh/(bohr^2 u)",
+        "1"
+      ],
+      "evidence": "Q01_COMPARISONS.json",
+      "reason": "Rota\u00e7\u00e3o, transla\u00e7\u00e3o e permuta\u00e7\u00e3o conjunta, alinhamento fixo."
+    },
+    "G2_WT": {
+      "status": "PASS",
+      "value": [
+        3.276087596463354e-06,
+        4.707542742450178e-06
+      ],
+      "limit": [
+        1e-05,
+        0.001
+      ],
+      "units": [
+        "Eh/(bohr^2 u)",
+        "1"
+      ],
+      "evidence": "Q01_COMPARISONS.json",
+      "reason": "Rota\u00e7\u00e3o, transla\u00e7\u00e3o e permuta\u00e7\u00e3o conjunta, alinhamento fixo."
+    },
+    "G2_DFT": {
+      "status": "FAIL",
+      "value": 2.8505967849403976e-06,
+      "limit": 1e-07,
+      "units": "Eh/(bohr sqrt(u))",
+      "evidence": "Q01_RESULTS.csv",
+      "reason": "PBE g\u00e1s. Torque dependente da orienta\u00e7\u00e3o, veto correto."
+    },
+    "G2_XT": {
+      "status": "FAIL",
+      "value": 2.726979831866451e-07,
+      "limit": 1e-07,
+      "units": "Eh/(bohr sqrt(u))",
+      "evidence": "Q01_RESULTS.csv",
+      "reason": "PBE g\u00e1s. Torque dependente da orienta\u00e7\u00e3o, veto correto."
+    },
+    "G2_PBE_gas_spectrum": {
+      "status": "INCONCLUSIVE",
+      "value": null,
+      "limit": 0.001,
+      "units": "projector",
+      "evidence": "Q01_AUDIT.json",
+      "reason": "Veto anterior ao stencil nas duas quadraturas."
+    },
+    "G3_local": {
+      "status": "PASS",
+      "value": [
+        3.4765165318059006e-06,
+        0.004600682635539715,
+        1.7971251455198377e-05
+      ],
+      "limit": [
+        1e-05,
+        1,
+        0.001
+      ],
+      "units": [
+        "Eh/(bohr^2 u)",
+        "fra\u00e7\u00e3o da toler\u00e2ncia",
+        "1"
+      ],
+      "evidence": "Q01_COMPARISONS.json",
+      "reason": "Sete refer\u00eancias a 0.0008. Frequ\u00eancia dentro de max(1 cm^-1,0.1%). Evid\u00eancia emp\u00edrica."
+    },
+    "G3_bound": {
+      "status": "INCONCLUSIVE",
+      "value": null,
+      "limit": null,
+      "units": null,
+      "evidence": "Q01_STEPS.csv",
+      "reason": "Sem limites f\u00edsicos globais de M4 e eta no or\u00e1culo eletr\u00f4nico."
+    },
+    "G4_catalog": {
+      "status": "PASS",
+      "value": {
+        "H2": {
+          "dE": 4.440892098500626e-16,
+          "max_dcm": 0.02090070049962378,
+          "passed": true
+        },
+        "TS": {
+          "dE": 7.105427357601002e-15,
+          "max_dcm": 0.006255650817365677,
+          "passed": true
+        }
+      },
+      "limit": [
+        1e-07,
+        0.1
+      ],
+      "units": [
+        "Eh",
+        "cm^-1"
+      ],
+      "evidence": "Q01_AUDIT.json",
+      "reason": "Dois controles em coordenadas arquivadas. N\u00e3o equivale \u00e0 su\u00edte completa."
+    },
+    "G4_cost": {
+      "status": "PASS",
+      "value": [
+        26,
+        29,
+        31
+      ],
+      "limit": null,
+      "units": "novos E/g",
+      "evidence": "Q01_RESULTS.csv",
+      "reason": "Compara\u00e7\u00e3o pareada NH3 R22/P01/Q01. Sem ganho de tempo demonstrado."
+    },
+    "G4_speedup": {
+      "status": "INCONCLUSIVE",
+      "value": null,
+      "limit": null,
+      "units": null,
+      "evidence": "Q01_RESULTS.csv",
+      "reason": "Amostra \u00fanica, ordem e compila\u00e7\u00e3o JIT afetam tempos."
+    },
+    "G5": {
+      "status": "PASS",
+      "value": 797,
+      "limit": 850,
+      "units": "tentativas eletr\u00f4nicas",
+      "evidence": "Q01_AUDIT.json",
+      "reason": "Entrega experimental restrita. G2 PBE g\u00e1s impede aprova\u00e7\u00e3o geral."
+    },
+    "Q02": {
+      "status": "OUT_OF_SCOPE",
+      "value": null,
+      "limit": null,
+      "units": null,
+      "evidence": "Q01_HESS_FREQ_HANDOFF.md",
+      "reason": "N\u00e3o iniciada."
+    }
+  }
+}

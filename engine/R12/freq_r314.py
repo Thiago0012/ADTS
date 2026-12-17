@@ -1,4 +1,4 @@
-"""ADTS R31.4 FREQ P01. Nuclear harmonic analysis, experimental, no backend changes.
+"""ADTS R31.4 FREQ Q01. Nuclear harmonic analysis, experimental, no backend changes.
 Coordinates bohr, masses unified atomic mass units (u), energies Hartree.
 Hessian in fixed mass-weighted chart: Eh/(bohr^2 u). No chemical/IRC certificate.
 """
@@ -96,6 +96,12 @@ def analyze_projected(ch, H, gradient, *, Q=None, evidence='model_only', error=N
     elif index is not None:
         status=evidence;kind='minimum' if index==0 else 'index1' if index==1 else 'higher_index'
     elif evidence!='model_only':status='spectral_ambiguity'
+    residual=float(np.linalg.norm(A@Z-Z*w,2))
+    relative=residual/max(np.linalg.norm(A,2),np.finfo(float).tiny)
+    orth=float(np.linalg.norm(mw.T@mw-np.eye(d),2))
+    if max(relative,orth,leak,metric)>1e-10:
+        status='normal_mode_quality_failure'
+        kind='unconfirmed'
     # A negative Ritz value alone is never positive certification.
     # Provide unstable direction only after classification, normalized in mass metric.
     mode=cart[:,0].reshape(ch.x.shape) if kind=='index1' else None
@@ -113,15 +119,22 @@ def analyze_projected(ch, H, gradient, *, Q=None, evidence='model_only', error=N
                 frequency_intervals_cm1=freq_intervals,negative_resolved=neg,positive_resolved=pos,unresolved=unknown,
                 mode_clusters=groups,mass_weighted_modes=mw,cartesian_modes=cart,unstable_mode=mode,
                 atomic_participation=participation,metric_error=metric,rigid_leakage=leak,
-                asymmetry=asym,eigensolver_residual=float(np.linalg.norm(A@Z-Z*w,2)),
+                asymmetry=asym,eigensolver_residual=residual,
+                relative_residual=relative,orthogonality_error=orth,
+                frequency_magnitude_Hz=np.abs(signed_cm(w))*100*c,imaginary=w<0,
+                conversion_cm1=CM,ctol=ctol,gtol=gtol,
                 scope='local nuclear harmonic evidence; not electronic stability, physical accuracy or IRC connectivity')
 
 
-def analyze_cartesian(ch,Hcart,gradient,*,rigid_tol=None,**kwargs):
+def analyze_cartesian(ch,Hcart,gradient,*,rigid_tol=None,cartesian_error=None,**kwargs):
     """Cartesian input Eh/bohr^2. Error keyword refers to projected units, NOT raw Hcart."""
     H=np.asarray(Hcart,float);n=ch.x.size
     if H.shape!=(n,n) or not np.isfinite(H).all():raise ValueError('invalid Cartesian Hessian')
     A=H/ch.scale[:,None]/ch.scale[None,:]
+    if cartesian_error is not None:
+        if kwargs.get('error') is not None:raise ValueError('specify one error coordinate system')
+        kwargs['error']=_finite_nonnegative(cartesian_error,'Cartesian error')*np.linalg.norm(ch.Q,2)**2
+    if 'Q' in kwargs:raise ValueError('Cartesian analysis uses the chart of this isotope')
     out=analyze_projected(ch,ch.internal.T@A@ch.internal,gradient,**kwargs)
     out['raw_rigid_action']=float(np.linalg.norm(A@ch.rigid,2))
     out['raw_cartesian_asymmetry']=float(np.linalg.norm(A-A.T,2))
@@ -169,48 +182,55 @@ def bond_response(ch,mode,pairs):
     return out
 
 
-def empirical_from_oracle(o,x,masses,*,h=.003,gtol=1e-5,ctol=1e-6,max_stencils=3,critical=True):
-    """Native-compatible fixed-chart adapter. o.eg(x) -> E, Cartesian gradient.
-    Full independent central stencils, non-dyadic refinement; optional critical
-    mode check at a third step. Observed agreement is NOT an error bound.
-    Caller retains immutable electronic protocol; no adaptive grid/root changes.
-    """
-    h=float(h)
-    if not np.isfinite(h) or h<=0 or not isinstance(max_stencils,(int,np.integer)) or max_stencils<2:raise ValueError('invalid stencil settings')
-    gtol=_finite_nonnegative(gtol,'gtol');ctol=_finite_nonnegative(ctol,'ctol')
-    ch=chart(x,masses);Q=ch.Q;d=Q.shape[1];calls=0
-    def eg(z):
-        nonlocal calls
-        calls+=1;e,g=o.eg(z);g=np.asarray(g,float)
-        if not np.isfinite(e) or g.shape!=ch.x.shape or not np.isfinite(g).all():raise ValueError('invalid oracle output')
+def empirical_from_oracle(o,x,masses,*,h=.003,gtol=1e-5,ctol=1e-6,max_stencils=5,critical=True):
+    """Molecular adapter to the shared fixed-chart HESS reference."""
+    from hess_r314 import complete_stencils
+    ch=chart(x,masses)
+    Q=ch.Q
+    samples=[]
+    def evaluate(z):
+        e,g=o.eg(z)
+        g=np.asarray(g,float)
+        if not np.isfinite(e) or g.shape!=ch.x.shape or not np.isfinite(g).all():
+            raise ValueError('invalid oracle output')
+        samples.append(dict(x=z.copy(),E=float(e),g=g.copy()))
         return float(e),g
-    E,g=eg(ch.x)
-    if np.linalg.norm(g)>gtol or ch.geometry_status=='near_linear_ambiguous':
-        return dict(kind='unconfirmed',status='nonstationary' if np.linalg.norm(g)>gtol else 'geometry_rank_ambiguous',gradient_norm=float(np.linalg.norm(g)),E=E,oracle_requests=calls)
+    E,g=evaluate(ch.x)
+    data=dict(E=E,gradient_norm=float(np.linalg.norm(g)),masses_u=ch.masses,
+              geometry_bohr=ch.x,chart_Q=Q,samples=samples,schema='Q01-v1',
+              units='Eh, bohr, u; h in bohr sqrt(u); H in Eh/(bohr^2 u)',
+              conversion_cm1=CM,gtol=gtol,ctol=ctol)
+    if np.linalg.norm(g)>_finite_nonnegative(gtol,'gtol') or ch.geometry_status=='near_linear_ambiguous':
+        return dict(**data,kind='unconfirmed',index=None,oracle_requests=1,
+                    status='nonstationary' if np.linalg.norm(g)>gtol else 'geometry_rank_ambiguous')
     def reduced(q):
-        e,gg=eg(ch.x+(Q@q).reshape(ch.x.shape));return e,Q.T@gg.ravel()
-    z=np.zeros(d);audits=[];last=None
-    for k in range(max_stencils):
-        step=h/(np.sqrt(2.)**k);raw=np.column_stack([hvp(reduced,z,u,step) for u in np.eye(d)])
-        A=sym(raw);a=float(np.linalg.norm(raw-raw.T,2));row=dict(step=step,asymmetry=a)
-        if last is not None:
-            B,b=last;diff=float(np.linalg.norm(A-B,2));delta=max(ctol,2*diff,2*a,2*b)
-            out=analyze_projected(ch,A,g,evidence='empirical_complete',error=delta,gtol=gtol,ctol=ctol)
-            row.update(delta=diff,indicator=delta,unresolved=out['unresolved'])
-            if out['kind']!='unconfirmed' and critical:
-                # Lowest modes, including second direction (hidden negative risk).
-                w,V=np.linalg.eigh(A);checks=[];step_test=step/np.sqrt(3.)
-                for j in range(min(2,d)):
-                    u=V[:,j];y=hvp(reduced,z,u,step_test);checks.append(float(np.linalg.norm(y-w[j]*u)))
-                extra=max(checks);row.update(critical_step=step_test,critical_residuals=checks)
-                if extra>delta:
-                    out=analyze_projected(ch,A,g,evidence='empirical_complete',error=max(delta,2*extra),gtol=gtol,ctol=ctol)
-                    # Disagreement requires a new full stencil, not simply an enlarged indicator.
-                    out.update(kind='unconfirmed',index=None,unstable_mode=None,status='critical_probe_disagreement')
-            if out['kind']!='unconfirmed':audits.append(row);break
-        audits.append(row);last=(A,a)
-    out.update(E=E,oracle_requests=calls,audits=audits,projected_hessian=A,chart_Q=Q)
+        e,gg=evaluate(ch.x+(Q@q).reshape(ch.x.shape))
+        return e,Q.T@gg.ravel()
+    ref=complete_stencils(reduced,E,Q.T@g.ravel(),h=h,ctol=ctol,max_stencils=max_stencils,critical=critical)
+    out=analyze_projected(ch,ref['H'],g,evidence='empirical_complete' if not ref['reason'] else 'model_only',
+                          error=ref['indicator'],gtol=gtol,ctol=ctol)
+    if ref['reason']:
+        out.update(status=ref['reason'],error_indicator=ref['indicator'])
+    out.update(data,oracle_requests=len(samples),audits=ref['audits'],projected_hessian=ref['H'])
     return out
+
+
+def spectrum_ok(certificate):
+    """Q01 spectral interchange check. Never substitutes for electronic QC."""
+    try:
+        a=certificate
+        w=np.asarray(a['eigenvalues'],float)
+        f=np.asarray(a['frequencies_cm1'],float)
+        d=a['dimension']
+        delta=float(a['error_indicator'])
+        if w.shape!=(d,) or d<1 or f.shape!=w.shape or not np.isfinite([*w,*f,delta]).all():return False
+        if not (a['stationary'] and a['evidence'] in ('empirical_complete','conditional_bound')
+                and a['status']==a['evidence'] and delta>=0 and a['unresolved']==0):return False
+        index=int(np.sum(w<0))
+        return bool(a['index']==index and a['kind']==('minimum' if not index else 'index1' if index==1 else 'higher_index')
+                    and np.all(np.abs(w)>delta+a['ctol']) and np.allclose(f,signed_cm(w),rtol=1e-9,atol=1e-6))
+    except (KeyError,ValueError,TypeError,OverflowError):
+        return False
 
 
 def negative_subspace(U,Y,errors,ctol=1e-6):

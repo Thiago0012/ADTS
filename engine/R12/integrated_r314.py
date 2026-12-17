@@ -15,7 +15,7 @@ from irc_r314 import Settings as IRCSettings, connect_molecular
 from r22_local_reference import local as legacy_local
 
 BASE='3cccfe2970ce6b6a7adb42b4d2852bc1edd7cdfa'
-VERSION='R31.4-INTEGRATED-P01'
+VERSION='R31.4-INTEGRATED-Q01'
 EH_TO_KCAL=627.509474
 
 def jsonable(a):
@@ -91,9 +91,13 @@ class Session(Oracle):
         self.m=np.asarray(masses,float).copy();self.policy=policy
         if self.m.ndim!=1 or len(self.m)<2 or not np.isfinite(self.m).all() or np.any(self.m<=0):raise ValueError('invalid masses')
         self.m.setflags(write=False);self.s=np.repeat(np.sqrt(self.m),3);self.s.setflags(write=False)
+        self._identity=(self.m.tobytes(), self.policy, self.units)
         self.native_before=getattr(native,'calls',None);self.refusals=0;self.certificates={};self.audit=[]
         super().__init__(native.eg,budget)
+    units=('Eh','bohr','u')
     def check(self):
+        if (self.m.tobytes(), self.policy, self.units)!=self._identity:
+            raise RuntimeError('mass, policy or units changed: new session required')
         if getattr(self.native,'pid',None)!=self.pid:raise RuntimeError('native protocol changed: stop, do not reuse cache')
     def eg(self,x):
         self.check();x=np.asarray(x,float)
@@ -114,12 +118,15 @@ class Session(Oracle):
     def certify(self,x,o=None):
         # Exact same protocol/geometry/masses/policy. No accepted certificate from outside.
         self.check();x=np.ascontiguousarray(x,float);key=x.tobytes();o=self if o is None else o
+        if o is not self and not (isinstance(o,Quota) and o.parent is self):
+            raise ValueError('certificate requires this session or its quota')
         if key in self.certificates:
             import copy
             # Check actual geometry/domain and native protocol even when reusing.
-            o.eg(x);c=copy.deepcopy(self.certificates[key]);c['exact_certificate_reuse']=True;return c
+            o.eg(x);c=copy.deepcopy(self.certificates[key]);c.update(exact_certificate_reuse=True,new_Eg=0,oracle_requests=1);return c
         before=self.calls;c=empirical_from_oracle(o,x,self.m,h=self.policy.h,gtol=self.policy.gtol,ctol=self.policy.ctol)
-        c.update(protocol=self.pid,geometry_bohr=x.copy(),new_Eg=self.calls-before,exact_certificate_reuse=False)
+        self.check()
+        c.update(version=VERSION,protocol=self.pid,geometry_bohr=x.copy(),new_Eg=self.calls-before,exact_certificate_reuse=False)
         if c.get('kind') in ('minimum','index1','higher_index'):
             import copy
             self.certificates[key]=copy.deepcopy(c)
@@ -345,7 +352,7 @@ def execute(session,task,x,*,structures=(),seeds=(),progress=None):
     if task=='opt':r=minimum(session,x,True)
     elif task=='freq':
         try:c=session.certify(x,session.view(session.policy.refine_budget));r=dict(status=c['kind'],x=np.asarray(x),certificate=c)
-        except (BudgetExhausted,GeometryDomainRejected) as e:r=dict(status=type(e).__name__,x=np.asarray(x),certificate=None)
+        except (BudgetExhausted,GeometryDomainRejected) as e:r=dict(status=type(e).__name__,reason=str(e),x=np.asarray(x),certificate=None)
     elif task in ('optts','optts-connect'):
         r=saddle(session,x)
         if task=='optts-connect' and r['status']=='index1':r['irc']=connection(session,r['x']);r['status']=r['irc']['status']

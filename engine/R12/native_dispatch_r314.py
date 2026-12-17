@@ -15,7 +15,7 @@ def fingerprint():
     return h.hexdigest()
 
 def policy_from_input(d):
-    if d.get('surrogate'):raise ValueError('R31.4 P01 does not support the optional R22 GP surrogate')
+    if d.get('surrogate'):raise ValueError('R31.4 Q01 does not support the optional R22 GP surrogate')
     # Branch controls have new meanings. Legacy branch_integrator is retained in
     # input provenance; P01 explicitly uses hybrid. No silent accuracy change.
     s=d.get('search',{});mesh=int(s.get('mesh',7));budget=int(d['budget'])
@@ -55,7 +55,20 @@ def dispatch(native,d,x,m,els,structures,memory,rep):
     def checkpoint(r):
         save_json(root/'progress.json',r)
         rep.event('R314_PROGRESS',status=r['status'],attempted_Eg=session.calls,requests=session.requests)
-    r=execute(session,task,x,structures=structures,seeds=memory,progress=checkpoint)
+    try:
+        r=execute(session,task,x,structures=structures,seeds=memory,progress=checkpoint)
+        if task=='freq' and r['status'] in ('minimum','index1','higher_index'):
+            from freq_r314 import spectrum_ok
+            if not spectrum_ok(r['certificate']):
+                raise ValueError('invalid Q01 spectral contract')
+    except (Exception, KeyboardInterrupt) as exc:
+        if task=='freq':
+            err=dict(status='interrupted' if isinstance(exc,KeyboardInterrupt) else 'incomplete',
+                     reason=repr(exc),x=x,protocol=session.pid,version=VERSION,
+                     accounting=session.accounting(),certificate=None)
+            checkpoint(err)
+            save_json(root/'result.json',err)
+        raise
     save_json(root/'result.json',r)
     status='inconclusive';summary=dict(r314_status=r['status'],r314_result='r314/result.json',r314_accounting=r['accounting'],r314_policy=asdict(p))
     if task=='adtssearch':
@@ -79,5 +92,5 @@ def dispatch(native,d,x,m,els,structures,memory,rep):
         elif task=='freq' and r['status'] in ('minimum','index1','higher_index'):status={'minimum':'minimum_nuclear','index1':'index1_nuclear','higher_index':'higher_index_nuclear'}[r['status']]
         elif task=='optts' and r['status']=='index1':status='index1_nuclear'
         elif task in ('connect','optts-connect'):status='nuclear_connectivity' if r['status']=='empirical_irc_agreement' else 'connectivity_inconclusive'
-    summary['status']=status;rep.line('R31.4 P01 integrated nuclear workflow | '+r['status']);rep.event('R314_RESULT',status=status,r314_status=r['status'],accounting=r['accounting'])
+    summary['status']=status;rep.line('R31.4 Q01 integrated nuclear workflow | '+r['status']);rep.event('R314_RESULT',status=status,r314_status=r['status'],accounting=r['accounting'])
     return summary
