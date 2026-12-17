@@ -1,0 +1,23 @@
+! HF STO-3G FREQ GridLebedev 
+%pal
+ nprocs 2
+end
+%maxcore 500
+%resources
+ budget 110
+ block 256
+end
+%scf
+ chol_tol 1e-10
+end
+%geom
+ geom_maxiter 25
+ gtol 1e-5
+ hess_step 0.003
+end
+* xyz 0 1
+N  -0.000000000207 -0.000000000000 0.008223593839
+H  1.005479764176 -0.000000000000 0.008227336713
+H  -0.502739880648 0.870771019826 0.008227336742
+H  -0.502739880648 -0.870771019826 0.008227336742
+*

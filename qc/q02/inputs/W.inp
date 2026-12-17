@@ -1,0 +1,23 @@
+! HF STO-3G FREQ GridLebedev ADTS-SOLV(Water-GC2) 
+%pal
+ nprocs 2
+end
+%maxcore 500
+%resources
+ budget 110
+ block 256
+end
+%scf
+ chol_tol 1e-10
+end
+%geom
+ geom_maxiter 25
+ gtol 1e-5
+ hess_step 0.003
+end
+* xyz 0 1
+N  0.000000000000 -0.000000000000 0.390457072454
+H  0.934183326378 0.000000000000 -0.048431410678
+H  -0.467091663188 0.809026492435 -0.048431410679
+H  -0.467091663188 -0.809026492435 -0.048431410679
+*

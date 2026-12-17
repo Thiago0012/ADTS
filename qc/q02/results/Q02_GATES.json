@@ -1,0 +1,2328 @@
+{
+  "decision": "CONDITIONAL",
+  "domain": "NH3 inversion, HF/STO-3G, gas and SC01 Water-GC2, sampled paths",
+  "records": [
+    {
+      "gate": "G0",
+      "status": "PASS",
+      "value": {
+        "G0/base": {
+          "dH": 4.51998954534554e-16,
+          "projector": 2.2367887381347163e-15,
+          "passed": true,
+          "distance": 1.0374508799245904e-15,
+          "dE": 0.0,
+          "mode_overlap": 0.9999999999999996,
+          "inversion": 0.6341593986794284,
+          "max_dcm": 0.0,
+          "height": -7.07304331368755e-06
+        },
+        "G0/freq": {
+          "dH": 4.51998954534554e-16,
+          "projector": 2.2367887381347163e-15,
+          "passed": true,
+          "distance": 1.0374508799245904e-15,
+          "dE": 0.0,
+          "mode_overlap": 0.9999999999999996,
+          "inversion": 0.6341593986794284,
+          "max_dcm": 0.0,
+          "height": -7.07304331368755e-06
+        },
+        "G2/direct": {
+          "dH": 4.51998954534554e-16,
+          "projector": 2.2367887381347163e-15,
+          "passed": true,
+          "distance": 1.0374508799245904e-15,
+          "dE": 0.0,
+          "mode_overlap": 0.9999999999999996,
+          "inversion": 0.6341593986794284,
+          "max_dcm": 0.0,
+          "height": -7.07304331368755e-06
+        },
+        "G3/direct": {
+          "dH": 3.8684164075209668e-16,
+          "projector": 2.7572756704328587e-15,
+          "passed": true,
+          "distance": 2.3350869866385835e-18,
+          "dE": 0.0,
+          "mode_overlap": 1.0000000000000002,
+          "inversion": 0.6341593986818398,
+          "max_dcm": 0.0,
+          "height": 0.0
+        }
+      },
+      "limit": {
+        "H": 1e-05,
+        "projector": 0.001,
+        "frequency": "max(1,0.001 abs(ref))"
+      },
+      "units": "Eh/(bohr\u00b2 u), 1, cm\u207b\u00b9",
+      "reference": "Q01 TS e WT",
+      "evidence": "Q02_AUDIT.json",
+      "reason": "Mesmas geometrias. G0/base atingiu a quota no segundo ramo, sem conex\u00e3o."
+    },
+    {
+      "gate": "G0_CONNECT_Q01",
+      "status": "INCONCLUSIVE",
+      "value": 400,
+      "limit": 400,
+      "units": "E/g",
+      "reference": "Q01 hybrid",
+      "evidence": "G0/base",
+      "reason": "Um extremo classificado. Segundo tra\u00e7ado parcial."
+    },
+    {
+      "gate": "P0_electronic",
+      "status": "PASS",
+      "value": {
+        "n": 3426,
+        "rigid": 4.655887533965261e-09,
+        "scf": 9.996405138444853e-09,
+        "gap": 0.7848167322807162,
+        "frame_span": 2.1592321699414065
+      },
+      "limit": {
+        "rigid": 1e-07,
+        "scf_strict": 1e-08,
+        "gap_strict": 0,
+        "frame_span_min": 0.35
+      },
+      "units": "Eh/(bohr\u221au), SCF, Eh, bohr",
+      "reference": "HF/STO-3G inclusive tentativas rejeitadas",
+      "evidence": "Q02_AUDIT.json",
+      "reason": "Raiz acompanhada por indicadores. Estabilidade eletr\u00f4nica global n\u00e3o demonstrada."
+    },
+    {
+      "gate": "G1",
+      "status": "PASS",
+      "value": {
+        "freq": {
+          "passed": true,
+          "distance": 1.0374508799245904e-15,
+          "dE": 0.0,
+          "mode_overlap": 0.9999999999999996,
+          "inversion": 0.6341593986794284,
+          "max_dcm": 0.0,
+          "height": -7.07304331368755e-06
+        },
+        "TShold": {
+          "passed": true,
+          "distance": 1.6522533550813247e-05,
+          "dE": 1.6200374375330284e-12,
+          "mode_overlap": 0.9999999999901162,
+          "inversion": 0.6341593986807933,
+          "max_dcm": 0.0039272465437534265,
+          "height": 3.3848493798359375e-06
+        },
+        "TSminus": {
+          "passed": true,
+          "distance": 2.723679365960798e-05,
+          "dE": 3.353761712787673e-12,
+          "mode_overlap": 0.9999999999768707,
+          "inversion": 0.634159398676653,
+          "max_dcm": 0.007063677729092888,
+          "height": 1.0156878589573403e-05
+        },
+        "TSmix": {
+          "passed": true,
+          "distance": 5.4668641092883515e-06,
+          "dE": 1.5205614545266144e-12,
+          "mode_overlap": 0.9999999999992978,
+          "inversion": 0.6341593986809374,
+          "max_dcm": 0.0037882076244386553,
+          "height": -3.662764380534326e-06
+        },
+        "TSplus": {
+          "passed": true,
+          "distance": 5.2004344842335545e-06,
+          "dE": 3.304023721284466e-12,
+          "mode_overlap": 0.9999999999992106,
+          "inversion": 0.6341593986772963,
+          "max_dcm": 0.006791785821405938,
+          "height": -1.0140581059239465e-05
+        },
+        "TSstable": {
+          "passed": true,
+          "distance": 1.1193169744605737e-05,
+          "dE": 2.2311041902867146e-12,
+          "mode_overlap": 0.9999999999969611,
+          "inversion": 0.6341593986814725,
+          "max_dcm": 0.0048993337968568085,
+          "height": -1.850623616503236e-08
+        },
+        "base_TSminus": {
+          "passed": true,
+          "distance": 2.723679365960798e-05,
+          "dE": 3.353761712787673e-12,
+          "mode_overlap": 0.9999999999768707,
+          "inversion": 0.634159398676653,
+          "max_dcm": 0.007063677729092888,
+          "height": 1.0156878589573403e-05
+        },
+        "base_TSmix": {
+          "passed": true,
+          "distance": 5.466864098368828e-06,
+          "dE": 1.5347723092418164e-12,
+          "mode_overlap": 0.9999999999992981,
+          "inversion": 0.6341593986809375,
+          "max_dcm": 0.003788172136864887,
+          "height": -3.6627643869250473e-06
+        },
+        "base_TSplus": {
+          "passed": true,
+          "distance": 5.2004344842335545e-06,
+          "dE": 3.304023721284466e-12,
+          "mode_overlap": 0.9999999999992106,
+          "inversion": 0.6341593986772963,
+          "max_dcm": 0.006791785821405938,
+          "height": -1.0140581059239465e-05
+        },
+        "base_TSstable": {
+          "passed": true,
+          "distance": 1.1193169744952899e-05,
+          "dE": 2.2382096176443156e-12,
+          "mode_overlap": 0.999999999996961,
+          "inversion": 0.6341593986814726,
+          "max_dcm": 0.004899343849501747,
+          "height": -1.85062361754407e-08
+        },
+        "rot": {
+          "passed": true,
+          "distance": 5.197332398456309e-06,
+          "dE": 3.375077994860476e-12,
+          "mode_overlap": 0.9999999999984892,
+          "inversion": 0.6341593986762281,
+          "max_dcm": 0.0104300096136285,
+          "height": -1.0138395740531535e-05
+        },
+        "R22mix": {
+          "passed": true,
+          "distance": 1.4235730744354187e-05,
+          "dE": 2.0889956431346945e-12,
+          "mode_overlap": 0.9999999999936428,
+          "inversion": 0.634159398681626,
+          "max_dcm": 0.006502584971713077,
+          "height": 1.886623332692308e-06
+        }
+      },
+      "limit": {
+        "energy": 1e-06,
+        "mw": 0.002,
+        "mode": 0.99,
+        "gradient": 1e-05,
+        "index": 1
+      },
+      "units": "Eh, bohr\u221au, 1, Eh/bohr, 1",
+      "reference": "TS Q01",
+      "evidence": "G1/match.json",
+      "reason": "Inclui baseline, seis sementes Q02, holdout e R22 local."
+    },
+    {
+      "gate": "G1_superioridade",
+      "status": "INCONCLUSIVE",
+      "value": {
+        "Q01": 4,
+        "Q02": 4
+      },
+      "limit": 4,
+      "units": "sucessos comuns",
+      "reference": "mesmas quatro seeds",
+      "evidence": "Q02_RESULTS.csv",
+      "reason": "Sem falha do controle nesse par."
+    },
+    {
+      "gate": "G2",
+      "status": "PASS",
+      "value": {
+        "G2/chain": {
+          "status": "empirical_irc_agreement",
+          "branches": [
+            {
+              "sign": -1,
+              "level": 0,
+              "points": 37,
+              "status": "stationary_zone",
+              "arc": 1.2939550424001418,
+              "g": 2.201182292787363e-06,
+              "height": 0.804956696777801,
+              "largest_dE": -2.162394707738713e-10,
+              "energy": -55.455419787522814,
+              "barrier": 0.017754477311939354,
+              "alerts": 0,
+              "endpoint": 0,
+              "probes": 2,
+              "new_calls": 73,
+              "FREQ": 30
+            },
+            {
+              "sign": -1,
+              "level": 1,
+              "points": 51,
+              "status": "stationary_zone",
+              "arc": 1.2939513078128233,
+              "g": 5.7264632337632115e-06,
+              "height": 0.8049407548154393,
+              "largest_dE": -5.843503458891064e-10,
+              "energy": -55.45541978746134,
+              "barrier": 0.017754477250463196,
+              "alerts": 0,
+              "endpoint": 0,
+              "probes": 0,
+              "new_calls": 77,
+              "FREQ": 30
+            },
+            {
+              "sign": 1,
+              "level": 0,
+              "points": 37,
+              "status": "stationary_zone",
+              "arc": 1.2939534282051741,
+              "g": 1.0459464275452438e-06,
+              "height": -0.8049619319373348,
+              "largest_dE": -7.140243951653247e-11,
+              "energy": -55.45541978753102,
+              "barrier": 0.017754477320146123,
+              "alerts": 0,
+              "endpoint": 0,
+              "probes": 2,
+              "new_calls": 76,
+              "FREQ": 30
+            },
+            {
+              "sign": 1,
+              "level": 1,
+              "points": 52,
+              "status": "stationary_zone",
+              "arc": 1.2939796514258837,
+              "g": 5.030417812314994e-07,
+              "height": -0.8049643849499994,
+              "largest_dE": -1.6655121726216748e-11,
+              "energy": -55.455419787532804,
+              "barrier": 0.017754477321929585,
+              "alerts": 0,
+              "endpoint": 0,
+              "probes": 0,
+              "new_calls": 77,
+              "FREQ": 30
+            }
+          ],
+          "paired": [
+            {
+              "path": 0.0005416663571774934,
+              "end": 2.686556295251487e-05,
+              "dE": 6.147615749796387e-11,
+              "arc_sample_max": 0.0005382946072109708,
+              "max_tangent_deg": 1.2365160114457523,
+              "profile_max_Eh": 5.903770662030183e-05
+            },
+            {
+              "path": 0.0005355668902279107,
+              "end": 4.137046447248117e-06,
+              "dE": 1.7834622667578515e-12,
+              "arc_sample_max": 0.0005159614216835128,
+              "max_tangent_deg": 1.2780336663092613,
+              "profile_max_Eh": 6.27406368991501e-05
+            }
+          ],
+          "calls": 474,
+          "labelled": 2.5386442953246013,
+          "H_exchange": 3.982667888084347e-05,
+          "saddle": {
+            "passed": true,
+            "distance": 5.4668641092883515e-06,
+            "dE": 1.5205614545266144e-12,
+            "mode_overlap": 0.9999999999992978,
+            "inversion": 0.6341593986809374,
+            "max_dcm": 0.0037882076244386553,
+            "height": -3.662764380534326e-06
+          },
+          "passed": true,
+          "launch": {
+            "lambda_negative": -0.04425344495099226,
+            "curvature_norm": 0.23508898556074578,
+            "residual": 5.838050457124253e-17,
+            "fd_step": 0.003,
+            "second": {
+              "lambda_negative": -0.04425344495099226,
+              "curvature_norm": 0.23616036716473834,
+              "residual": 8.71001583910361e-17,
+              "fd_step": 0.0021213203435596424
+            },
+            "disagreement": 0.0010713816040083806,
+            "used": true,
+            "acceleration": [
+              -4.1982725011713296e-08,
+              7.644618937180381e-08,
+              1.6082957192409264e-07,
+              -0.13634750376692822,
+              -1.3674457955553665e-07,
+              -1.998389990987004e-07,
+              0.06817379396392861,
+              -0.11807999408866465,
+              -1.9982788507580396e-07,
+              0.06817386629413899,
+              0.11807984587910478,
+              -1.998273828976438e-07
+            ]
+          },
+          "shared_saddle_recheck": 0,
+          "minimum_Q01": [
+            {
+              "level": 0,
+              "sign": -1,
+              "labelled": 1.4627307244795182e-05,
+              "exchanged": 2.5386707794981227,
+              "dE": 1.0054179711005418e-11,
+              "max_abs_cm": 0.015113780729961945
+            },
+            {
+              "level": 1,
+              "sign": -1,
+              "labelled": 4.148522966090443e-05,
+              "exchanged": 2.5386456408063798,
+              "dE": 7.153033720896929e-11,
+              "max_abs_cm": 0.049272157387122206
+            },
+            {
+              "level": 0,
+              "sign": 1,
+              "labelled": 2.5386790347669326,
+              "exchanged": 5.820289174692357e-06,
+              "dE": 1.8474111129762605e-12,
+              "max_abs_cm": 0.00423353039786889
+            },
+            {
+              "level": 1,
+              "sign": 1,
+              "labelled": 2.5386829028984947,
+              "exchanged": 1.7512486405355545e-06,
+              "dE": 6.394884621840902e-14,
+              "max_abs_cm": 0.0031576639503327897
+            }
+          ]
+        },
+        "G2/direct": {
+          "status": "empirical_irc_agreement",
+          "branches": [
+            {
+              "sign": -1,
+              "level": 0,
+              "points": 37,
+              "status": "stationary_zone",
+              "arc": 1.2939526472314902,
+              "g": 1.7437493278011493e-07,
+              "height": -0.8049660259236812,
+              "largest_dE": -3.602451670303708e-12,
+              "energy": -55.45541978753329,
+              "barrier": 0.017754477320892192,
+              "alerts": 0,
+              "endpoint": 0,
+              "probes": 2,
+              "new_calls": 68,
+              "FREQ": 30
+            },
+            {
+              "sign": -1,
+              "level": 1,
+              "points": 48,
+              "status": "stationary_zone",
+              "arc": 1.2939462618934492,
+              "g": 4.229474613973778e-06,
+              "height": -0.8049475283063928,
+              "largest_dE": -3.6718716955874697e-10,
+              "energy": -55.45541978749389,
+              "barrier": 0.017754477281492598,
+              "alerts": 0,
+              "endpoint": 0,
+              "probes": 0,
+              "new_calls": 83,
+              "FREQ": 30
+            },
+            {
+              "sign": 1,
+              "level": 0,
+              "points": 37,
+              "status": "stationary_zone",
+              "arc": 1.2939730980517146,
+              "g": 3.9108703874391626e-07,
+              "height": 0.8049648916663764,
+              "largest_dE": -1.6299850358336698e-11,
+              "energy": -55.45541978753298,
+              "barrier": 0.01775447732058666,
+              "alerts": 0,
+              "endpoint": 0,
+              "probes": 2,
+              "new_calls": 68,
+              "FREQ": 30
+            },
+            {
+              "sign": 1,
+              "level": 1,
+              "points": 50,
+              "status": "stationary_zone",
+              "arc": 1.2939945842066953,
+              "g": 8.207250946631658e-07,
+              "height": 0.8049629467313137,
+              "largest_dE": -3.430500328249764e-11,
+              "energy": -55.45541978753179,
+              "barrier": 0.017754477319392947,
+              "alerts": 0,
+              "endpoint": 0,
+              "probes": 0,
+              "new_calls": 85,
+              "FREQ": 30
+            }
+          ],
+          "paired": [
+            {
+              "path": 0.0005339064706080087,
+              "end": 3.1176164676475175e-05,
+              "dE": 3.9399594697897555e-11,
+              "arc_sample_max": 0.0005199175409260051,
+              "max_tangent_deg": 1.3263093911864596,
+              "profile_max_Eh": 7.05000831402458e-05
+            },
+            {
+              "path": 0.000536240864486166,
+              "end": 3.277495292064947e-06,
+              "dE": 1.1937117960769683e-12,
+              "arc_sample_max": 0.0005169577845529428,
+              "max_tangent_deg": 1.3178770945522371,
+              "profile_max_Eh": 7.026928932418741e-05
+            }
+          ],
+          "calls": 460,
+          "labelled": 2.5386527084429704,
+          "H_exchange": 2.598628188934354e-05,
+          "saddle": {
+            "passed": true,
+            "distance": 1.0374508799245904e-15,
+            "dE": 0.0,
+            "mode_overlap": 0.9999999999999996,
+            "inversion": 0.6341593986794284,
+            "max_dcm": 0.0,
+            "height": -7.07304331368755e-06
+          },
+          "passed": true,
+          "launch": {
+            "lambda_negative": -0.0442532842230653,
+            "curvature_norm": 0.23490771819462142,
+            "residual": 1.4779134330931665e-16,
+            "fd_step": 0.003,
+            "second": {
+              "lambda_negative": -0.0442532842230653,
+              "curvature_norm": 0.23579822662772382,
+              "residual": 1.4124588108952462e-16,
+              "fd_step": 0.0021213203435596424
+            },
+            "disagreement": 0.0008905096125378675,
+            "used": true,
+            "acceleration": [
+              1.2614508570623718e-07,
+              6.284964710855101e-07,
+              2.7357352338358565e-07,
+              -0.13613844151913862,
+              -1.5226767064654978e-06,
+              -3.3991480665254703e-07,
+              0.06806834326663908,
+              -0.11789942359425477,
+              -3.3992201891805407e-07,
+              0.06806962804509432,
+              0.11789860354240214,
+              -3.399119490460345e-07
+            ]
+          },
+          "shared_saddle_recheck": null,
+          "minimum_Q01": [
+            {
+              "level": 0,
+              "sign": -1,
+              "labelled": 2.5386854905342418,
+              "exchanged": 1.257795696879949e-06,
+              "dE": -4.192202140984591e-13,
+              "max_abs_cm": 0.0032507084224562277
+            },
+            {
+              "level": 1,
+              "sign": -1,
+              "labelled": 2.5386563218397433,
+              "exchanged": 3.007035206419915e-05,
+              "dE": 3.8980374483799096e-11,
+              "max_abs_cm": 0.035694903395778965
+            },
+            {
+              "level": 0,
+              "sign": 1,
+              "labelled": 9.866594493986611e-07,
+              "exchanged": 2.5386837019346773,
+              "dE": -1.1368683772161603e-13,
+              "max_abs_cm": 0.0035251005492682452
+            },
+            {
+              "level": 1,
+              "sign": 1,
+              "labelled": 4.11877464023974e-06,
+              "exchanged": 2.538680634985478,
+              "dE": 1.0800249583553523e-12,
+              "max_abs_cm": 0.0035789226301403687
+            }
+          ]
+        }
+      },
+      "limit": {
+        "path": 0.005,
+        "end": 0.002,
+        "dE": 1e-06,
+        "uphill": 1e-08,
+        "g": 1e-05,
+        "mode": 0.99,
+        "index": [
+          1,
+          0
+        ],
+        "unresolved": 0
+      },
+      "units": "bohr\u221au, bohr\u221au, Eh, Eh, Eh/bohr, 1, 1, 1",
+      "reference": "TS",
+      "evidence": "Q02_IRC_COMPARISONS.json",
+      "reason": "Dois sentidos e duas resolu\u00e7\u00f5es em cada job. Mesma qu\u00edmica sob permuta de H."
+    },
+    {
+      "gate": "G3",
+      "status": "PASS",
+      "value": {
+        "G3/chain": {
+          "status": "empirical_irc_agreement",
+          "branches": [
+            {
+              "sign": -1,
+              "level": 0,
+              "points": 36,
+              "status": "stationary_zone",
+              "arc": 1.337646075553759,
+              "g": 3.5768029453066223e-06,
+              "height": 0.8293647039880219,
+              "largest_dE": -4.483311499825504e-10,
+              "energy": -55.4665246851076,
+              "barrier": 0.02309351854112407,
+              "alerts": 0,
+              "endpoint": 0,
+              "probes": 2,
+              "new_calls": 68,
+              "FREQ": 30
+            },
+            {
+              "sign": -1,
+              "level": 1,
+              "points": 55,
+              "status": "stationary_zone",
+              "arc": 1.337663696576231,
+              "g": 4.535460584583469e-06,
+              "height": 0.829360867978013,
+              "largest_dE": -4.2459902260816307e-10,
+              "energy": -55.466524685092196,
+              "barrier": 0.023093518525719503,
+              "alerts": 0,
+              "endpoint": 0,
+              "probes": 0,
+              "new_calls": 78,
+              "FREQ": 30
+            },
+            {
+              "sign": 1,
+              "level": 0,
+              "points": 39,
+              "status": "stationary_zone",
+              "arc": 1.3376912739867928,
+              "g": 3.25995425152308e-07,
+              "height": -0.8293778512914775,
+              "largest_dE": -1.0885514711844735e-11,
+              "energy": -55.46652468513282,
+              "barrier": 0.02309351856634123,
+              "alerts": 0,
+              "endpoint": 0,
+              "probes": 2,
+              "new_calls": 68,
+              "FREQ": 30
+            },
+            {
+              "sign": 1,
+              "level": 1,
+              "points": 52,
+              "status": "stationary_zone",
+              "arc": 1.3376956362341972,
+              "g": 3.7716348918000705e-06,
+              "height": -0.8293639330703828,
+              "largest_dE": -3.2730440580053255e-10,
+              "energy": -55.46652468510474,
+              "barrier": 0.023093518538260582,
+              "alerts": 0,
+              "endpoint": 0,
+              "probes": 0,
+              "new_calls": 75,
+              "FREQ": 30
+            }
+          ],
+          "paired": [
+            {
+              "path": 0.0005275346194230041,
+              "end": 6.539597579403498e-06,
+              "dE": 1.5404566511278972e-11,
+              "arc_sample_max": 0.0005190166008721128,
+              "max_tangent_deg": 1.1312106986512407,
+              "profile_max_Eh": 8.213084547037397e-05
+            },
+            {
+              "path": 0.0005922326747052154,
+              "end": 2.3748490254841582e-05,
+              "dE": 2.808064891723916e-11,
+              "arc_sample_max": 0.000587396954422289,
+              "max_tangent_deg": 1.2510627215222718,
+              "profile_max_Eh": 9.691608485695724e-05
+            }
+          ],
+          "calls": 458,
+          "labelled": 2.6156275606680213,
+          "H_exchange": 5.229778698437206e-06,
+          "saddle": {
+            "passed": true,
+            "distance": 1.375610325186747e-05,
+            "dE": 5.243805389909539e-12,
+            "mode_overlap": 0.9999999999894003,
+            "inversion": 0.6341593986751177,
+            "max_dcm": 0.0033637959120369487,
+            "height": 8.712002402917699e-06
+          },
+          "passed": true,
+          "launch": {
+            "lambda_negative": -0.05703376949703279,
+            "curvature_norm": 0.23925269104072497,
+            "residual": 2.6661034549584434e-17,
+            "fd_step": 0.003,
+            "second": {
+              "lambda_negative": -0.05703376949703279,
+              "curvature_norm": 0.23953576500628254,
+              "residual": 2.6550704523406948e-17,
+              "fd_step": 0.0021213203435596424
+            },
+            "disagreement": 0.000283077136934361,
+            "used": true,
+            "acceleration": [
+              -5.824551665674707e-08,
+              9.844994667655704e-07,
+              -4.640874908673487e-07,
+              -0.1382962879128519,
+              -2.00337984760518e-06,
+              5.766296404426108e-07,
+              0.06914757689505989,
+              -0.11976843690891664,
+              5.766419531524902e-07,
+              0.0691489281286933,
+              0.11976677055452817,
+              5.766204086224413e-07
+            ]
+          },
+          "shared_saddle_recheck": 0,
+          "minimum_Q01": [
+            {
+              "level": 0,
+              "sign": -1,
+              "labelled": 2.4451217018800625e-05,
+              "exchanged": 2.615657419600884,
+              "dE": 2.5423219085496385e-11,
+              "max_abs_cm": 0.023949424230750083
+            },
+            {
+              "level": 1,
+              "sign": -1,
+              "labelled": 3.099079878858292e-05,
+              "exchanged": 2.615651370642788,
+              "dE": 4.0827785596775357e-11,
+              "max_abs_cm": 0.031242713219853613
+            },
+            {
+              "level": 0,
+              "sign": 1,
+              "labelled": 2.6156781514436434,
+              "exchanged": 2.0199557544356912e-06,
+              "dE": 2.0605739337042905e-13,
+              "max_abs_cm": 0.002295474721904611
+            },
+            {
+              "level": 1,
+              "sign": 1,
+              "labelled": 2.6156562039498876,
+              "exchanged": 2.576102019978768e-05,
+              "dE": 2.828670631060959e-11,
+              "max_abs_cm": 0.025824881182415993
+            }
+          ]
+        },
+        "G3/direct": {
+          "status": "empirical_irc_agreement",
+          "branches": [
+            {
+              "sign": -1,
+              "level": 0,
+              "points": 36,
+              "status": "stationary_zone",
+              "arc": 1.3376728351734442,
+              "g": 1.3084498023033702e-06,
+              "height": 0.8293738122267686,
+              "largest_dE": -1.057145482263877e-10,
+              "energy": -55.46652468512965,
+              "barrier": 0.023093518568416016,
+              "alerts": 0,
+              "endpoint": 0,
+              "probes": 2,
+              "new_calls": 67,
+              "FREQ": 30
+            },
+            {
+              "sign": -1,
+              "level": 1,
+              "points": 51,
+              "status": "stationary_zone",
+              "arc": 1.3376777022743416,
+              "g": 4.490892436831473e-06,
+              "height": 0.8293610468442248,
+              "largest_dE": -4.2103209807464737e-10,
+              "energy": -55.466524685093134,
+              "barrier": 0.023093518531901225,
+              "alerts": 0,
+              "endpoint": 0,
+              "probes": 0,
+              "new_calls": 78,
+              "FREQ": 30
+            },
+            {
+              "sign": 1,
+              "level": 0,
+              "points": 36,
+              "status": "stationary_zone",
+              "arc": 1.337674607488869,
+              "g": 1.0562371181826393e-06,
+              "height": -0.8293748265754272,
+              "largest_dE": -7.691625114603085e-11,
+              "energy": -55.466524685130814,
+              "barrier": 0.023093518569581306,
+              "alerts": 0,
+              "endpoint": 0,
+              "probes": 2,
+              "new_calls": 67,
+              "FREQ": 30
+            },
+            {
+              "sign": 1,
+              "level": 1,
+              "points": 51,
+              "status": "stationary_zone",
+              "arc": 1.3376775265771383,
+              "g": 4.516556457296815e-06,
+              "height": -0.8293609438608011,
+              "largest_dE": -4.2444270320629585e-10,
+              "energy": -55.46652468509259,
+              "barrier": 0.023093518531354107,
+              "alerts": 0,
+              "endpoint": 0,
+              "probes": 0,
+              "new_calls": 78,
+              "FREQ": 30
+            }
+          ],
+          "paired": [
+            {
+              "path": 0.0005694238940095953,
+              "end": 2.1777340847849902e-05,
+              "dE": 3.651479119071155e-11,
+              "arc_sample_max": 0.0005556185997746715,
+              "max_tangent_deg": 1.2754592025430227,
+              "profile_max_Eh": 7.941378031262047e-05
+            },
+            {
+              "path": 0.0005645456249949018,
+              "end": 2.36843599222034e-05,
+              "dE": 3.822719918389339e-11,
+              "arc_sample_max": 0.0005502991353065307,
+              "max_tangent_deg": 1.2946436783961763,
+              "profile_max_Eh": 7.922553126604726e-05
+            }
+          ],
+          "calls": 445,
+          "labelled": 2.6156231290631915,
+          "H_exchange": 1.7571396494333052e-07,
+          "saddle": {
+            "passed": true,
+            "distance": 2.3350869866385835e-18,
+            "dE": 0.0,
+            "mode_overlap": 1.0000000000000002,
+            "inversion": 0.6341593986818398,
+            "max_dcm": 0.0,
+            "height": 0.0
+          },
+          "passed": true,
+          "launch": {
+            "lambda_negative": -0.0570334569460995,
+            "curvature_norm": 0.23908322784003738,
+            "residual": 8.61831385438846e-17,
+            "fd_step": 0.003,
+            "second": {
+              "lambda_negative": -0.0570334569460995,
+              "curvature_norm": 0.23919682340709966,
+              "residual": 1.2946612726353107e-16,
+              "fd_step": 0.0021213203435596424
+            },
+            "disagreement": 0.00011359556722413542,
+            "used": true,
+            "acceleration": [
+              -1.030024377353389e-07,
+              -1.4756109412150664e-07,
+              4.739264536368637e-15,
+              -0.13810040132373186,
+              4.699617830684552e-07,
+              -5.887651477465283e-15,
+              0.06905064085048229,
+              -0.11959821671502627,
+              -5.873773689657469e-15,
+              0.06905014441614128,
+              0.11959829678909115,
+              -5.904998712225051e-15
+            ]
+          },
+          "shared_saddle_recheck": null,
+          "minimum_Q01": [
+            {
+              "level": 0,
+              "sign": -1,
+              "labelled": 8.908423329575133e-06,
+              "exchanged": 2.61567178228254,
+              "dE": 3.375077994860476e-12,
+              "max_abs_cm": 0.007293661203675583
+            },
+            {
+              "level": 1,
+              "sign": -1,
+              "labelled": 3.068559898627774e-05,
+              "exchanged": 2.6156516526947136,
+              "dE": 3.9889869185572024e-11,
+              "max_abs_cm": 0.033884978917512854
+            },
+            {
+              "level": 0,
+              "sign": 1,
+              "labelled": 2.6156733817986355,
+              "exchanged": 7.177201394330712e-06,
+              "dE": 2.2097879082139116e-12,
+              "max_abs_cm": 0.005432365486512936
+            },
+            {
+              "level": 1,
+              "sign": 1,
+              "labelled": 2.615651490301422,
+              "exchanged": 3.086131294909583e-05,
+              "dE": 4.04369870921073e-11,
+              "max_abs_cm": 0.033179349033162
+            }
+          ]
+        }
+      },
+      "limit": {
+        "path": 0.005,
+        "end": 0.002,
+        "dE": 1e-06,
+        "uphill": 1e-08,
+        "g": 1e-05,
+        "mode": 0.99,
+        "index": [
+          1,
+          0
+        ],
+        "unresolved": 0
+      },
+      "units": "bohr\u221au, bohr\u221au, Eh, Eh, Eh/bohr, 1, 1, 1",
+      "reference": "WT",
+      "evidence": "Q02_IRC_COMPARISONS.json",
+      "reason": "Dois sentidos e duas resolu\u00e7\u00f5es em cada job. Mesma qu\u00edmica sob permuta de H."
+    },
+    {
+      "gate": "G2_launch",
+      "status": "PASS",
+      "value": {
+        "linear": [
+          0.029116144746180427,
+          0.016342654865514887,
+          0.0291580830817953,
+          0.01639493210115852
+        ],
+        "curved": [
+          0.001128846210514483,
+          0.0023454766349042624,
+          0.0011344065134418493,
+          0.002356344974980795
+        ],
+        "rot_dg": 8.528158960069654e-09
+      },
+      "limit": "menor defeito em cada par, erro de rota\u00e7\u00e3o <1e-7",
+      "units": "1, Eh/(bohr\u221au)",
+      "reference": "sa\u00edda linear, mesma amplitude",
+      "evidence": "ref/launch",
+      "reason": "Dois sinais, dois kicks. Ponto local."
+    },
+    {
+      "gate": "G3_launch",
+      "status": "PASS",
+      "value": {
+        "linear": [
+          0.02275570043004773,
+          0.01137917457673863,
+          0.022755700430151113,
+          0.01137920354851914
+        ],
+        "curved": [
+          3.6777748563203174e-05,
+          9.242397824715408e-06,
+          3.6777745837279276e-05,
+          9.242367474230484e-06
+        ],
+        "rot_dg": 4.091930075646991e-09
+      },
+      "limit": "menor defeito em cada par, erro de rota\u00e7\u00e3o <1e-7",
+      "units": "1, Eh/(bohr\u221au)",
+      "reference": "sa\u00edda linear, mesma amplitude",
+      "evidence": "ref/waterLaunch",
+      "reason": "Dois sinais, dois kicks. Ponto local."
+    },
+    {
+      "gate": "G2_DOP853",
+      "status": "PASS",
+      "value": {
+        "label": "segment",
+        "m": [
+          14.003074,
+          1.007825,
+          1.007825,
+          1.007825
+        ],
+        "x": [
+          [
+            -3.9117330779753444e-10,
+            -0.0,
+            0.015540340115869829
+          ],
+          [
+            1.900081378145946,
+            -0.0,
+            0.01554741312264881
+          ],
+          [
+            -0.9500406863517673,
+            1.6455187447322168,
+            0.01554741317745087
+          ],
+          [
+            -0.9500406863517673,
+            -1.6455187447322168,
+            0.01554741317745087
+          ]
+        ],
+        "protocol": "b79f272abb562337dc4a7589e23ae45518caa3e155a8b7aebed75fb35c025919",
+        "index": 18,
+        "arc0": 0.6638858780364374,
+        "branch": 1,
+        "refinement": 1.8562904194494762e-09,
+        "deviation": 0.0001135948139147648,
+        "arc_end": 0.7486013429833702,
+        "forward": 0.00011359481391476523,
+        "rigid_max": 1.5297489903958755e-13,
+        "attempts": 71,
+        "seconds": 21.834226965002017,
+        "peak_process_KiB": 384496
+      },
+      "limit": 0.005,
+      "units": "bohr\u221au",
+      "reference": "DOP853 dt 2 e 1",
+      "evidence": "ref/segment",
+      "reason": "Segmento central negativo. Sem extrapola\u00e7\u00e3o global."
+    },
+    {
+      "gate": "G2_G3_global",
+      "status": "INCONCLUSIVE",
+      "value": null,
+      "limit": 0.005,
+      "units": "bohr\u221au",
+      "reference": "fluxo completo independente",
+      "evidence": "ref/segment",
+      "reason": "Ausente para o caminho completo."
+    },
+    {
+      "gate": "G4_diagn\u00f3stico",
+      "status": "PASS",
+      "value": 0.0027400071608284183,
+      "limit": 1e-05,
+      "units": "Eh/bohr",
+      "reference": {
+        "source": "GeoCore Relay session 6bd04dd8-a022-454f-837d-525edb995608; HF_TS2.summary.json artifact 70e0607d-ea04-5b15-bb9e-90d1c7800007; closure seq 555",
+        "scope": "selected historical R31.2 gas-phase HF diagnostics; no new calculation and no claim that P01 solves this molecular case",
+        "protocol": "1c5033d8e64eeff60ab0f7a02e32113e54ce6f6aa0be2d43ececf939aa2f9c8c",
+        "refinement_status": "trust_radius_exhausted",
+        "overall_status": "connectivity_inconclusive",
+        "accepted": 25,
+        "rejected": 24,
+        "new_evaluations": 114,
+        "curvature_models": 8,
+        "first_radius": 0.08,
+        "last_trial_radius": 1.0384593717069678e-07,
+        "final_cartesian_gradient_norm_Eh_bohr": 0.0027400085787742277,
+        "cartesian_gtol_Eh_bohr": 1e-05,
+        "classification": "unconfirmed",
+        "frequency_independent_imaginary_cm1": 199.87349249961613,
+        "last_five_trials": [
+          {
+            "radius": 4.056481920730342e-06,
+            "ratio": 0.01605970339569907,
+            "accepted": false
+          },
+          {
+            "radius": 1.622592768292137e-06,
+            "ratio": 0.012195785922135933,
+            "accepted": false
+          },
+          {
+            "radius": 6.490371073168548e-07,
+            "ratio": 0.013381550808996768,
+            "accepted": false
+          },
+          {
+            "radius": 2.5961484292674195e-07,
+            "ratio": -0.04429077281967662,
+            "accepted": false
+          },
+          {
+            "radius": 1.0384593717069678e-07,
+            "ratio": -0.31185231090357224,
+            "accepted": false
+          }
+        ]
+      },
+      "evidence": "ref/Si",
+      "reason": "Reproduzido o car\u00e1ter n\u00e3o estacion\u00e1rio. Sem IRC."
+    },
+    {
+      "gate": "G4",
+      "status": "INCONCLUSIVE",
+      "value": {
+        "Q01": {
+          "status": "budget_exhausted",
+          "success": false,
+          "g": 0.002782366165338845,
+          "E": -583.3714646728422,
+          "calls": 180,
+          "epochs": 1,
+          "recoveries": 5
+        },
+        "Q02": {
+          "status": "iteration_limit",
+          "success": false,
+          "g": 0.0028568989716664587,
+          "E": -583.3713533435645,
+          "calls": 124,
+          "epochs": 1,
+          "recoveries": 5
+        },
+        "Q02c": {
+          "status": "iteration_limit",
+          "success": false,
+          "g": 0.0026672333871618835,
+          "E": -583.371556228283,
+          "calls": 141,
+          "epochs": 1,
+          "recoveries": 5
+        },
+        "Q02d": {
+          "status": "budget_exhausted",
+          "success": false,
+          "g": 0.009182810171975612,
+          "E": -583.3721509913819,
+          "calls": 180,
+          "epochs": 4,
+          "recoveries": 9
+        }
+      },
+      "limit": {
+        "cap": 180,
+        "gradient": 1e-05,
+        "index": 1
+      },
+      "units": "E/g, Eh/bohr, 1",
+      "reference": "HF_TS2 g\u00e1s",
+      "evidence": "Q02_RECOVERY.json",
+      "reason": "Pol\u00edticas locais. Identidade com uma suposta sela hist\u00f3rica n\u00e3o infer\u00edvel."
+    },
+    {
+      "gate": "SN2",
+      "status": "NOT_RUN",
+      "value": null,
+      "limit": null,
+      "units": "NA",
+      "reference": "opcional",
+      "evidence": "or\u00e7amento",
+      "reason": "Prioridade de transfer\u00eancia ao Si."
+    },
+    {
+      "gate": "DFT",
+      "status": "OUT_OF_SCOPE",
+      "value": null,
+      "limit": null,
+      "units": "NA",
+      "reference": "veto PBE g\u00e1s Q01 mantido",
+      "evidence": "qc/q01",
+      "reason": "Sem qualifica\u00e7\u00e3o DFT."
+    },
+    {
+      "gate": "G5_pilot_grid",
+      "status": "FAIL",
+      "value": [
+        {
+          "seed": [
+            -0.8,
+            0.675
+          ],
+          "surface": "curved",
+          "policy": "P01",
+          "now": false
+        },
+        {
+          "seed": [
+            0.8,
+            0.675
+          ],
+          "surface": "curved",
+          "policy": "P01",
+          "now": false
+        },
+        {
+          "seed": [
+            -0.525,
+            0.2875
+          ],
+          "surface": "muller",
+          "policy": "P01",
+          "now": true
+        },
+        {
+          "seed": [
+            -0.525,
+            0.2875
+          ],
+          "surface": "muller",
+          "policy": "portfolio",
+          "now": true
+        },
+        {
+          "seed": [
+            -0.6000000000000001,
+            0.8375
+          ],
+          "surface": "curved",
+          "policy": "P01",
+          "now": true
+        },
+        {
+          "seed": [
+            0.6000000000000001,
+            0.8375
+          ],
+          "surface": "curved",
+          "policy": "P01",
+          "now": true
+        }
+      ],
+      "limit": 0,
+      "units": "regress\u00f5es por seed",
+      "reference": "P01",
+      "evidence": "G5/grid_benchmark.json",
+      "reason": "Duas perdas locais no vale curvo. Pol\u00edtica piloto substitu\u00edda."
+    },
+    {
+      "gate": "G5_valley",
+      "status": "INCONCLUSIVE",
+      "value": [
+        {
+          "k": 0.08,
+          "flag": false,
+          "calls": 101,
+          "status": "iteration_limit",
+          "success": false,
+          "error": 0.05827013544355799,
+          "corrected": 0
+        },
+        {
+          "k": 0.08,
+          "flag": true,
+          "calls": 143,
+          "status": "index1",
+          "success": true,
+          "error": 5.374355560767544e-06,
+          "corrected": 8
+        },
+        {
+          "k": 0.23,
+          "flag": false,
+          "calls": 159,
+          "status": "iteration_limit",
+          "success": false,
+          "error": 0.4595134795261682,
+          "corrected": 0
+        },
+        {
+          "k": 0.23,
+          "flag": true,
+          "calls": 179,
+          "status": "index1",
+          "success": true,
+          "error": 6.423321842147581e-06,
+          "corrected": 20
+        },
+        {
+          "k": 0.51,
+          "flag": false,
+          "calls": 159,
+          "status": "iteration_limit",
+          "success": false,
+          "error": 0.7738159755628861,
+          "corrected": 0
+        },
+        {
+          "k": 0.51,
+          "flag": true,
+          "calls": 159,
+          "status": "iteration_limit",
+          "success": false,
+          "error": 0.18708388295273876,
+          "corrected": 54
+        }
+      ],
+      "limit": null,
+      "units": "E/g",
+      "reference": "corre\u00e7\u00e3o transversal",
+      "evidence": "G5/valley.json",
+      "reason": "Dois \u00eaxitos adicionais sint\u00e9ticos, transfer\u00eancia negativa ao sil\u00edcio. Desativada."
+    },
+    {
+      "gate": "G5_controls",
+      "status": "PASS",
+      "value": {
+        "integration": 19,
+        "OPTTS": 19,
+        "IRC": 14,
+        "Q01": 5,
+        "Q02": 5,
+        "qc": 15,
+        "wrong_edges": 0
+      },
+      "limit": 0,
+      "units": "arestas falsas",
+      "reference": "testes anal\u00edticos",
+      "evidence": "G5/economy, G2/analytic, G5/*.log",
+      "reason": "Sem conex\u00e3o na bifurca\u00e7\u00e3o, controles de rejei\u00e7\u00e3o passaram."
+    },
+    {
+      "gate": "G5_grid",
+      "status": "PASS",
+      "value": {
+        "reference": {
+          "all": {
+            "n": 164,
+            "P01": {
+              "ok": 134,
+              "calls": 5562
+            },
+            "portfolio": {
+              "ok": 150,
+              "calls": 6782
+            },
+            "R22": {
+              "ok": 130,
+              "calls": 5838
+            }
+          },
+          "grid_5x5": {
+            "n": 100,
+            "P01": {
+              "ok": 80,
+              "calls": 3544
+            },
+            "portfolio": {
+              "ok": 90,
+              "calls": 4433
+            },
+            "R22": {
+              "ok": 73,
+              "calls": 3799
+            }
+          },
+          "interleaved_4x4": {
+            "n": 64,
+            "P01": {
+              "ok": 54,
+              "calls": 2018
+            },
+            "portfolio": {
+              "ok": 60,
+              "calls": 2349
+            },
+            "R22": {
+              "ok": 57,
+              "calls": 2039
+            }
+          },
+          "curved": {
+            "n": 41,
+            "P01": {
+              "ok": 19,
+              "calls": 1468
+            },
+            "portfolio": {
+              "ok": 29,
+              "calls": 2129
+            },
+            "R22": {
+              "ok": 29,
+              "calls": 1400
+            }
+          },
+          "ring": {
+            "n": 41,
+            "P01": {
+              "ok": 37,
+              "calls": 1380
+            },
+            "portfolio": {
+              "ok": 41,
+              "calls": 1512
+            },
+            "R22": {
+              "ok": 36,
+              "calls": 1257
+            }
+          },
+          "double": {
+            "n": 41,
+            "P01": {
+              "ok": 41,
+              "calls": 993
+            },
+            "portfolio": {
+              "ok": 41,
+              "calls": 993
+            },
+            "R22": {
+              "ok": 31,
+              "calls": 909
+            }
+          },
+          "muller": {
+            "n": 41,
+            "P01": {
+              "ok": 37,
+              "calls": 1721
+            },
+            "portfolio": {
+              "ok": 39,
+              "calls": 2148
+            },
+            "R22": {
+              "ok": 34,
+              "calls": 2272
+            }
+          }
+        },
+        "pilot": {
+          "all": {
+            "n": 164,
+            "P01": {
+              "ok": 135,
+              "calls": 6105
+            },
+            "portfolio": {
+              "ok": 151,
+              "calls": 7197
+            },
+            "R22": {
+              "ok": 130,
+              "calls": 5838
+            }
+          },
+          "grid_5x5": {
+            "n": 100,
+            "P01": {
+              "ok": 79,
+              "calls": 3848
+            },
+            "portfolio": {
+              "ok": 91,
+              "calls": 4679
+            },
+            "R22": {
+              "ok": 73,
+              "calls": 3799
+            }
+          },
+          "interleaved_4x4": {
+            "n": 64,
+            "P01": {
+              "ok": 56,
+              "calls": 2257
+            },
+            "portfolio": {
+              "ok": 60,
+              "calls": 2518
+            },
+            "R22": {
+              "ok": 57,
+              "calls": 2039
+            }
+          },
+          "curved": {
+            "n": 41,
+            "P01": {
+              "ok": 19,
+              "calls": 1682
+            },
+            "portfolio": {
+              "ok": 29,
+              "calls": 2375
+            },
+            "R22": {
+              "ok": 29,
+              "calls": 1400
+            }
+          },
+          "ring": {
+            "n": 41,
+            "P01": {
+              "ok": 37,
+              "calls": 1474
+            },
+            "portfolio": {
+              "ok": 41,
+              "calls": 1606
+            },
+            "R22": {
+              "ok": 36,
+              "calls": 1257
+            }
+          },
+          "double": {
+            "n": 41,
+            "P01": {
+              "ok": 41,
+              "calls": 1025
+            },
+            "portfolio": {
+              "ok": 41,
+              "calls": 1025
+            },
+            "R22": {
+              "ok": 31,
+              "calls": 909
+            }
+          },
+          "muller": {
+            "n": 41,
+            "P01": {
+              "ok": 38,
+              "calls": 1924
+            },
+            "portfolio": {
+              "ok": 40,
+              "calls": 2191
+            },
+            "R22": {
+              "ok": 34,
+              "calls": 2272
+            }
+          }
+        },
+        "candidate": {
+          "all": {
+            "n": 164,
+            "P01": {
+              "ok": 134,
+              "calls": 5562
+            },
+            "portfolio": {
+              "ok": 150,
+              "calls": 6782
+            },
+            "R22": {
+              "ok": 130,
+              "calls": 5838
+            }
+          },
+          "grid_5x5": {
+            "n": 100,
+            "P01": {
+              "ok": 80,
+              "calls": 3544
+            },
+            "portfolio": {
+              "ok": 90,
+              "calls": 4433
+            },
+            "R22": {
+              "ok": 73,
+              "calls": 3799
+            }
+          },
+          "interleaved_4x4": {
+            "n": 64,
+            "P01": {
+              "ok": 54,
+              "calls": 2018
+            },
+            "portfolio": {
+              "ok": 60,
+              "calls": 2349
+            },
+            "R22": {
+              "ok": 57,
+              "calls": 2039
+            }
+          },
+          "curved": {
+            "n": 41,
+            "P01": {
+              "ok": 19,
+              "calls": 1468
+            },
+            "portfolio": {
+              "ok": 29,
+              "calls": 2129
+            },
+            "R22": {
+              "ok": 29,
+              "calls": 1400
+            }
+          },
+          "ring": {
+            "n": 41,
+            "P01": {
+              "ok": 37,
+              "calls": 1380
+            },
+            "portfolio": {
+              "ok": 41,
+              "calls": 1512
+            },
+            "R22": {
+              "ok": 36,
+              "calls": 1257
+            }
+          },
+          "double": {
+            "n": 41,
+            "P01": {
+              "ok": 41,
+              "calls": 993
+            },
+            "portfolio": {
+              "ok": 41,
+              "calls": 993
+            },
+            "R22": {
+              "ok": 31,
+              "calls": 909
+            }
+          },
+          "muller": {
+            "n": 41,
+            "P01": {
+              "ok": 37,
+              "calls": 1721
+            },
+            "portfolio": {
+              "ok": 39,
+              "calls": 2148
+            },
+            "R22": {
+              "ok": 34,
+              "calls": 2272
+            }
+          }
+        },
+        "changes": []
+      },
+      "limit": 19,
+      "units": "sucessos e E/g",
+      "reference": "P01 arquivo original",
+      "evidence": "G5/economy/grid_benchmark.json",
+      "reason": "Campo P01 indica a pol\u00edtica local sob teste. Contagem inclui falhas."
+    },
+    {
+      "gate": "G5_cost",
+      "status": "INCONCLUSIVE",
+      "value": {
+        "common_path": {
+          "Eg": [
+            159,
+            68
+          ],
+          "order": [
+            "Q01",
+            "Q02"
+          ],
+          "path": 0.0006045012991908013,
+          "dE": 4.973799150320701e-14,
+          "endpoint": 5.454046423947048e-07
+        },
+        "ablation": [
+          {
+            "rep": 0,
+            "seed": 3140207,
+            "repair": false,
+            "digest": "21556da00028ed060cc9be12380064af74efbf0c238ef6937cf2f59a2e776cdb",
+            "seconds": 0.005492989002959803,
+            "success": true,
+            "status": "index1",
+            "calls": 201,
+            "requests": 202,
+            "models": [
+              [
+                "unverified_model",
+                0
+              ],
+              [
+                "residual_probe",
+                12
+              ]
+            ]
+          },
+          {
+            "rep": 0,
+            "seed": 3140207,
+            "repair": true,
+            "digest": "243af0fe6417d398f5f3d2cdbeee03a2e9d477f1fec1f14fe2dcfa14d66c4d72",
+            "seconds": 0.005567811000219081,
+            "success": true,
+            "status": "index1",
+            "calls": 196,
+            "requests": 197,
+            "models": [
+              [
+                "unverified_model",
+                0
+              ],
+              [
+                "directional_check",
+                6
+              ]
+            ]
+          },
+          {
+            "rep": 0,
+            "seed": 3140209,
+            "repair": false,
+            "digest": "daa7eebc39d59abf3163346d763ccbad18820152f2ef3db1cfd0bd5d1dfdb11a",
+            "seconds": 0.005502464002347551,
+            "success": true,
+            "status": "index1",
+            "calls": 201,
+            "requests": 202,
+            "models": [
+              [
+                "unverified_model",
+                0
+              ],
+              [
+                "residual_probe",
+                12
+              ]
+            ]
+          },
+          {
+            "rep": 0,
+            "seed": 3140209,
+            "repair": true,
+            "digest": "1c0f0a3060fc4e5a1145af17176e78f49c162ff558a3c260d5f67a67b239b342",
+            "seconds": 0.005647780999424867,
+            "success": true,
+            "status": "index1",
+            "calls": 196,
+            "requests": 197,
+            "models": [
+              [
+                "unverified_model",
+                0
+              ],
+              [
+                "directional_check",
+                6
+              ]
+            ]
+          },
+          {
+            "rep": 0,
+            "seed": 3140211,
+            "repair": false,
+            "digest": "e76841ecb94faf924c49b85224397159bfbd225eb605c964b9b86793ff3e7e68",
+            "seconds": 0.005497887003002688,
+            "success": true,
+            "status": "index1",
+            "calls": 201,
+            "requests": 202,
+            "models": [
+              [
+                "unverified_model",
+                0
+              ],
+              [
+                "residual_probe",
+                12
+              ]
+            ]
+          },
+          {
+            "rep": 0,
+            "seed": 3140211,
+            "repair": true,
+            "digest": "2e54edf01181a62bbbf8c8016a04e6141cf1e9ceac0cf71e07021f3d4bf4fd94",
+            "seconds": 0.005710483997972915,
+            "success": true,
+            "status": "index1",
+            "calls": 196,
+            "requests": 197,
+            "models": [
+              [
+                "unverified_model",
+                0
+              ],
+              [
+                "directional_check",
+                6
+              ]
+            ]
+          },
+          {
+            "rep": 1,
+            "seed": 3140207,
+            "repair": true,
+            "digest": "243af0fe6417d398f5f3d2cdbeee03a2e9d477f1fec1f14fe2dcfa14d66c4d72",
+            "seconds": 0.00559451099979924,
+            "success": true,
+            "status": "index1",
+            "calls": 196,
+            "requests": 197,
+            "models": [
+              [
+                "unverified_model",
+                0
+              ],
+              [
+                "directional_check",
+                6
+              ]
+            ]
+          },
+          {
+            "rep": 1,
+            "seed": 3140207,
+            "repair": false,
+            "digest": "21556da00028ed060cc9be12380064af74efbf0c238ef6937cf2f59a2e776cdb",
+            "seconds": 0.005507019999640761,
+            "success": true,
+            "status": "index1",
+            "calls": 201,
+            "requests": 202,
+            "models": [
+              [
+                "unverified_model",
+                0
+              ],
+              [
+                "residual_probe",
+                12
+              ]
+            ]
+          },
+          {
+            "rep": 1,
+            "seed": 3140209,
+            "repair": true,
+            "digest": "1c0f0a3060fc4e5a1145af17176e78f49c162ff558a3c260d5f67a67b239b342",
+            "seconds": 0.005705957002646755,
+            "success": true,
+            "status": "index1",
+            "calls": 196,
+            "requests": 197,
+            "models": [
+              [
+                "unverified_model",
+                0
+              ],
+              [
+                "directional_check",
+                6
+              ]
+            ]
+          },
+          {
+            "rep": 1,
+            "seed": 3140209,
+            "repair": false,
+            "digest": "daa7eebc39d59abf3163346d763ccbad18820152f2ef3db1cfd0bd5d1dfdb11a",
+            "seconds": 0.005588362000708003,
+            "success": true,
+            "status": "index1",
+            "calls": 201,
+            "requests": 202,
+            "models": [
+              [
+                "unverified_model",
+                0
+              ],
+              [
+                "residual_probe",
+                12
+              ]
+            ]
+          },
+          {
+            "rep": 1,
+            "seed": 3140211,
+            "repair": true,
+            "digest": "2e54edf01181a62bbbf8c8016a04e6141cf1e9ceac0cf71e07021f3d4bf4fd94",
+            "seconds": 0.00569282799915527,
+            "success": true,
+            "status": "index1",
+            "calls": 196,
+            "requests": 197,
+            "models": [
+              [
+                "unverified_model",
+                0
+              ],
+              [
+                "directional_check",
+                6
+              ]
+            ]
+          },
+          {
+            "rep": 1,
+            "seed": 3140211,
+            "repair": false,
+            "digest": "e76841ecb94faf924c49b85224397159bfbd225eb605c964b9b86793ff3e7e68",
+            "seconds": 0.005493709999427665,
+            "success": true,
+            "status": "index1",
+            "calls": 201,
+            "requests": 202,
+            "models": [
+              [
+                "unverified_model",
+                0
+              ],
+              [
+                "residual_probe",
+                12
+              ]
+            ]
+          },
+          {
+            "rep": 2,
+            "seed": 3140207,
+            "repair": false,
+            "digest": "21556da00028ed060cc9be12380064af74efbf0c238ef6937cf2f59a2e776cdb",
+            "seconds": 0.005496274003235158,
+            "success": true,
+            "status": "index1",
+            "calls": 201,
+            "requests": 202,
+            "models": [
+              [
+                "unverified_model",
+                0
+              ],
+              [
+                "residual_probe",
+                12
+              ]
+            ]
+          },
+          {
+            "rep": 2,
+            "seed": 3140207,
+            "repair": true,
+            "digest": "243af0fe6417d398f5f3d2cdbeee03a2e9d477f1fec1f14fe2dcfa14d66c4d72",
+            "seconds": 0.005590074000792811,
+            "success": true,
+            "status": "index1",
+            "calls": 196,
+            "requests": 197,
+            "models": [
+              [
+                "unverified_model",
+                0
+              ],
+              [
+                "directional_check",
+                6
+              ]
+            ]
+          },
+          {
+            "rep": 2,
+            "seed": 3140209,
+            "repair": false,
+            "digest": "daa7eebc39d59abf3163346d763ccbad18820152f2ef3db1cfd0bd5d1dfdb11a",
+            "seconds": 0.005483105000166688,
+            "success": true,
+            "status": "index1",
+            "calls": 201,
+            "requests": 202,
+            "models": [
+              [
+                "unverified_model",
+                0
+              ],
+              [
+                "residual_probe",
+                12
+              ]
+            ]
+          },
+          {
+            "rep": 2,
+            "seed": 3140209,
+            "repair": true,
+            "digest": "1c0f0a3060fc4e5a1145af17176e78f49c162ff558a3c260d5f67a67b239b342",
+            "seconds": 0.005600049000349827,
+            "success": true,
+            "status": "index1",
+            "calls": 196,
+            "requests": 197,
+            "models": [
+              [
+                "unverified_model",
+                0
+              ],
+              [
+                "directional_check",
+                6
+              ]
+            ]
+          },
+          {
+            "rep": 2,
+            "seed": 3140211,
+            "repair": false,
+            "digest": "e76841ecb94faf924c49b85224397159bfbd225eb605c964b9b86793ff3e7e68",
+            "seconds": 0.005503815002157353,
+            "success": true,
+            "status": "index1",
+            "calls": 201,
+            "requests": 202,
+            "models": [
+              [
+                "unverified_model",
+                0
+              ],
+              [
+                "residual_probe",
+                12
+              ]
+            ]
+          },
+          {
+            "rep": 2,
+            "seed": 3140211,
+            "repair": true,
+            "digest": "2e54edf01181a62bbbf8c8016a04e6141cf1e9ceac0cf71e07021f3d4bf4fd94",
+            "seconds": 0.005659728001774056,
+            "success": true,
+            "status": "index1",
+            "calls": 196,
+            "requests": 197,
+            "models": [
+              [
+                "unverified_model",
+                0
+              ],
+              [
+                "directional_check",
+                6
+              ]
+            ]
+          },
+          {
+            "rep": 3,
+            "seed": 3140207,
+            "repair": true,
+            "digest": "243af0fe6417d398f5f3d2cdbeee03a2e9d477f1fec1f14fe2dcfa14d66c4d72",
+            "seconds": 0.0056066690012812614,
+            "success": true,
+            "status": "index1",
+            "calls": 196,
+            "requests": 197,
+            "models": [
+              [
+                "unverified_model",
+                0
+              ],
+              [
+                "directional_check",
+                6
+              ]
+            ]
+          },
+          {
+            "rep": 3,
+            "seed": 3140207,
+            "repair": false,
+            "digest": "21556da00028ed060cc9be12380064af74efbf0c238ef6937cf2f59a2e776cdb",
+            "seconds": 0.005502403000718914,
+            "success": true,
+            "status": "index1",
+            "calls": 201,
+            "requests": 202,
+            "models": [
+              [
+                "unverified_model",
+                0
+              ],
+              [
+                "residual_probe",
+                12
+              ]
+            ]
+          },
+          {
+            "rep": 3,
+            "seed": 3140209,
+            "repair": true,
+            "digest": "1c0f0a3060fc4e5a1145af17176e78f49c162ff558a3c260d5f67a67b239b342",
+            "seconds": 0.005534040999918943,
+            "success": true,
+            "status": "index1",
+            "calls": 196,
+            "requests": 197,
+            "models": [
+              [
+                "unverified_model",
+                0
+              ],
+              [
+                "directional_check",
+                6
+              ]
+            ]
+          },
+          {
+            "rep": 3,
+            "seed": 3140209,
+            "repair": false,
+            "digest": "daa7eebc39d59abf3163346d763ccbad18820152f2ef3db1cfd0bd5d1dfdb11a",
+            "seconds": 0.005555723000725266,
+            "success": true,
+            "status": "index1",
+            "calls": 201,
+            "requests": 202,
+            "models": [
+              [
+                "unverified_model",
+                0
+              ],
+              [
+                "residual_probe",
+                12
+              ]
+            ]
+          },
+          {
+            "rep": 3,
+            "seed": 3140211,
+            "repair": true,
+            "digest": "2e54edf01181a62bbbf8c8016a04e6141cf1e9ceac0cf71e07021f3d4bf4fd94",
+            "seconds": 0.005485868998221122,
+            "success": true,
+            "status": "index1",
+            "calls": 196,
+            "requests": 197,
+            "models": [
+              [
+                "unverified_model",
+                0
+              ],
+              [
+                "directional_check",
+                6
+              ]
+            ]
+          },
+          {
+            "rep": 3,
+            "seed": 3140211,
+            "repair": false,
+            "digest": "e76841ecb94faf924c49b85224397159bfbd225eb605c964b9b86793ff3e7e68",
+            "seconds": 0.0053662600003008265,
+            "success": true,
+            "status": "index1",
+            "calls": 201,
+            "requests": 202,
+            "models": [
+              [
+                "unverified_model",
+                0
+              ],
+              [
+                "residual_probe",
+                12
+              ]
+            ]
+          }
+        ]
+      },
+      "limit": 0.2,
+      "units": "fra\u00e7\u00e3o de economia alvo",
+      "reference": "Q01 e abla\u00e7\u00e3o anal\u00edtica",
+      "evidence": "G5/ablation.json",
+      "reason": "Apenas trecho comum compar\u00e1vel em g\u00e1s. N\u00e3o h\u00e1 ganho universal medido."
+    },
+    {
+      "gate": "G5_total",
+      "status": "PASS",
+      "value": 3427,
+      "limit": 3500,
+      "units": "tentativas nativas E/g",
+      "reference": "teto Q02",
+      "evidence": "Q02_RESULTS.csv",
+      "reason": "Somar escopo job. Subtotais l\u00f3gicos e por ramo sobrepostos."
+    },
+    {
+      "gate": "G5_replay",
+      "status": "PASS",
+      "value": {
+        "G1/TShold": {
+          "new_native": 0,
+          "exact_lookups": 47,
+          "status": "index1",
+          "protocol": "fef095fd1d2fce727d1f7f50b036a5feac8cd9ec858fa4f1859263a3e72abfe8",
+          "matched": "certificate, accounting, status and every IRC path and endpoint where present"
+        },
+        "G1/TSminus": {
+          "new_native": 0,
+          "exact_lookups": 45,
+          "status": "index1",
+          "protocol": "fef095fd1d2fce727d1f7f50b036a5feac8cd9ec858fa4f1859263a3e72abfe8",
+          "matched": "certificate, accounting, status and every IRC path and endpoint where present"
+        },
+        "G1/TSmix": {
+          "new_native": 0,
+          "exact_lookups": 47,
+          "status": "index1",
+          "protocol": "fef095fd1d2fce727d1f7f50b036a5feac8cd9ec858fa4f1859263a3e72abfe8",
+          "matched": "certificate, accounting, status and every IRC path and endpoint where present"
+        },
+        "G1/TSplus": {
+          "new_native": 0,
+          "exact_lookups": 45,
+          "status": "index1",
+          "protocol": "fef095fd1d2fce727d1f7f50b036a5feac8cd9ec858fa4f1859263a3e72abfe8",
+          "matched": "certificate, accounting, status and every IRC path and endpoint where present"
+        },
+        "G1/TSstable": {
+          "new_native": 0,
+          "exact_lookups": 46,
+          "status": "index1",
+          "protocol": "fef095fd1d2fce727d1f7f50b036a5feac8cd9ec858fa4f1859263a3e72abfe8",
+          "matched": "certificate, accounting, status and every IRC path and endpoint where present"
+        },
+        "G1/rot": {
+          "new_native": 0,
+          "exact_lookups": 45,
+          "status": "index1",
+          "protocol": "fef095fd1d2fce727d1f7f50b036a5feac8cd9ec858fa4f1859263a3e72abfe8",
+          "matched": "certificate, accounting, status and every IRC path and endpoint where present"
+        },
+        "G2/chain": {
+          "new_native": 0,
+          "exact_lookups": 474,
+          "status": "empirical_irc_agreement",
+          "protocol": "b79f272abb562337dc4a7589e23ae45518caa3e155a8b7aebed75fb35c025919",
+          "matched": "certificate, accounting, status and every IRC path and endpoint where present"
+        },
+        "G2/direct": {
+          "new_native": 0,
+          "exact_lookups": 460,
+          "status": "empirical_irc_agreement",
+          "protocol": "b79f272abb562337dc4a7589e23ae45518caa3e155a8b7aebed75fb35c025919",
+          "matched": "certificate, accounting, status and every IRC path and endpoint where present"
+        },
+        "G3/chain": {
+          "new_native": 0,
+          "exact_lookups": 458,
+          "status": "empirical_irc_agreement",
+          "protocol": "fa3de5bea4d76cfe6869da4a4729aeba003c7e9e30e845744577cf542b1905ef",
+          "matched": "certificate, accounting, status and every IRC path and endpoint where present"
+        },
+        "G3/direct": {
+          "new_native": 0,
+          "exact_lookups": 445,
+          "status": "empirical_irc_agreement",
+          "protocol": "fa3de5bea4d76cfe6869da4a4729aeba003c7e9e30e845744577cf542b1905ef",
+          "matched": "certificate, accounting, status and every IRC path and endpoint where present"
+        },
+        "Q02c": {
+          "new_native": 0,
+          "exact_lookups": 141,
+          "status": "iteration_limit",
+          "protocol": "0ca6ff44d83b34c8d52be4fef7850ae772b8ecfa824553f019029be4cd6f1216",
+          "matched": "status, cost, final geometry"
+        },
+        "Q02d": {
+          "new_native": 0,
+          "exact_lookups": 180,
+          "status": "budget_exhausted",
+          "protocol": "0ca6ff44d83b34c8d52be4fef7850ae772b8ecfa824553f019029be4cd6f1216",
+          "matched": "status, cost, final geometry"
+        }
+      },
+      "limit": 12,
+      "units": "replays sem interpola\u00e7\u00e3o",
+      "reference": "tabelas E/g bin\u00e1rias preservadas",
+      "evidence": "G5/replay.json",
+      "reason": "Sem chamadas eletr\u00f4nicas novas."
+    },
+    {
+      "gate": "G5_SCF",
+      "status": "PASS",
+      "value": 2,
+      "limit": 2,
+      "units": "exit",
+      "reference": "recusa exigida",
+      "evidence": "G5/SCF",
+      "reason": "Sem promo\u00e7\u00e3o em falha."
+    },
+    {
+      "gate": "G5_budget",
+      "status": "PASS",
+      "value": 2,
+      "limit": 2,
+      "units": "exit",
+      "reference": "recusa exigida",
+      "evidence": "G5/budget",
+      "reason": "Sem promo\u00e7\u00e3o em falha."
+    },
+    {
+      "gate": "G5_lock",
+      "status": "PASS",
+      "value": 2,
+      "limit": 2,
+      "units": "exit",
+      "reference": "recusa exigida",
+      "evidence": "G5/lock",
+      "reason": "Sem promo\u00e7\u00e3o em falha."
+    }
+  ]
+}
