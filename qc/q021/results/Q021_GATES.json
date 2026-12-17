@@ -1,0 +1,129 @@
+{
+  "decision": "CONDITIONAL",
+  "default": "Q02",
+  "mechanism_promoted": false,
+  "gates": {
+    "G0": {
+      "status": "PASS",
+      "value": 492,
+      "limit": 1200,
+      "unit": "novas tentativas E/g",
+      "reference": "Q02 e HF_TS2 original",
+      "evidence": "G0/integrity.json",
+      "reason": "Integridade e or\u00e7amento verificados. Usada a geometria original exata da Q02."
+    },
+    "G1a": {
+      "status": "PASS",
+      "value": [
+        5.0824488897309675e-15,
+        2.662206464438514e-10
+      ],
+      "limit": [
+        1e-10,
+        1e-06
+      ],
+      "unit": "res\u00edduo KKT e erro relativo de J",
+      "reference": "SLSQP, math_checks e FD",
+      "evidence": "G1/algebra.json",
+      "reason": "TR, Wilson, Schur e controles de perfil verificados."
+    },
+    "G1b": {
+      "status": "PASS",
+      "value": {
+        "grid": [
+          134,
+          130,
+          150
+        ],
+        "reserved": {
+          "Q02": 2,
+          "A": 5,
+          "AB": 8,
+          "ABC": 8
+        }
+      },
+      "limit": "zero regress\u00f5es nos 164 controles, ganho nas 12 reservadas",
+      "unit": "\u00eaxitos",
+      "reference": "Q02 congelada",
+      "evidence": "G1/grid_benchmark.json, G1/ablation_3140299.json",
+      "reason": "Carteira preservada. AB melhora o conjunto sint\u00e9tico. ABC n\u00e3o amplia \u00eaxitos."
+    },
+    "G1c": {
+      "status": "PASS",
+      "value": 7,
+      "limit": 7,
+      "unit": "replays exatos",
+      "reference": "NH3 g\u00e1s e SC01",
+      "evidence": "G1/nh3.json",
+      "reason": "Sem nova avalia\u00e7\u00e3o eletr\u00f4nica. Controle do caminho preservado."
+    },
+    "G2/Cl": {
+      "status": "INCONCLUSIVE",
+      "value": 6.711008706595384e-05,
+      "limit": "indicador + arredondamento",
+      "unit": "Eh/(bohr\u00b2 u)",
+      "reference": "Cholesky 1e-8",
+      "evidence": "G2/Cl_depth3.json",
+      "reason": "Diverg\u00eancia energia/gradiente. Cota de 85 atingida."
+    },
+    "G2/ClT": {
+      "status": "PASS",
+      "value": {
+        "gR": 4.4294443199166945e-08,
+        "index": 1,
+        "matches": 4
+      },
+      "limit": {
+        "gR": 1e-05,
+        "index": 1,
+        "matches": 4
+      },
+      "unit": "Eh/bohr, \u00edndice e identidades",
+      "reference": "ClT 1e-10",
+      "evidence": "G2/Q021_SN2_FREQUENCY.json e G2/*/data.json",
+      "reason": "Sela local e modo de troca confirmados, custos l\u00f3gicos empatados."
+    },
+    "G3a": {
+      "status": "PASS",
+      "value": [
+        0.0,
+        0.0
+      ],
+      "limit": [
+        1e-07,
+        1e-06
+      ],
+      "unit": "Eh, Eh/bohr",
+      "reference": "Q02c",
+      "evidence": "G3/diagnosis.json e G3/probe/data.json",
+      "reason": "Centro reavaliado e pares reconstru\u00eddos, sem importar o certificado."
+    },
+    "G3b": {
+      "status": "INCONCLUSIVE",
+      "value": 7.636078217830529e-05,
+      "limit": 1e-05,
+      "unit": "Eh/bohr",
+      "reference": "HF_TS2",
+      "evidence": "G3/C/data.json, G3/refresh.json, G3/soft/data.json",
+      "reason": "Meta intermedi\u00e1ria atingida. Esta\u00e7\u00e3o n\u00e3o alcan\u00e7ada, segunda dire\u00e7\u00e3o negativa. Rein\u00edcio recusado."
+    },
+    "G4": {
+      "status": "INCONCLUSIVE",
+      "value": 0,
+      "limit": 1,
+      "unit": "conex\u00f5es verificadas",
+      "reference": "Q02 trap_exp, 4 extremos",
+      "evidence": "G4/Q021_IRC_AUDIT.json",
+      "reason": "Piloto parcial. Proje\u00e7\u00e3o ultrapassa a verba. Sem aprova\u00e7\u00e3o do mecanismo."
+    },
+    "G5": {
+      "status": "PASS",
+      "value": 0,
+      "limit": 0,
+      "unit": "arquivos cient\u00edficos congelados modificados",
+      "reference": "0b92bdb",
+      "evidence": "G5/engine.diff, G5/frozen.log e logs de testes",
+      "reason": "Sem substitui\u00e7\u00e3o do caminho padr\u00e3o. Hashes de distribui\u00e7\u00e3o no manifesto."
+    }
+  }
+}
