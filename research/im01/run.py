@@ -74,7 +74,11 @@ def main():
     folder=args.out;folder.mkdir(parents=True,exist_ok=False)
     f=folder/'effective.inp';f.write_text(text)
     d=native.driver.parse(f);native.Oracle.resolve_profile(d)
-    if d['dielectric'] is not None:parser.error('IM01 is gas-phase only')
+    if d['dielectric'] is not None:
+        if d['solvation'].get('model')!='ADTS-SOLV-Water-SC01':
+            parser.error('Water requires ADTS-SOLV(Water-GC2) with SC01')
+        from frame_sc01 import CubicFrame
+        save_json(folder/'water.json',dict(profile=d['solvation'],nodes=d['surface_n'],epsilon=d['dielectric']))
     if d['gtol']>1e-5 or d['ctol']!=1e-6 or d['hess_step']!=.003:parser.error('invalid Q01 tolerances')
     x=np.array(d['geometry']);els=d['elements'];m=np.array(d['masses'] or [native.driver.MASS[e] for e in els])
     seeds=[x]
@@ -83,6 +87,7 @@ def main():
     for i,file in enumerate(extra,1):
         sy,y=read_xyz(file)
         if list(sy)!=list(els):parser.error('different atom mapping in seed')
+        if d['dielectric'] is not None:CubicFrame.choose(els,y)
         seeds.append(y);(folder/f'seed_{i:02d}.xyz').write_bytes(Path(file).read_bytes())
     res=native.driver.JobResources(d['memory_mib'],folder,d['block'])
     plan=native.driver.resource_plan(native.driver.plan(d,res),d)

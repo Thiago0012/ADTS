@@ -35,8 +35,11 @@ def check(cache,c,idx,pid):
     assert norm(C.T@(M*C)-np.eye(n))<1e-8 and norm(H@U-U*w)<1e-8
     assert norm(H-H.T)<1e-10 and np.count_nonzero(w<0)==idx
     assert abs(norm(c['samples'][0]['g'])-c['gradient_norm'])<1.e-12
-    if idx:
+    if idx==1:
         assert norm(np.asarray(c['unstable_mode']).ravel()-C[:,0])<1.e-9
+    elif idx>1:
+        assert c['kind']=='higher_index' and c['unstable_mode'] is None
+        assert all(hi<0 for lo,hi in c['eigenvalue_intervals'][:idx])
     return n
 def coord(name,x):
     if name.startswith('NH3'):return height(x)

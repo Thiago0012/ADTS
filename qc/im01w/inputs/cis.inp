@@ -1,0 +1,26 @@
+! HF TightSCF STO-3G OptTS NumFreq IRC GridLebedev ADTS-SOLV(Water-GC2)
+%pal
+ nprocs 1
+end
+%maxcore 1500
+%resources
+ budget 1550
+ block 128
+end
+%scf
+ chol_tol 1e-10
+end
+%geom
+ MaxIter 60
+ NumHess true
+ trust_radius 0.2
+ ctol 1e-6
+ gtol 1e-5
+ hess_step 0.003
+end
+%irc
+ MaxIter 600
+ Direction both
+ InitHess calc
+end
+* xyzfile 0 1 cis.xyz

@@ -1,0 +1,58 @@
+{
+  "gas_status": "connected",
+  "water_status": "connected",
+  "gas": {
+    "case": "cis_gas",
+    "integrator": "bdf2",
+    "Eg": 1084,
+    "E_TS_Eh": -148.75043184687286,
+    "gR": 1.324010950706033e-06,
+    "imag_cm1": -685.0163535000697,
+    "modes": 6,
+    "modes_minus": 6,
+    "modes_plus": 6,
+    "coord_minus": -2.1813020924128432,
+    "coord_TS": 8.81728441142478e-06,
+    "coord_plus": 2.1813420386847557,
+    "dcoord_mode": 0.8150387678125168,
+    "barrier_minus": 9.139553316093476,
+    "barrier_plus": 9.139553324939582,
+    "max_path_error": 0.00040308462903570087,
+    "max_endpoint_error": 0.0001490287689835861,
+    "max_dE": 5.030642569181509e-11,
+    "hess_indicator": 8.830627665801707e-06
+  },
+  "water": {
+    "case": "cis_water",
+    "integrator": "bdf2",
+    "Eg": 721,
+    "E_TS_Eh": -148.76750118888788,
+    "gR": 1.9565569389598297e-07,
+    "imag_cm1": -589.7918075831933,
+    "modes": 6,
+    "modes_minus": 6,
+    "modes_plus": 6,
+    "coord_minus": -1.6940860400865903,
+    "coord_TS": 4.603953976891378e-07,
+    "coord_plus": 1.6940862768894005,
+    "dcoord_mode": 0.8192047152502968,
+    "barrier_minus": 5.484094210860939,
+    "barrier_plus": 5.484094211057124,
+    "max_path_error": 0.00047052570938989813,
+    "max_endpoint_error": 2.0458668975903386e-05,
+    "max_dE": 2.475530891388189e-11,
+    "hess_indicator": 9.087883728994991e-06
+  },
+  "water_minus_gas": {
+    "barrier_minus": -3.655459105232537,
+    "barrier_plus": -3.6554591138824586,
+    "E_TS_Eh": -0.017069342015020084,
+    "imag_cm1": 95.22454591687642
+  },
+  "gas_evd_minus_IM01": {
+    "barrier_minus": -7.133849067031406e-11,
+    "barrier_plus": 8.560748554486963e-09,
+    "E_TS_Eh": 0.0,
+    "imag_cm1": -5.568381311604753e-10
+  }
+}

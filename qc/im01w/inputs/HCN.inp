@@ -1,0 +1,23 @@
+! HF STO-3G OptTS Freq IRC AdaptiveSCF GridLebedev ADTS-SOLV(Water-GC2)
+%pal
+ nprocs 1
+end
+%maxcore 1500
+%resources
+ block 128
+ budget 1600
+end
+%scf
+ chol_tol 1e-10
+end
+%geom
+ trust_radius 0.2
+ hess_step 0.003
+ gtol 1e-5
+ geom_maxiter 60
+end
+* xyz 0 1
+C 0 0 0
+N 1.1699999999999999 0 0
+H 0.40999999999999998 1.1000000000000001 0
+*
