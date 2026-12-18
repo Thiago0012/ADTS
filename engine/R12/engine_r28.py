@@ -26,7 +26,7 @@ class DIIS:
   except np.linalg.LinAlgError:return f
   if np.max(abs(c))>100:return f
   return np.einsum('i,ijkm->jkm',c,np.array(self.fs))
-def scf(elements,x,charge=0,mult=1,name='sto-3g',method='hf',maxiter=160,grid=(45,14,28),details=False,screen=1e-10,eri='packed',chol_tol=1e-8,dielectric=None,surface_n=74,solvent_model="smooth",initial_density=None,omega=.3,ax=.25,unrestricted=False,ghost=None,res=None,solver='auto',radii=None,fast=False,surface_scheme='fibonacci',surface_width=.25,surface_gamma=0.,nonpolar=None,scf_mode="adaptive",grid_cache=True,orbital_seed=None,on_orbitals=None,stability_check=False, fixed_pivots=None, adjoint_mode="reverse", derivative_budget=0.,eri_backend="r30",scf_residual_tol=1e-8):
+def scf(elements,x,charge=0,mult=1,name='sto-3g',method='hf',maxiter=160,grid=(45,14,28),details=False,screen=1e-10,eri='packed',chol_tol=1e-8,dielectric=None,surface_n=74,solvent_model="smooth",initial_density=None,omega=.3,ax=.25,unrestricted=False,ghost=None,res=None,solver='auto',radii=None,fast=False,surface_scheme='fibonacci',surface_width=.25,surface_gamma=0.,nonpolar=None,scf_mode="adaptive",grid_cache=True,orbital_seed=None,on_orbitals=None,stability_check=False, fixed_pivots=None, adjoint_mode="reverse", derivative_budget=0.,eri_backend="r30",scf_residual_tol=1e-8,overlap_driver=None):
  if not 0.<scf_residual_tol<=1.e-8:raise ValueError("invalid SCF residual threshold")
  if scf_mode not in ("adaptive","legacy","secondorder"):raise ValueError("Invalid SCF mode")
  elements=tuple(elements);x=np.asarray(x,float).reshape(-1,3);b=basis(elements,name);ghost=np.zeros(len(elements),bool) if ghost is None else np.asarray(ghost,bool)
@@ -56,9 +56,16 @@ def scf(elements,x,charge=0,mult=1,name='sto-3g',method='hf',maxiter=160,grid=(4
   S,h,g,meta=decompose(x,z,b,res,chol_tol,fast,fixed_pivots,column_fn=eri_column,kernel_name="hermite_boys_scratch_r312")
  else:raise ValueError('Unknown internal ERI backend')
  En=float(np.sum(z[i]*z[j]/dd));gex=None
- s,U=eigh(S)
- if s[0]<1e-8:raise ValueError('Near-linear overlap dependency')
- X=(U/np.sqrt(s))@U.T
+ if overlap_driver is None:
+  s,U=eigh(S)
+  if s[0]<1e-8:raise ValueError('Near-linear overlap dependency')
+  X=(U/np.sqrt(s))@U.T
+ else:
+  from core_r315 import orthogonalize,audit
+  try:s,X,metric=orthogonalize(S,overlap_driver)
+  except BaseException:
+   g.close();raise
+  emit(res,'OVERLAP_METRIC',**metric)
  def diag(F,n):
   eps,C=eigh(X.T@F@X);C=X@C;return eps,C,C[:,:n]@C[:,:n].T
  ea,ca,pa=diag(h,na);eb,cb,pb=diag(h,nb);P=np.array([pa,pb]) if initial_density is None else np.array(initial_density, float);diis=DIIS();last=np.inf
@@ -141,6 +148,9 @@ def scf(elements,x,charge=0,mult=1,name='sto-3g',method='hf',maxiter=160,grid=(4
   out['scf_control']=dict(mode=scf_mode,guess=guess,projection_min=quality,transport_kind=transport_kind,transport_reason=transport_reason,cold_fallback=fallback,diis_resets=resets,energy_tol=1e-10,residual_tol=1e-8,orbital_gaps_Eh=[float(e[n]-e[n-1]) if 0<n<len(e) else None for e,n in zip((ea,eb),(na,nb))],aufbau_density_update_norm=update_error,delta_energy_Eh=float(E-last),timings=timings,grid_cache=xc.stats() if method!='hf' else None)
   if any(v is not None and v<.05 for v in out['scf_control']['orbital_gaps_Eh']):emit(res,'SCF_SMALL_GAP_WARNING',gap_Eh=out['scf_control']['orbital_gaps_Eh'],note='Convergence does not establish electronic stability; compare independent guesses')
   out['scf_control']['convergence_fock_calls']=timings['fock_calls']
+  if overlap_driver is not None:
+   out['scf_control'].update(residual_tol=scf_residual_tol,metric=metric,
+      electronic_audit=audit(S,X,P,F,(ca,cb),(ea,eb),(na,nb),err))
   if stability_check:
    # Restricted DFT: check the spin-polarized continuation at the same density.
    # Only use it for external stability if the energy and Fock agree at the reference.

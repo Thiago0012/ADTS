@@ -1,0 +1,21 @@
+# ADTS R31.5 — Adendo técnico CORE/SOLV
+
+Status: revisão matemática complementar; MASTER e REFERENCE continuam normativos. Não reiniciar a campanha nem alterar a main. Não reinstalar R31.3. Preservar SC01 e IM01-W como controles.
+
+## CORE
+- Concluir EVD isoladamente antes de introduzir outros aceleradores. Reproduzir falhas EVR e comparar EV, EVD, energia, gradiente, ocupações, resíduos e custo. Separar avaliações novas, reutilizadas, tentativas e falhas.
+- Ortogonalização canônica X=U_r diag(s_r^-1/2) somente sob protocolo explícito. Posto constante é necessário, não suficiente: monitorar separação espectral e projetores transportados entre bases compatíveis. Incluir derivadas da transformação se aplicável. Não truncar silenciosamente.
+- EDIIS/ADIIS, DIIS ortogonal e SOSCF são candidatos opcionais após regressão EVD; não assumir monotonicidade, limiares universais ou número fixo de ciclos. SOSCF: minimizar g_orb^T k + 1/2 k^T H_orb k sob região de confiança; diferenças de energia orbital são pré-condicionador, não Hessiana completa. Preservar raiz eletrônica e critérios TightSCF. SAD e estabilidade orbital como controles adicionais quando suportados. Não mudar RHF/UHF silenciosamente.
+- Não implementar RIJCOSX nesta campanha; preservar Cholesky existente. Cauchy-Schwarz limita integrais sem fator de densidade; triagem de Fock é etapa separada.
+
+## SOLV
+- SWIG complementa, não substitui, a generalização geométrica SC02. Auditar exposição e regularização já existentes no SC01 antes de duplicar componentes. Não atribuir falhas de referencial à tesselação sem evidência.
+- Para A=K_off+diag(d/F), D=diag(sqrt(F)), resolver B y=Dv, B=D K_off D+diag(d), q=-f D y. E=-f/2 (Dv)^T y. Equivalente para F>0; extensão finita em F=0 se B SPD. Testar SPD, limites, energia, gradiente e Hessiana. Não avaliar 1/F em zero. Para F=b² com b C² não negativo, D=diag(b) é suave; é variante do perfil, não SWIG idêntico. Derivar B_i=D_i K D+D K_i D+D K D_i+diag(d_i'), u_i=D_i v+D v_i; E_i=-f u_i^T y+f/2 y^T B_i y. Incluir resposta eletrônica no motor. Testar cruzamento de ocultação e simetrias.
+- PCG bloco-atômico SPD como piloto, comparar Cholesky reutilizado e PCG em múltiplos RHS. Não prometer 8–15 iterações. Contabilizar montagem, fatoração, precondicionador, SCF, gradiente, memória e tempo total. Não trocar protocolo silenciosamente.
+- r=A ztilde-v, eta=||r||/lambda_lower, com limite inferior positivo confiável. Erro do funcional variacional <= f||r||²/(2 lambda_lower); não vale automaticamente para energia simplificada em solução inexata. Erro de gradiente parcial <= f[(||v_i||+||A_i|| ||z||)eta+0.5||A_i||eta²], usar ||z||<=||ztilde||+eta. Não confundir com erro total de resposta eletrônica. Sem limite confiável, usar comparação independente e tolerâncias empíricas explicitamente rotuladas.
+- Preservar atlas covariante e tratamento do limite linear do MASTER. Testar HCN/HNC, AlOH/HAlO, H2O2 trans, silicatos e aluminatos; não forçar aprovação. Não relaxar invariância nem projetar torque para ocultar erro.
+- Gaussianas não eliminam necessariamente carga escapada. Verificar convenção de expoentes, pesos e fator dielétrico; não importar constantes sem fonte. IEF-PCM e ALPB não são simples fatores escalares equivalentes ao CPCM.
+- CDS e quasi-RRHO são pilotos posteriores à qualificação geométrica. Verificar estados padrão por fonte: +RT ln(24.465) somente na conversão apropriada a 298.15 K. Não aplicar automaticamente a FreeSolv/MNSOL. Registrar especiação, temperatura, incerteza e disponibilidade de dados; não inventar hidratação de silicatos. Separar erro eletrônico, polarização e termoquímica. Não ajustar em holdout.
+
+## Execução
+Enviar ao Relay resultados incrementais e gates, manter orçamento atual. Prioridade: concluir CORE EVD; depois SC02 geométrico; depois piloto PCG e CDS se orçamento permitir. EDIIS/ADIIS/SOSCF não bloqueiam aprovação restrita do EVD. Referências Gemini são sugestões, não autoridade normativa. Seus arquivos originais têm caracteres de controle que corrompem LaTeX; usar equações revisadas. Não iniciar R31.5.3. Este adendo não foi integrado nem testado molecularmente; requer validação. Bibliografia original não foi conferida nesta revisão.

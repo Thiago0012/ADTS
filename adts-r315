@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+set -eu
+base="$(cd "$(dirname "$0")" && pwd)"
+py="${ADTS_PYTHON:-$base/engine/.venv/bin/python}"
+if [[ ! -x "$py" ]]; then py=python3; fi
+exec "$py" "$base/research/im01/run315.py" "$@"

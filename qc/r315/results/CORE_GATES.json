@@ -1,0 +1,16 @@
+{
+ "CORE_PASS_SELECTED":"PASS",
+ "automatic_promotion":false,
+ "metric_and_rank_controls":"PASS",
+ "two_failed_points_EVD_EV":"PASS",
+ "two_failed_points_EVR":"FAIL",
+ "matrix_pairs_passed":63,
+ "integrated_connections_passed":6,
+ "integrated":{"attempts":4731,"new_completed":4731,"failed":0},
+ "replays":{"runs":2,"unique_source_records":450,"imported_each":450,"native_new":0,"first_display_fixed":true,"incompatible_rejected":true},
+ "standalone":{"attempted":214,"failed_EVR":4,"completed":210,"groups":{"matrix":63,"timing":13,"fixed":18,"FD":120}},
+ "SiH2O_connectivity":"INCONCLUSIVE",
+ "SiOH4_IRC":"OUT_OF_SCOPE",
+ "global_speedup":"INCONCLUSIVE",
+ "general_electronic_stability":"INCONCLUSIVE"
+}

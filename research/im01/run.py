@@ -54,7 +54,7 @@ def export(folder,els,r):
             lines.append(xyz_text(els,np.array(pt['cartesian_bohr']),f"{pt['arc']:.16g} bohr sqrt(u) {pt['E']:.17g} Eh"))
         (folder/f"irc_{branch['sign']:+}_{branch['level']}.xyz").write_text(''.join(lines))
 
-def main():
+def main(r315=False):
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('input',type=Path)
     parser.add_argument('--out',type=Path,required=True)
@@ -65,6 +65,8 @@ def main():
     parser.add_argument('--resume-from',type=Path,action='append',default=[])
     parser.add_argument('--replay-only',action='store_true')
     parser.add_argument('--plan',action='store_true')
+    if r315:
+        parser.add_argument('--overlap-driver',choices=('evd','ev','evr'),default='evd')
     args=parser.parse_args()
     text,task,ctrl,extra=translate(args.input,args.task)
     if args.from_ts and task not in ('connect','freq'):parser.error('restart requires connect or freq')
@@ -93,6 +95,8 @@ def main():
     plan=native.driver.resource_plan(native.driver.plan(d,res),d)
     if not plan['plan_passed']:raise MemoryError('resource plan refused')
     cfg={k:d[k] for k in KEYS}
+    if r315:
+        ctrl['overlap_driver']=cfg['overlap_driver']=args.overlap_driver
     if 'scf_residual_tol' in ctrl:
         cfg['scf_residual_tol']=ctrl['scf_residual_tol']
     cfg.update(name=d['basis'],grid=tuple(d['grid']),res=res,initial_geometry=x.copy())
@@ -131,7 +135,8 @@ def main():
         for i in range(len(seeds) if extra else 0):
             sub=folder/f'seed_{i:02d}'
             export(sub,els,json.loads((sub/'result.json').read_text()))
-        print(r['status'],s.calls,'E/g')
+        if r315:print(r['status'],r['accounting']['native_new_evaluations'],'new E/g,',len(oracle.imported),'imported')
+        else:print(r['status'],s.calls,'E/g')
         if 'network' in r:
             net=r['network']
             print(len(net['saddles']),'saddles,',len(net['edges']),'verified connections')
