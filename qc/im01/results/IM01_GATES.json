@@ -1,0 +1,97 @@
+{
+  "NH3": {
+    "passed": true,
+    "distance": 8.411617416306926e-16,
+    "dE": 0.0,
+    "mode_overlap": 1.0000000000000009,
+    "inversion": 0.6341593986817691,
+    "max_dcm": 0.0,
+    "height": 8.337404132015234e-07,
+    "ends": [
+      1.6615410565016758e-15,
+      2.219205852903836e-15,
+      6.467344299318946e-16,
+      1.0337908883218253e-15
+    ],
+    "paths": [
+      6.2033992740608e-16,
+      6.203399273951824e-16,
+      6.203538540763163e-16,
+      6.203538547755676e-16
+    ]
+  },
+  "H2O2": [
+    {
+      "seed": 0,
+      "Eg": 1232,
+      "status": "connected",
+      "local": true,
+      "connected": true,
+      "saddle": 0
+    },
+    {
+      "seed": 1,
+      "Eg": 1063,
+      "status": "connected",
+      "local": true,
+      "connected": true,
+      "saddle": 1
+    }
+  ],
+  "connections": [
+    {
+      "saddle_id": 0,
+      "ends": [
+        0,
+        1
+      ],
+      "seed": 0
+    },
+    {
+      "saddle_id": 1,
+      "ends": [
+        0,
+        1
+      ],
+      "seed": 1
+    }
+  ],
+  "replay_Eg": 0,
+  "decision": "PASS_SELECTED",
+  "general_standard": false,
+  "SiOAl_connectivity": false,
+  "SiOSi_connectivity": false,
+  "SiH2O_bdf": {
+    "decision": "transverse_review",
+    "alerts": 6
+  },
+  "SiH2O_resume": {
+    "decision": "transverse_review",
+    "alerts": 6
+  },
+  "SiOH4": {
+    "connected": false,
+    "position": "index1",
+    "pilot": {
+      "status": "pilot_only",
+      "accepted_steps": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "scaled": {
+      "status": "pilot_only",
+      "accepted_steps": [
+        1,
+        0,
+        1,
+        0
+      ]
+    }
+  },
+  "AlOH_bdf": "connected",
+  "HCN_bdf": "connected",
+  "HCN_release": "connected"
+}

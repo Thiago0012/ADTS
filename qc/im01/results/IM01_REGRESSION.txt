@@ -1,0 +1,65 @@
+=== reg_Q01.log
+.....
+----------------------------------------------------------------------
+Ran 5 tests in 0.011s
+
+OK
+=== reg_Q02.log
+.....
+----------------------------------------------------------------------
+Ran 5 tests in 0.009s
+
+OK
+=== reg_input.log
+.....
+----------------------------------------------------------------------
+Ran 5 tests in 0.012s
+
+OK
+=== reg_integration.log
+network network_with_edges 2 2 2 4722 [('empirical_irc_agreement', 0), ('empirical_irc_agreement', 1), ('duplicate_saddle', 1), ('duplicate_saddle', 1), ('duplicate_saddle', 0), ('duplicate_saddle', 0), ('duplicate_saddle', 0), ('duplicate_saddle', 0), ('duplicate_saddle', 0), ('duplicate_saddle', 1)]
+PASS 19 integration groups
+=== reg_monitor.log
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+OK
+=== reg_native.log
+engine/R12/engine_r28.py: OK
+=== reg_paths.log
+0.5 0 stationary_zone 135 66 0.0008160966859013715 [0.99999945 0.29998581]
+0.5 1 stationary_zone 184 92 0.00032438766214382906 [0.99999955 0.29998843]
+10.0 0 stationary_zone 67 32 0.0007950602233621442 [0.9999989  0.29999874]
+10.0 1 stationary_zone 76 39 0.00031158208748821353 [0.99999944 0.29999936]
+1000.0 0 stationary_zone 114 28 0.00046789278255790815 [0.99999883 0.29999929]
+1000.0 1 stationary_zone 98 31 0.00026406212572671123 [0.9999986  0.29999915]
+=== reg_qc.log
+...............
+----------------------------------------------------------------------
+Ran 15 tests in 0.024s
+
+OK
+=== reg_recovery.log
+....
+----------------------------------------------------------------------
+Ran 4 tests in 0.017s
+
+OK
+=== reg_scf.log
+..
+----------------------------------------------------------------------
+Ran 2 tests in 0.000s
+
+OK
+=== reg_stiff.log
+..
+----------------------------------------------------------------------
+Ran 2 tests in 0.007s
+
+OK
+complete_seeds 2295 E/g
+2 saddles, 2 verified connections
+PASS . identical scientific results, 0 new E/g
+PASS seed_00 identical scientific results, 0 new E/g
+PASS seed_01 identical scientific results, 0 new E/g

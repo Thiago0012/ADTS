@@ -26,7 +26,8 @@ class DIIS:
   except np.linalg.LinAlgError:return f
   if np.max(abs(c))>100:return f
   return np.einsum('i,ijkm->jkm',c,np.array(self.fs))
-def scf(elements,x,charge=0,mult=1,name='sto-3g',method='hf',maxiter=160,grid=(45,14,28),details=False,screen=1e-10,eri='packed',chol_tol=1e-8,dielectric=None,surface_n=74,solvent_model="smooth",initial_density=None,omega=.3,ax=.25,unrestricted=False,ghost=None,res=None,solver='auto',radii=None,fast=False,surface_scheme='fibonacci',surface_width=.25,surface_gamma=0.,nonpolar=None,scf_mode="adaptive",grid_cache=True,orbital_seed=None,on_orbitals=None,stability_check=False, fixed_pivots=None, adjoint_mode="reverse", derivative_budget=0.,eri_backend="r30"):
+def scf(elements,x,charge=0,mult=1,name='sto-3g',method='hf',maxiter=160,grid=(45,14,28),details=False,screen=1e-10,eri='packed',chol_tol=1e-8,dielectric=None,surface_n=74,solvent_model="smooth",initial_density=None,omega=.3,ax=.25,unrestricted=False,ghost=None,res=None,solver='auto',radii=None,fast=False,surface_scheme='fibonacci',surface_width=.25,surface_gamma=0.,nonpolar=None,scf_mode="adaptive",grid_cache=True,orbital_seed=None,on_orbitals=None,stability_check=False, fixed_pivots=None, adjoint_mode="reverse", derivative_budget=0.,eri_backend="r30",scf_residual_tol=1e-8):
+ if not 0.<scf_residual_tol<=1.e-8:raise ValueError("invalid SCF residual threshold")
  if scf_mode not in ("adaptive","legacy","secondorder"):raise ValueError("Invalid SCF mode")
  elements=tuple(elements);x=np.asarray(x,float).reshape(-1,3);b=basis(elements,name);ghost=np.zeros(len(elements),bool) if ghost is None else np.asarray(ghost,bool)
  if ghost.shape!=(len(elements),) or np.all(ghost):raise ValueError('Invalid ghost center mask')
@@ -105,7 +106,7 @@ def scf(elements,x,charge=0,mult=1,name='sto-3g',method='hf',maxiter=160,grid=(4
    F,E,nint=fock(P);err=np.array([X.T@(f@p@S-S@p@f)@X for f,p in zip(F,P)]);r=np.linalg.norm(err)
    if not np.isfinite(E) or not np.isfinite(r):raise RuntimeError('Nonfinite SCF result')
    emit(res,"SCF_ITERATION",iteration=it,E_Eh=E,residual=float(r),delta_E_Eh=float(E-last) if np.isfinite(last) else None)
-   if abs(E-last)<1e-10 and r<1e-8:break
+   if abs(E-last)<1e-10 and r<scf_residual_tol:break
    history.append(float(r))
    # Start on the idempotent occupied subspace, not a damped fractional density.
    stalled=phase_it>=12 and len(history)>=8 and r>1e-6 and min(history[-4:])>.8*min(history[-8:-4])

@@ -1,0 +1,13 @@
+.F...
+======================================================================
+FAIL: test_native (__main__.TestInput.test_native)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/ADTS-IM01/qc/im01/test_input.py", line 38, in test_native
+    self.assertEqual(len(d['geometry']),4)
+AssertionError: 3 != 4
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.010s
+
+FAILED (failures=1)

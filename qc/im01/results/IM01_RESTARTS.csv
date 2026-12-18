@@ -1,0 +1,9 @@
+archive,job,confirmed,prior_new,verified
+interrupted/SiOSi,bridge/SiOSi,6,6,True
+interrupted/SiOH4_profile,bridge/SiOH4_profile,66,65,True
+interrupted/AlOH_bdf,transfer/AlOH_bdf,526,477,True
+restart2/SiOAl_anion,bridge/SiOAl_anion,3,3,True
+restart2/SiH2O_bdf,transfer/SiH2O_bdf,557,336,True
+restart2/SiOH4_center,bridge/SiOH4_center,100,11,True
+one_shot,one_shot_resumed,53,,True
+one_shot_resumed,one_shot_final,1792,,True
