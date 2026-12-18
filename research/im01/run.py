@@ -11,7 +11,7 @@ from input_r27 import read_xyz,write_xyz
 import numpy as np
 KEYS='charge mult method ax omega unrestricted dielectric surface_n surface_scheme surface_width surface_gamma nonpolar radii chol_tol solver maxiter scf_mode grid_cache stability_check adjoint_mode derivative_budget fixed_pivots dispersion dispersion_s6 dispersion_atm'.split()
 
-class ResumeOracle(native.Oracle):
+class ResumeMixin:
     """Import only exact, complete native E/g records. No foreign certificates."""
     def sources(self,folders,replay):
         self.folders=folders;self.replay=replay;self.imported={}
@@ -38,6 +38,9 @@ class ResumeOracle(native.Oracle):
             else:
                 if self.replay:raise RuntimeError('no exact checkpoint for '+k)
         return super().eg(x)
+
+class ResumeOracle(ResumeMixin,native.Oracle):
+    pass
 
 def export(folder,els,r):
     from input_r27 import xyz_text
@@ -66,18 +69,29 @@ def main(r315=False):
     parser.add_argument('--replay-only',action='store_true')
     parser.add_argument('--plan',action='store_true')
     if r315:
+        parser.add_argument('--sc02',action='store_true',help='experimental Water SC02-G, dense HF/STO-3G TightSCF only')
         parser.add_argument('--overlap-driver',choices=('evd','ev','evr'),default='evd')
     args=parser.parse_args()
-    text,task,ctrl,extra=translate(args.input,args.task)
+    sc02=r315 and args.sc02
+    text,task,ctrl,extra=translate(args.input,args.task,r315=r315)
+    sc02=sc02 or ctrl.get('solvent')=='SC02-G'
     if args.from_ts and task not in ('connect','freq'):parser.error('restart requires connect or freq')
     ab='calc_hess' in ctrl or 'recalc_hess' in ctrl
     if ab and args.optimizer=='Q02':parser.error('explicit model Hessian requires AB')
     args.optimizer=args.optimizer or ('AB' if ab else 'Q02')
     folder=args.out;folder.mkdir(parents=True,exist_ok=False)
     f=folder/'effective.inp';f.write_text(text)
-    d=native.driver.parse(f);native.Oracle.resolve_profile(d)
+    d=native.driver.parse(f)
+    selected=ResumeOracle
+    if sc02:
+        from sc02_profile import AtlasOracle,profile,estimate
+        profile(d,ctrl,args.overlap_driver)
+        class ResumableAtlas(ResumeMixin,AtlasOracle):
+            pass
+        selected=ResumableAtlas
+    else:native.Oracle.resolve_profile(d)
     if d['dielectric'] is not None:
-        if d['solvation'].get('model')!='ADTS-SOLV-Water-SC01':
+        if not sc02 and d['solvation'].get('model')!='ADTS-SOLV-Water-SC01':
             parser.error('Water requires ADTS-SOLV(Water-GC2) with SC01')
         from frame_sc01 import CubicFrame
         save_json(folder/'water.json',dict(profile=d['solvation'],nodes=d['surface_n'],epsilon=d['dielectric']))
@@ -89,11 +103,14 @@ def main(r315=False):
     for i,file in enumerate(extra,1):
         sy,y=read_xyz(file)
         if list(sy)!=list(els):parser.error('different atom mapping in seed')
-        if d['dielectric'] is not None:CubicFrame.choose(els,y)
+        if d['dielectric'] is not None and not sc02:CubicFrame.choose(els,y)
         seeds.append(y);(folder/f'seed_{i:02d}.xyz').write_bytes(Path(file).read_bytes())
     res=native.driver.JobResources(d['memory_mib'],folder,d['block'])
     plan=native.driver.resource_plan(native.driver.plan(d,res),d)
     if not plan['plan_passed']:raise MemoryError('resource plan refused')
+    if sc02:
+        plan['sc02']=estimate(d,res,seeds)
+        d.update(surface_scheme='sc02',solver='dense')
     cfg={k:d[k] for k in KEYS}
     if r315:
         ctrl['overlap_driver']=cfg['overlap_driver']=args.overlap_driver
@@ -115,7 +132,7 @@ def main(r315=False):
     native.driver.set_num_threads(d['threads'])
     start=time.monotonic();r=dict(status='technical_failure',connected=False,local=False)
     try:
-        oracle=ResumeOracle(els,cfg,folder,d['budget'],rep)
+        oracle=selected(els,cfg,folder,d['budget'],rep)
         oracle.sources(args.resume_from,args.replay_only)
         s=Session(oracle,m,pol,d['budget'])
         (folder/'input.inp').write_bytes(args.input.read_bytes())
@@ -127,7 +144,10 @@ def main(r315=False):
             (folder/'restart.json').write_bytes(data)
         with native.driver.threadpool_limits(limits=d['threads']):
             interval=ctrl.get('recalc_hess')
-            if extra:r=multi(s,seeds,task,args.optimizer,args.integrator,folder,interval)
+            if task=='engrad':
+                e,g=s.eg(x)
+                r.update(status='gradient',x=x,E=e,g=g,protocol=s.pid,accounting=s.accounting())
+            elif extra:r=multi(s,seeds,task,args.optimizer,args.integrator,folder,interval)
             else:r=workflow(s,x,task,args.optimizer,args.integrator,folder/'ts.json',interval)
         if args.resume_from:
             save_json(folder/'reused.json',dict(sources=[str(p) for p in args.resume_from],keys=oracle.imported))
@@ -140,7 +160,7 @@ def main(r315=False):
         if 'network' in r:
             net=r['network']
             print(len(net['saddles']),'saddles,',len(net['edges']),'verified connections')
-        return 0 if (r['connected'] or (task=='optts' and r['local']) or
+        return 0 if (r['status']=='gradient' or r['connected'] or (task=='optts' and r['local']) or
                     (task=='freq' and r['status'] in ('minimum','index1','higher_index'))) else 2
     except Exception:
         r['error']=traceback.format_exc()

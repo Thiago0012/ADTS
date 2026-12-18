@@ -91,7 +91,9 @@ def gradient(els,x,charge=0,mult=1,name='sto-3g',method='pbe0',on_scf=None,**kw)
             if abs(exc-d['xc'].last)>1e-8:raise RuntimeError('Blocked XC mismatch')
             Gxc=g;emit(res,'GRADIENT_XC_COMPLETE')
         if d['field'] is not None:
-            from solvent_r16 import explicit_gradient
+            if kw.get('surface_scheme')=='sc02':
+                from solv_sc02 import explicit_gradient
+            else:from solvent_r16 import explicit_gradient
             emit(res,'GRADIENT_SOLVENT_BEGIN')
             gs,components=explicit_gradient(els,x,b,z,d['field'],d['P'].sum(0),kw.get('surface_n',74),return_components=True)
             Gsol=gs;out['solvent_gradient_components']={key:val.tolist() for key,val in components.items()}

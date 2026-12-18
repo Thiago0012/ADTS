@@ -2,7 +2,7 @@
 from pathlib import Path
 import shlex
 TASKS={'full':'OPTTS-CONNECT','optts':'OPTTS','freq':'FREQ','connect':'CONNECT'}
-def translate(path,override=None):
+def translate(path,override=None,*,r315=False):
     path=Path(path).resolve()
     lines=[];block=None;flags=[];seen=set();cfg={};many=[]
     for line in path.read_text().splitlines():
@@ -14,7 +14,13 @@ def translate(path,override=None):
             rest=[]
             for token in a[1:]:
                 t=token.lower()
-                if t in ('optts','freq','numfreq','irc','connect','optts-connect'):
+                if r315 and t=='adts-solv(water-sc02)':
+                    if sum(v.lower().startswith('adts-solv(') for v in a)!=1:
+                        raise ValueError('SC02 cannot be combined with a second solvent')
+                    cfg['solvent']='SC02-G'
+                    rest.append('ADTS-SOLV(Water-GC2)')
+                elif r315 and t=='engrad':flags.append(t)
+                elif t in ('optts','freq','numfreq','irc','connect','optts-connect'):
                     flags.append({'numfreq':'freq','connect':'irc'}.get(t,t))
                 elif t=='tightscf':
                     if 'scf_residual_tol' in cfg:raise ValueError('duplicate TightSCF')
@@ -25,10 +31,13 @@ def translate(path,override=None):
                 raise ValueError('use OptTS [Freq] [IRC], Freq or IRC')
             task=('full' if 'optts-connect' in flags or {'optts','irc'}<=set(flags) else
                   'optts' if 'optts' in flags else 'connect' if 'irc' in flags else 'freq')
+            if 'engrad' in flags:
+                if flags!=['engrad']:raise ValueError('ENGRAD is a standalone task')
+                task='engrad'
             if override and override!=task:
                 if flags!=['optts-connect']:raise ValueError('conflicting task override')
                 task=override
-            lines.append(shlex.join(['!',*rest[:2],TASKS[task],*rest[2:]]).replace("'!'","!",1))
+            lines.append(shlex.join(['!',*rest[:2],('ENGRAD' if task=='engrad' else TASKS[task]),*rest[2:]]).replace("'!'","!",1))
             continue
         if k.startswith('%') and k!='%maxcore':
             if block or len(a)!=1 or k in seen:raise ValueError('invalid or duplicate block '+k)

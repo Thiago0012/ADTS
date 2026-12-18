@@ -30,6 +30,10 @@ def scf(elements,x,charge=0,mult=1,name='sto-3g',method='hf',maxiter=160,grid=(4
  if not 0.<scf_residual_tol<=1.e-8:raise ValueError("invalid SCF residual threshold")
  if scf_mode not in ("adaptive","legacy","secondorder"):raise ValueError("Invalid SCF mode")
  elements=tuple(elements);x=np.asarray(x,float).reshape(-1,3);b=basis(elements,name);ghost=np.zeros(len(elements),bool) if ghost is None else np.asarray(ghost,bool)
+ if surface_scheme=='sc02':
+  if (method!='hf' or name!='sto-3g' or mult!=1 or unrestricted or dielectric!=78.4
+      or overlap_driver!='evd' or surface_n not in (110,194,350,590,974) or orbital_seed is not None):
+   raise ValueError('SC02-G experimental HF/STO-3G singlet Water EVD, explicit supported grid, cold only')
  if ghost.shape!=(len(elements),) or np.all(ghost):raise ValueError('Invalid ghost center mask')
  if dielectric is not None and np.max(np.sum(b[1],axis=1))>2:raise ValueError('Continuum for f/g shells not yet validated')
  if dielectric is not None and np.any(ghost):raise ValueError('Ghost continuum unsupported')
@@ -49,6 +53,9 @@ def scf(elements,x,charge=0,mult=1,name='sto-3g',method='hf',maxiter=160,grid=(4
  if len(x)!=len(elements) or not np.isfinite(x).all():raise ValueError('Invalid geometry')
  z=np.array([Z[e] for e in elements],float);z[ghost]=0.;i,j=np.triu_indices(len(x),1);dd=np.linalg.norm(x[i]-x[j],axis=1)
  if np.any(dd<.35):raise ValueError('Nuclear collision')
+ if surface_scheme=='sc02':
+  from solv_sc02 import plan
+  plan(elements,x,b,surface_n,res)
  if eri_backend=="r30":
   S,h,g,meta=decompose(x,z,b,res,chol_tol,fast,fixed_pivots)
  elif eri_backend=="r312":
@@ -88,7 +95,12 @@ def scf(elements,x,charge=0,mult=1,name='sto-3g',method='hf',maxiter=160,grid=(4
   res.disk(meta['factor_bytes']+(8*len(elements)*surface_n*meta['npair'] if dielectric is not None else 0))
  if dielectric is not None:
   if solvent_model!='smooth':raise ValueError('R7 smooth continuum only')
-  field=BlockField(elements,x,b,z,dielectric,surface_n,res,solver,radii,surface_scheme,surface_width,surface_gamma,nonpolar)
+  constructor=BlockField
+  if surface_scheme=='sc02':
+   from solv_sc02 import Field as constructor
+  try:field=constructor(elements,x,b,z,dielectric,surface_n,res,solver,radii,surface_scheme,surface_width,surface_gamma,nonpolar)
+  except BaseException:
+   g.close();raise
  timings=dict(jk_s=0.,xc_s=0.,solvent_s=0.,fock_calls=0)
  terms=None
  def fock(P,stability_spin=False):
