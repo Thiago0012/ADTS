@@ -1,0 +1,2067 @@
+{
+  "cache_flags": {
+    "engine/ADTS_Motor_Integrado_v0.18/ADTS_Motor_Independente_v0.17/gaussian.py": [
+      "herm",
+      "overlap",
+      "kinetic",
+      "boysvec",
+      "coeffs"
+    ],
+    "engine/ADTS_Motor_Integrado_v0.18/ADTS_Motor_Independente_v0.17/gaussian_r5.py": [
+      "herm",
+      "overlap",
+      "kinetic",
+      "boysvec",
+      "coeffs"
+    ],
+    "engine/R12/eri_kernel_r19.py": [
+      "prepare_pairs"
+    ],
+    "engine/R12/eri_kernel_r312.py": [
+      "boys_into",
+      "boysvec"
+    ],
+    "engine/R12/grid_kernel_r17.py": [
+      "prepare_points",
+      "prepare_ao_hessian"
+    ]
+  },
+  "changes": {
+    "engine/ADTS_Motor_Integrado_v0.18/ADTS_Motor_Independente_v0.17/gaussian.py": "549d259b111dc6e7fad75b1828112d1e655cbebb9399954cbe4009d18872b2f1",
+    "engine/ADTS_Motor_Integrado_v0.18/ADTS_Motor_Independente_v0.17/gaussian_r5.py": "50acdf1f3ed45ecf4b34086b58d0ab31fa705c362431c4a141a36977dc4952f0",
+    "engine/R12/eri_kernel_r19.py": "7f39d568f24e5fc018010be539c2d0b038b2e59cb7a2a4e9488e6d3c7bcbfeaa",
+    "engine/R12/eri_kernel_r312.py": "08f993d96908f45d514388eed890c7fa3e9691d02683aabcbd9e5492510f42db",
+    "engine/R12/grid_kernel_r17.py": "cc8ff1ec9d9f3c352237ea172fe52a843c1dd61eaeb4fe9fae734f9bf2063d0f",
+    "research/im01/run.py": "96cf7561f7adf233ed670a51294f59c5345aed9c511d2e7a5a3e3c2398e779e6"
+  },
+  "duplicates": [
+    [
+      "benchmarks/R22_MATH/reimport_mathtest.log",
+      "qc/evidence/mathtest.log"
+    ],
+    [
+      "benchmarks/R22_MATH/reimport_networktest.log",
+      "qc/evidence/networktest.log"
+    ],
+    [
+      "benchmarks/R29_AUDIT/d3_plan.exit",
+      "benchmarks/R29_AUDIT/water_rotation.exit"
+    ],
+    [
+      "benchmarks/R29_AUDIT/lc_anchor.exit",
+      "benchmarks/R29_AUDIT/mathtest.exit",
+      "benchmarks/R29_AUDIT/networktest.exit",
+      "benchmarks/R29_AUDIT/oh_warm.exit",
+      "benchmarks/R29_AUDIT/qualify_h2.exit",
+      "benchmarks/R29_AUDIT/water_974.exit"
+    ],
+    [
+      "benchmarks/R30_RC1/contract.json",
+      "qc/evidence/contracttest.log"
+    ],
+    [
+      "benchmarks/R30_RC1/h2_frequency.json",
+      "qc/references/r30_h2_frequency.json"
+    ],
+    [
+      "benchmarks/R30_RC1/h2_reference.json",
+      "qc/references/r30_h2_reference.json"
+    ],
+    [
+      "benchmarks/R30_RC1/native_suite.json",
+      "qc/references/r30_native_suite.json"
+    ],
+    [
+      "benchmarks/input_templates/Rota_C_R18_Product_ENGRAD.inp",
+      "benchmarks/input_templates/Rota_C_R19_ENGRAD.inp",
+      "benchmarks/input_templates/Rota_C_R20_ENGRAD.inp"
+    ],
+    [
+      "distribution/standalone_reference/docs/VALIDACAO_CIENTIFICA_R14.md",
+      "docs/ADTS_RELATORIO_R14_v0.26.md",
+      "scientific_archive/reports/RELATORIO_R14.md"
+    ],
+    [
+      "docs/ADTS_Instrucoes_v0.26.md",
+      "scientific_archive/reports/LEIA_R14.md"
+    ],
+    [
+      "docs/ADTS_RELATORIO_R13_v0.25.md",
+      "scientific_archive/reports/RELATORIO_R13.md"
+    ],
+    [
+      "docs/R15_SOLV.md",
+      "engine/ADTS_SOLV_R15.md"
+    ],
+    [
+      "docs/R16_SOLV.md",
+      "engine/ADTS_SOLV_R16.md"
+    ],
+    [
+      "docs/R17_SCF.md",
+      "engine/ADTS_SCF_R17.md"
+    ],
+    [
+      "docs/R18_SCF.md",
+      "engine/ADTS_SCF_R18.md"
+    ],
+    [
+      "docs/R19_ERI.md",
+      "engine/ADTS_ERI_R19.md"
+    ],
+    [
+      "docs/R20_ERI.md",
+      "engine/ADTS_ERI_R20.md"
+    ],
+    [
+      "docs/R21_MATH.md",
+      "engine/ADTS_MATH_R21.md"
+    ],
+    [
+      "docs/R22_MATH.md",
+      "engine/ADTS_MATH_R22.md"
+    ],
+    [
+      "docs/R27_1_STANDARD.md",
+      "engine/LEIA_R27_STANDARD.md"
+    ],
+    [
+      "docs/manual/chapters/02-solvation.tex",
+      "docs/manual/r22/chapters/02-solvation.tex",
+      "docs/manual/r29/chapters/02-solvation.tex"
+    ],
+    [
+      "docs/manual/chapters/03-scf.tex",
+      "docs/manual/r22/chapters/03-scf.tex",
+      "docs/manual/r29/chapters/03-scf.tex"
+    ],
+    [
+      "docs/manual/chapters/04-grid.tex",
+      "docs/manual/r22/chapters/04-grid.tex",
+      "docs/manual/r29/chapters/04-grid.tex"
+    ],
+    [
+      "docs/manual/chapters/05-integrals.tex",
+      "docs/manual/r22/chapters/05-integrals.tex",
+      "docs/manual/r29/chapters/05-integrals.tex"
+    ],
+    [
+      "docs/manual/chapters/06-gradients.tex",
+      "docs/manual/r22/chapters/06-gradients.tex",
+      "docs/manual/r29/chapters/06-gradients.tex"
+    ],
+    [
+      "docs/manual/chapters/07-usage.tex",
+      "docs/manual/r22/chapters/07-usage.tex",
+      "docs/manual/r29/chapters/07-usage.tex"
+    ],
+    [
+      "docs/manual/figures/cavity.tex",
+      "docs/manual/r22/figures/cavity.tex",
+      "docs/manual/r29/figures/cavity.tex"
+    ],
+    [
+      "docs/manual/r22/README.md",
+      "docs/manual/r29/README.md"
+    ],
+    [
+      "docs/manual/r22/chapters/01-architecture.tex",
+      "docs/manual/r29/chapters/01-architecture.tex"
+    ],
+    [
+      "docs/manual/r22/chapters/08-validation.tex",
+      "docs/manual/r29/chapters/08-validation.tex"
+    ],
+    [
+      "docs/manual/r22/chapters/09-roadmap.tex",
+      "docs/manual/r29/chapters/09-roadmap.tex"
+    ],
+    [
+      "docs/manual/r22/chapters/10-molecular-math.tex",
+      "docs/manual/r29/chapters/10-molecular-math.tex"
+    ],
+    [
+      "docs/manual/r22/chapters/references.tex",
+      "docs/manual/r29/chapters/references.tex"
+    ],
+    [
+      "engine/R12/range_kernel_r25.py",
+      "research/stage5/range_eri_r25.py"
+    ],
+    [
+      "engine/R7_base/grid_r7.py",
+      "engine/R9/grid_r9.py"
+    ],
+    [
+      "engine/R7_base/solvent_r7.py",
+      "engine/R9/solvent_r9.py"
+    ],
+    [
+      "engine/R9/experimental/fast_sp_final_unreleased.py",
+      "engine/R9/experimental/fast_sp_r9.py"
+    ],
+    [
+      "engine/adts-r27-standard",
+      "engine/adts-r27.1"
+    ],
+    [
+      "engine/examples/NH3_TS.inp",
+      "engine/examples/R21_MATH/NH3_TS.inp",
+      "engine/examples/R22_MATH/NH3_TS.inp"
+    ],
+    [
+      "engine/examples/R21_MATH/H2_OPT.inp",
+      "engine/examples/R22_MATH/H2_OPT.inp"
+    ],
+    [
+      "engine/examples/R21_MATH/NH3_CONN.inp",
+      "engine/examples/R22_MATH/NH3_CONN.inp",
+      "engine/examples/R27_STANDARD/NH3_CONNECT.inp"
+    ],
+    [
+      "engine/examples/R24_DISP/nh3_ts.inp",
+      "engine/examples/R27_ENERGY/nh3_r27.inp",
+      "engine/examples/R27_STANDARD/NH3_OPTTS.inp",
+      "engine/examples/R30_RC1/NH3.inp",
+      "qc/inputs/nh3_ts.inp"
+    ],
+    [
+      "engine/examples/R24_DISP/water_d2.inp",
+      "engine/examples/R30_RC1/water_d2.inp"
+    ],
+    [
+      "engine/examples/R27_ENERGY/lc_water.inp",
+      "engine/examples/R27_STANDARD/LC_H2O_ENGRAD.inp",
+      "engine/examples/R30_RC1/water_lc.inp",
+      "qc/inputs/water_lc.inp"
+    ],
+    [
+      "engine/examples/R29_AUDIT/water_gc2_974.inp",
+      "engine/examples/R30_RC1/water_gc2.inp"
+    ],
+    [
+      "engine/examples/R30_RC1/H2_opt.inp",
+      "qc/inputs/h2_opt.inp"
+    ],
+    [
+      "engine/examples/R30_RC1/NH3_limit.inp",
+      "qc/inputs/nh3_budget.inp"
+    ],
+    [
+      "qc/historical/sn2_gas0.summary.json",
+      "qc/historical/sn2_hf.summary.json"
+    ],
+    [
+      "qc/im01/inputs/NH3.xyz",
+      "qc/im01w/inputs/NH3.xyz"
+    ],
+    [
+      "qc/im01/inputs/cis.xyz",
+      "qc/im01w/inputs/cis.xyz"
+    ],
+    [
+      "qc/im01/inputs/trans.xyz",
+      "qc/im01w/inputs/trans.xyz"
+    ],
+    [
+      "qc/inputs/sn2_gas0.inp",
+      "qc/inputs/sn2_hf.inp"
+    ],
+    [
+      "qc/inputs/sn2_sol0.inp",
+      "qc/sc01/inputs/SN2_HF_974.inp"
+    ],
+    [
+      "qc/q01/seed/W.xyz",
+      "qc/sc01/results/NH3_OPT.final.xyz"
+    ],
+    [
+      "qc/r3153/inputs/G2_NH3/spec.json",
+      "qc/r3153/inputs/G2_water/spec.json"
+    ],
+    [
+      "qc/r3153/inputs/G2_cis/spec.json",
+      "qc/r3153/inputs/G2_cisW/spec.json",
+      "qc/r3153/inputs/G2_trans/spec.json"
+    ],
+    [
+      "qc/r3153/inputs/G2p_0_NH3/source.json",
+      "qc/r3153/inputs/G2s_0_NH3/source.json"
+    ],
+    [
+      "qc/r3153/inputs/G2p_0_NH3/spec.json",
+      "qc/r3153/inputs/G2p_1_NH3/spec.json",
+      "qc/r3153/inputs/G2p_2_NH3/spec.json",
+      "qc/r3153/inputs/G2p_3_NH3/spec.json",
+      "qc/r3153/inputs/G2w_water/spec.json"
+    ],
+    [
+      "qc/r3153/inputs/G2p_1_NH3/source.json",
+      "qc/r3153/inputs/G2s_1_NH3/source.json"
+    ],
+    [
+      "qc/r3153/inputs/G2p_2_NH3/source.json",
+      "qc/r3153/inputs/G2s_2_NH3/source.json"
+    ],
+    [
+      "qc/r3153/inputs/G2p_3_NH3/source.json",
+      "qc/r3153/inputs/G2s_3_NH3/source.json"
+    ],
+    [
+      "qc/r3153/inputs/G2p_4_HCN/source.json",
+      "qc/r3153/inputs/G2s_4_HCN/source.json"
+    ],
+    [
+      "qc/r3153/inputs/G2p_5_trans/source.json",
+      "qc/r3153/inputs/G2s_5_trans/source.json"
+    ],
+    [
+      "qc/r3153/inputs/G2p_5_trans/spec.json",
+      "qc/r3153/inputs/G2p_6_cis/spec.json",
+      "qc/r3153/inputs/G2w_cisW/spec.json"
+    ],
+    [
+      "qc/r3153/inputs/G2p_6_cis/source.json",
+      "qc/r3153/inputs/G2s_6_cis/source.json"
+    ],
+    [
+      "qc/r3153/inputs/G2s_0_NH3/spec.json",
+      "qc/r3153/inputs/G2s_1_NH3/spec.json",
+      "qc/r3153/inputs/G2s_2_NH3/spec.json",
+      "qc/r3153/inputs/G2s_3_NH3/spec.json"
+    ],
+    [
+      "qc/r3153/inputs/G2s_5_trans/spec.json",
+      "qc/r3153/inputs/G2s_6_cis/spec.json"
+    ],
+    [
+      "qc/r3153/inputs/G3_sc02_cis/spec.json",
+      "qc/r3153/inputs/G3_sc02_trans/spec.json"
+    ],
+    [
+      "qc/r3153/inputs/G4_cartesian/job.inp",
+      "qc/r3153/inputs/G4_long/job.inp",
+      "qc/r3153/inputs/G4_short/job.inp"
+    ],
+    [
+      "qc/r31531/inputs/cis/ADV.json",
+      "qc/r31531/inputs/trans/ADV.json"
+    ],
+    [
+      "qc/r31531/inputs/cis/MR.json",
+      "qc/r31531/inputs/trans/MR.json"
+    ],
+    [
+      "scientific_archive/reports/LEIA_R11.md",
+      "scientific_archive/reports/R11/LEIA_R11.md"
+    ]
+  ],
+  "dynamic": [
+    [
+      "engine/R12/input_r13.py",
+      101,
+      "__import__('basis_data')"
+    ],
+    [
+      "engine/R12/input_r27.py",
+      131,
+      "__import__('basis_data')"
+    ],
+    [
+      "engine/R7_base/input_r7.py",
+      67,
+      "__import__('basis_data')"
+    ]
+  ],
+  "edges": {
+    "engine/ADTS_Motor_Integrado_v0.18/ADTS_Motor_Independente_v0.17/adts_el.py": [
+      "argparse",
+      "basis_data",
+      "engine",
+      "hashlib",
+      "hf_gradient",
+      "json",
+      "numpy",
+      "pathlib",
+      "saddle_reference",
+      "scipy",
+      "sys"
+    ],
+    "engine/ADTS_Motor_Integrado_v0.18/ADTS_Motor_Independente_v0.17/basis_data.py": [],
+    "engine/ADTS_Motor_Integrado_v0.18/ADTS_Motor_Independente_v0.17/cholesky.py": [
+      "gaussian"
+    ],
+    "engine/ADTS_Motor_Integrado_v0.18/ADTS_Motor_Independente_v0.17/dispersion_r5.py": [
+      "numpy",
+      "scipy"
+    ],
+    "engine/ADTS_Motor_Integrado_v0.18/ADTS_Motor_Independente_v0.17/engine.py": [
+      "basis_data",
+      "cholesky",
+      "functools",
+      "gaussian",
+      "lda",
+      "math",
+      "numpy",
+      "os",
+      "scipy",
+      "solvent"
+    ],
+    "engine/ADTS_Motor_Integrado_v0.18/ADTS_Motor_Independente_v0.17/gaussian.py": [
+      "math",
+      "numba",
+      "numpy"
+    ],
+    "engine/ADTS_Motor_Integrado_v0.18/ADTS_Motor_Independente_v0.17/gaussian_r5.py": [
+      "math",
+      "numba",
+      "numpy"
+    ],
+    "engine/ADTS_Motor_Integrado_v0.18/ADTS_Motor_Independente_v0.17/gradient_integrals_r5.py": [
+      "basis_data",
+      "engine",
+      "gaussian_r5",
+      "numba",
+      "numpy"
+    ],
+    "engine/ADTS_Motor_Integrado_v0.18/ADTS_Motor_Independente_v0.17/hf_gradient.py": [
+      "basis_data",
+      "engine",
+      "gaussian",
+      "numba",
+      "numpy"
+    ],
+    "engine/ADTS_Motor_Integrado_v0.18/ADTS_Motor_Independente_v0.17/lda.py": [
+      "numpy"
+    ],
+    "engine/ADTS_Motor_Integrado_v0.18/ADTS_Motor_Independente_v0.17/saddle_reference.py": [
+      "numpy",
+      "scipy"
+    ],
+    "engine/ADTS_Motor_Integrado_v0.18/ADTS_Motor_Independente_v0.17/smooth_solvent_r4.py": [
+      "functools",
+      "numpy",
+      "scipy",
+      "solvent"
+    ],
+    "engine/ADTS_Motor_Integrado_v0.18/ADTS_Motor_Independente_v0.17/solvent.py": [
+      "gaussian",
+      "math",
+      "numpy",
+      "scipy"
+    ],
+    "engine/ADTS_Motor_Integrado_v0.18/ADTS_Motor_Independente_v0.17/solvent_gradient_r5.py": [
+      "gaussian_r5",
+      "math",
+      "numba",
+      "numpy",
+      "scipy",
+      "smooth_solvent_r4",
+      "solvent"
+    ],
+    "engine/ADTS_Motor_Integrado_v0.18/ADTS_Motor_Independente_v0.17/spin_xc_r5.py": [
+      "lda",
+      "numpy",
+      "xc_r5"
+    ],
+    "engine/ADTS_Motor_Integrado_v0.18/ADTS_Motor_Independente_v0.17/xc_r5.py": [
+      "lda",
+      "numpy",
+      "scipy"
+    ],
+    "engine/R10/bootstrap_r10.py": [
+      "bootstrap",
+      "os",
+      "pathlib",
+      "sys"
+    ],
+    "engine/R11/bootstrap_r11.py": [
+      "bootstrap_r10",
+      "pathlib",
+      "sys"
+    ],
+    "engine/R11/surface_r11.py": [
+      "functools",
+      "numpy",
+      "scipy",
+      "solvent"
+    ],
+    "engine/R12/adjoint_r12.py": [
+      "numpy",
+      "time"
+    ],
+    "engine/R12/adjoint_r19.py": [
+      "adjoint_r12",
+      "numpy",
+      "scipy"
+    ],
+    "engine/R12/adjoint_r20.py": [
+      "adjoint_r12",
+      "adjoint_r19",
+      "numpy",
+      "scipy"
+    ],
+    "engine/R12/atlas_sc02.py": [
+      "dataclasses",
+      "itertools",
+      "numpy"
+    ],
+    "engine/R12/bootstrap_r12.py": [
+      "bootstrap_r11",
+      "pathlib",
+      "sys"
+    ],
+    "engine/R12/branch_heun_r21.py": [
+      "molecular_math_r21",
+      "numpy",
+      "search_r9",
+      "vibrations_r21"
+    ],
+    "engine/R12/branch_r22.py": [
+      "branch_heun_r21",
+      "copy",
+      "hashlib",
+      "identity_r22",
+      "molecular_math_r22",
+      "numpy",
+      "search_r9"
+    ],
+    "engine/R12/cavity_r16.py": [
+      "adjoint_r12",
+      "nonpolar_r16",
+      "numpy",
+      "pathlib",
+      "scipy",
+      "solvent",
+      "surface_r11",
+      "surface_r16",
+      "tempfile",
+      "time"
+    ],
+    "engine/R12/contract_r28.py": [
+      "adts_el",
+      "basis_r7",
+      "bootstrap_r12",
+      "dispersion_r24",
+      "energy_r23",
+      "energy_r28",
+      "grid_r18",
+      "hashlib",
+      "json",
+      "math",
+      "numpy",
+      "os",
+      "pathlib",
+      "standard_r27",
+      "tempfile"
+    ],
+    "engine/R12/contract_r30.py": [
+      "contract_r28",
+      "math",
+      "numpy"
+    ],
+    "engine/R12/core_r315.py": [
+      "numpy",
+      "scipy",
+      "time"
+    ],
+    "engine/R12/dispersion_r24.py": [
+      "basis_r7",
+      "dftd3",
+      "dispersion_r5",
+      "energy_r23",
+      "importlib",
+      "math",
+      "numpy"
+    ],
+    "engine/R12/doctor_r22.py": [
+      "bootstrap_r12",
+      "importlib",
+      "json",
+      "numba",
+      "os",
+      "pathlib",
+      "platform",
+      "resources_r7",
+      "shutil",
+      "sys",
+      "tempfile",
+      "threadpoolctl"
+    ],
+    "engine/R12/energy_r23.py": [
+      "math",
+      "numpy"
+    ],
+    "engine/R12/energy_r27.py": [
+      "dispersion_r24",
+      "engine_r24",
+      "engine_r26",
+      "gradient_r24",
+      "gradient_r26"
+    ],
+    "engine/R12/energy_r28.py": [
+      "dispersion_r24",
+      "engine_r26",
+      "engine_r28",
+      "gradient_r26",
+      "gradient_r28",
+      "numpy"
+    ],
+    "engine/R12/engine_r20.py": [
+      "adjoint_r12",
+      "basis_r7",
+      "grid_r18",
+      "numpy",
+      "orbital_r18",
+      "packed_eri_r20",
+      "resources_r7",
+      "scipy",
+      "solvent_r16",
+      "time",
+      "transport_r18"
+    ],
+    "engine/R12/engine_r23.py": [
+      "adjoint_r12",
+      "basis_r7",
+      "energy_r23",
+      "grid_r18",
+      "numpy",
+      "orbital_r18",
+      "packed_eri_r20",
+      "resources_r7",
+      "scipy",
+      "solvent_r16",
+      "time",
+      "transport_r18"
+    ],
+    "engine/R12/engine_r24.py": [
+      "dispersion_r24",
+      "engine_r23"
+    ],
+    "engine/R12/engine_r26.py": [
+      "adjoint_r12",
+      "basis_r7",
+      "energy_r23",
+      "grid_r18",
+      "lr_cholesky_r26",
+      "numpy",
+      "orbital_r18",
+      "packed_eri_r20",
+      "resources_r7",
+      "scipy",
+      "solvent_r16",
+      "time",
+      "transport_r18"
+    ],
+    "engine/R12/engine_r28.py": [
+      "adjoint_r12",
+      "basis_r7",
+      "core_r315",
+      "energy_r23",
+      "eri_kernel_r312",
+      "grid_r18",
+      "numpy",
+      "orbital_r18",
+      "packed_eri_r20",
+      "resources_r7",
+      "scipy",
+      "solv_sc02",
+      "solvent_r28",
+      "time",
+      "transport_r18"
+    ],
+    "engine/R12/eri_control_r20.py": [
+      "eri_kernel_r19",
+      "math",
+      "numba",
+      "numpy"
+    ],
+    "engine/R12/eri_control_r312.py": [
+      "eri_control_r20",
+      "eri_kernel_r312",
+      "numba",
+      "numpy"
+    ],
+    "engine/R12/eri_kernel_r19.py": [
+      "gaussian_r5",
+      "math",
+      "numba",
+      "numpy"
+    ],
+    "engine/R12/eri_kernel_r312.py": [
+      "eri_kernel_r19",
+      "gaussian_r5",
+      "math",
+      "numba",
+      "numpy"
+    ],
+    "engine/R12/frame_r313.py": [
+      "dataclasses",
+      "numpy"
+    ],
+    "engine/R12/frame_sc01.py": [
+      "dataclasses",
+      "numpy"
+    ],
+    "engine/R12/freq_r314.py": [
+      "dataclasses",
+      "hess_r314",
+      "numpy",
+      "scipy"
+    ],
+    "engine/R12/gradient_r20.py": [
+      "adjoint_r12",
+      "adjoint_r20",
+      "basis_r7",
+      "engine_r20",
+      "eri_control_r20",
+      "eri_kernel_r19",
+      "gradient_integrals_r5",
+      "grid_derivative_r18",
+      "grid_derivative_r9",
+      "numba",
+      "numpy",
+      "pathlib",
+      "resources_r7",
+      "solvent_r16",
+      "tempfile"
+    ],
+    "engine/R12/gradient_r23.py": [
+      "adjoint_r12",
+      "adjoint_r20",
+      "basis_r7",
+      "engine_r23",
+      "eri_control_r20",
+      "eri_kernel_r19",
+      "gradient_integrals_r5",
+      "grid_derivative_r18",
+      "grid_derivative_r9",
+      "numba",
+      "numpy",
+      "pathlib",
+      "resources_r7",
+      "solvent_r16",
+      "tempfile"
+    ],
+    "engine/R12/gradient_r24.py": [
+      "dispersion_r24",
+      "gradient_r23",
+      "numpy"
+    ],
+    "engine/R12/gradient_r26.py": [
+      "adjoint_r12",
+      "adjoint_r20",
+      "basis_r7",
+      "engine_r26",
+      "eri_control_r20",
+      "eri_kernel_r19",
+      "gradient_integrals_r5",
+      "grid_derivative_r18",
+      "grid_derivative_r9",
+      "numba",
+      "numpy",
+      "pathlib",
+      "resources_r7",
+      "solvent_r16",
+      "tempfile"
+    ],
+    "engine/R12/gradient_r28.py": [
+      "adjoint_r12",
+      "adjoint_r20",
+      "basis_r7",
+      "engine_r28",
+      "eri_control_r20",
+      "eri_control_r312",
+      "eri_kernel_r19",
+      "gradient_integrals_r5",
+      "grid_derivative_r18",
+      "grid_derivative_r9",
+      "numba",
+      "numpy",
+      "pathlib",
+      "resources_r7",
+      "solv_sc02",
+      "solvent_r16",
+      "tempfile"
+    ],
+    "engine/R12/grid_derivative_r18.py": [
+      "grid_kernel_r17",
+      "grid_r18",
+      "lda",
+      "numpy",
+      "spin_xc_r5",
+      "xc_r5"
+    ],
+    "engine/R12/grid_kernel_r17.py": [
+      "math",
+      "numba",
+      "numpy"
+    ],
+    "engine/R12/grid_r17.py": [
+      "adjoint_r12",
+      "grid_kernel_r17",
+      "grid_r9",
+      "math",
+      "numpy",
+      "time"
+    ],
+    "engine/R12/grid_r18.py": [
+      "adjoint_r12",
+      "grid_r17",
+      "numpy",
+      "scipy"
+    ],
+    "engine/R12/hess_r314.py": [
+      "dataclasses",
+      "numpy"
+    ],
+    "engine/R12/identity_r22.py": [
+      "numpy",
+      "paths_r7",
+      "search_r9"
+    ],
+    "engine/R12/input_r13.py": [
+      "basis_data",
+      "basis_r7",
+      "hashlib",
+      "json",
+      "math",
+      "numpy",
+      "pathlib",
+      "shlex"
+    ],
+    "engine/R12/input_r27.py": [
+      "basis_data",
+      "basis_r7",
+      "hashlib",
+      "json",
+      "math",
+      "nonpolar_r16",
+      "numpy",
+      "pathlib",
+      "pivots_r20",
+      "re",
+      "scipy",
+      "shlex",
+      "solvent_r16",
+      "surface_r16"
+    ],
+    "engine/R12/integrated_r314.py": [
+      "copy",
+      "dataclasses",
+      "freq_r314",
+      "hashlib",
+      "heapq",
+      "irc_r314",
+      "itertools",
+      "json",
+      "numpy",
+      "optts_r314",
+      "os",
+      "pathlib",
+      "r22_local_reference",
+      "scipy"
+    ],
+    "engine/R12/internals_r22.py": [
+      "itertools",
+      "numpy",
+      "scipy"
+    ],
+    "engine/R12/irc_r314.py": [
+      "dataclasses",
+      "freq_r314",
+      "hess_r314",
+      "integrated_r314",
+      "numpy",
+      "optts_r314",
+      "scipy"
+    ],
+    "engine/R12/lr_cholesky_r26.py": [
+      "adjoint_r12",
+      "adjoint_r20",
+      "lr_exchange_r25",
+      "numba",
+      "numpy",
+      "time"
+    ],
+    "engine/R12/lr_exchange_r25.py": [
+      "eri_kernel_r19",
+      "numba",
+      "numpy",
+      "range_kernel_r25"
+    ],
+    "engine/R12/memory_r18.py": [
+      "hashlib",
+      "numpy",
+      "os",
+      "pathlib",
+      "scf_control_r17",
+      "tempfile"
+    ],
+    "engine/R12/molecular_math_r21.py": [
+      "numpy",
+      "scipy",
+      "search_r9",
+      "surrogate_r21",
+      "vibrations_r21"
+    ],
+    "engine/R12/molecular_math_r22.py": [
+      "internals_r22",
+      "numpy",
+      "scipy",
+      "search_r9",
+      "surrogate_r22",
+      "vibrations_r22"
+    ],
+    "engine/R12/native_dispatch_r314.py": [
+      "csv",
+      "dataclasses",
+      "freq_r314",
+      "hashlib",
+      "hess_r314",
+      "integrated_r314",
+      "irc_r314",
+      "native_dispatch_r314",
+      "numpy",
+      "optts_r314",
+      "pathlib",
+      "r22_local_reference",
+      "run_r314",
+      "run_r314_driver"
+    ],
+    "engine/R12/nonpolar_r16.py": [
+      "numpy",
+      "scipy",
+      "solvent",
+      "surface_r11",
+      "surface_r16"
+    ],
+    "engine/R12/optts_r314.py": [
+      "dataclasses",
+      "freq_r314",
+      "hess_r314",
+      "integrated_r314",
+      "numpy",
+      "scipy"
+    ],
+    "engine/R12/oracle_r27.py": [
+      "energy_r27",
+      "hashlib",
+      "importlib",
+      "json",
+      "memory_r18",
+      "numpy",
+      "pathlib",
+      "pivots_r20",
+      "search_r9"
+    ],
+    "engine/R12/oracle_r30.py": [
+      "basis_r7",
+      "contract_r30",
+      "energy_r28",
+      "json",
+      "numpy",
+      "oracle_r27",
+      "pathlib",
+      "search_r9"
+    ],
+    "engine/R12/oracle_r312.py": [
+      "memory_r18",
+      "oracle_r30",
+      "search_r9"
+    ],
+    "engine/R12/oracle_r313.py": [
+      "contract_r30",
+      "energy_r28",
+      "frame_r313",
+      "memory_r18",
+      "numpy",
+      "oracle_r312",
+      "search_r9"
+    ],
+    "engine/R12/orbital_r18.py": [
+      "numpy",
+      "scipy"
+    ],
+    "engine/R12/packed_eri_r12.py": [
+      "adjoint_r12",
+      "gaussian",
+      "gaussian_general_r7",
+      "math",
+      "numba",
+      "numpy",
+      "pathlib",
+      "tempfile",
+      "time"
+    ],
+    "engine/R12/packed_eri_r20.py": [
+      "adjoint_r12",
+      "eri_kernel_r19",
+      "gaussian",
+      "math",
+      "numba",
+      "numpy",
+      "packed_eri_r12",
+      "pathlib",
+      "tempfile",
+      "time"
+    ],
+    "engine/R12/pes_r12.py": [
+      "numpy",
+      "saddle_reference",
+      "scipy"
+    ],
+    "engine/R12/pivots_r20.py": [
+      "basis_r7",
+      "hashlib",
+      "json",
+      "numpy"
+    ],
+    "engine/R12/r22_local_reference.py": [
+      "numpy",
+      "surrogate_r22"
+    ],
+    "engine/R12/range_kernel_r25.py": [
+      "gaussian_r5",
+      "math",
+      "numba",
+      "numpy"
+    ],
+    "engine/R12/report_r13.py": [
+      "csv",
+      "datetime",
+      "input_r13",
+      "json",
+      "numpy",
+      "os",
+      "pathlib",
+      "search_r9",
+      "time"
+    ],
+    "engine/R12/report_r27.py": [
+      "csv",
+      "datetime",
+      "hashlib",
+      "input_r13",
+      "io",
+      "json",
+      "numpy",
+      "os",
+      "pathlib",
+      "report_r13",
+      "search_r9",
+      "shutil",
+      "textwrap",
+      "time",
+      "uuid"
+    ],
+    "engine/R12/resources_r12.py": [
+      "resources_r7",
+      "shutil"
+    ],
+    "engine/R12/response_sc02.py": [
+      "numpy",
+      "scipy",
+      "time"
+    ],
+    "engine/R12/run_r30.py": [
+      "adts_el",
+      "argparse",
+      "basis_r7",
+      "bootstrap_r12",
+      "branch_r22",
+      "contract_r30",
+      "energy_r27",
+      "eri_kernel_r19",
+      "fcntl",
+      "gradient_r20",
+      "grid_r18",
+      "hashlib",
+      "input_r13",
+      "input_r27",
+      "json",
+      "molecular_math_r22",
+      "numba",
+      "numpy",
+      "oracle_r30",
+      "os",
+      "pathlib",
+      "platform",
+      "report_r27",
+      "resource",
+      "resources_r12",
+      "resources_r7",
+      "search_r9",
+      "shutil",
+      "signal",
+      "sys",
+      "tempfile",
+      "threadpoolctl",
+      "time",
+      "traceback",
+      "vibrations_r22"
+    ],
+    "engine/R12/run_r312.py": [
+      "oracle_r312",
+      "run_r30",
+      "signal",
+      "sys"
+    ],
+    "engine/R12/run_r314.py": [
+      "report_r27",
+      "run_r314_driver",
+      "run_sc01",
+      "signal",
+      "sys"
+    ],
+    "engine/R12/run_r314_driver.py": [
+      "adts_el",
+      "argparse",
+      "basis_r7",
+      "bootstrap_r12",
+      "branch_r22",
+      "contract_r30",
+      "energy_r27",
+      "eri_kernel_r19",
+      "fcntl",
+      "gradient_r20",
+      "grid_r18",
+      "hashlib",
+      "input_r13",
+      "input_r27",
+      "json",
+      "molecular_math_r22",
+      "native_dispatch_r314",
+      "numba",
+      "numpy",
+      "oracle_r30",
+      "os",
+      "pathlib",
+      "platform",
+      "report_r27",
+      "resource",
+      "resources_r12",
+      "resources_r7",
+      "search_r9",
+      "shutil",
+      "signal",
+      "sys",
+      "tempfile",
+      "threadpoolctl",
+      "time",
+      "traceback",
+      "vibrations_r22"
+    ],
+    "engine/R12/run_sc01.py": [
+      "frame_sc01",
+      "numpy",
+      "oracle_r313",
+      "run_r30",
+      "run_r312",
+      "signal",
+      "surface_sc01",
+      "sys"
+    ],
+    "engine/R12/scf_control_r17.py": [
+      "gaussian",
+      "numba",
+      "numpy",
+      "scipy"
+    ],
+    "engine/R12/solv_kernel_r15.py": [
+      "gaussian_r5",
+      "math",
+      "numba",
+      "numpy"
+    ],
+    "engine/R12/solv_sc02.py": [
+      "atlas_sc02",
+      "numpy",
+      "response_sc02",
+      "scipy",
+      "solvent_r16",
+      "solvent_r28",
+      "surface_sc01",
+      "time"
+    ],
+    "engine/R12/solvent_r16.py": [
+      "adjoint_r12",
+      "cavity_r16",
+      "dataclasses",
+      "numpy",
+      "solv_kernel_r15",
+      "solvent",
+      "solvent_gradient_r5",
+      "surface_r11",
+      "surface_sc01"
+    ],
+    "engine/R12/solvent_r28.py": [
+      "adjoint_r12",
+      "nonpolar_r16",
+      "numpy",
+      "pathlib",
+      "scipy",
+      "solvent",
+      "solvent_r16",
+      "surface_r11",
+      "surface_r16",
+      "surface_sc01",
+      "tempfile",
+      "time"
+    ],
+    "engine/R12/standard_r27.py": [
+      "bootstrap_r12",
+      "contextlib",
+      "doctor_r22",
+      "input_r27",
+      "io",
+      "json",
+      "math",
+      "numpy",
+      "shlex"
+    ],
+    "engine/R12/surface_r16.py": [
+      "functools",
+      "numpy",
+      "scipy",
+      "solvent",
+      "surface_r11"
+    ],
+    "engine/R12/surface_sc01.py": [
+      "functools",
+      "math",
+      "numba",
+      "numpy",
+      "scipy",
+      "surface_r16"
+    ],
+    "engine/R12/surrogate_r21.py": [
+      "numpy",
+      "scipy"
+    ],
+    "engine/R12/surrogate_r22.py": [
+      "numpy",
+      "scipy"
+    ],
+    "engine/R12/transport_r18.py": [
+      "numpy",
+      "scf_control_r17",
+      "scipy"
+    ],
+    "engine/R12/vibrations_r21.py": [
+      "numpy",
+      "pes_r12",
+      "search_r9"
+    ],
+    "engine/R12/vibrations_r22.py": [
+      "copy",
+      "hashlib",
+      "numpy",
+      "pes_r12",
+      "search_r9"
+    ],
+    "engine/R7_base/basis_r7.py": [
+      "basis_data",
+      "functools",
+      "hashlib",
+      "json",
+      "math",
+      "numpy",
+      "pathlib"
+    ],
+    "engine/R7_base/gaussian_general_r7.py": [
+      "gaussian",
+      "math",
+      "numba",
+      "numpy"
+    ],
+    "engine/R7_base/input_r7.py": [
+      "basis_data",
+      "basis_r7",
+      "hashlib",
+      "json",
+      "math",
+      "numpy",
+      "pathlib",
+      "shlex"
+    ],
+    "engine/R7_base/paths_r7.py": [
+      "numpy",
+      "saddle_reference",
+      "scipy"
+    ],
+    "engine/R7_base/resources_r7.py": [
+      "numpy",
+      "os",
+      "pathlib",
+      "shutil"
+    ],
+    "engine/R9/bootstrap.py": [
+      "os",
+      "pathlib",
+      "sys"
+    ],
+    "engine/R9/chol_adjoint_r9.py": [
+      "numpy"
+    ],
+    "engine/R9/engine_r9.py": [
+      "basis_r7",
+      "grid_r9",
+      "numpy",
+      "packed_eri_r9",
+      "resources_r7",
+      "scipy",
+      "solvent_r9"
+    ],
+    "engine/R9/gradient_r9.py": [
+      "basis_r7",
+      "chol_adjoint_r9",
+      "engine_r9",
+      "gradient_integrals_r5",
+      "grid_derivative_r9",
+      "numba",
+      "numpy",
+      "resources_r7",
+      "solvent_derivative_r9"
+    ],
+    "engine/R9/grid_derivative_r9.py": [
+      "lda",
+      "numpy",
+      "spin_xc_r5",
+      "xc_r5"
+    ],
+    "engine/R9/grid_r9.py": [
+      "lda",
+      "numpy",
+      "spin_xc_r5",
+      "xc_r5"
+    ],
+    "engine/R9/idpp_r9.py": [
+      "json",
+      "numpy",
+      "pathlib",
+      "scipy"
+    ],
+    "engine/R9/packed_eri_r9.py": [
+      "gaussian",
+      "gaussian_general_r7",
+      "math",
+      "numba",
+      "numpy"
+    ],
+    "engine/R9/search_r9.py": [
+      "adts_el",
+      "argparse",
+      "bootstrap",
+      "engine_r9",
+      "gradient_r9",
+      "hashlib",
+      "idpp_r9",
+      "input_r7",
+      "itertools",
+      "json",
+      "numba",
+      "numpy",
+      "os",
+      "pathlib",
+      "paths_r7",
+      "resources_r7",
+      "saddle_reference",
+      "scipy",
+      "sys",
+      "threadpoolctl",
+      "time",
+      "traceback"
+    ],
+    "engine/R9/solvent_derivative_r9.py": [
+      "numpy",
+      "solvent_gradient_r5"
+    ],
+    "engine/R9/solvent_r9.py": [
+      "numpy",
+      "pathlib",
+      "scipy",
+      "smooth_solvent_r4",
+      "solvent",
+      "tempfile"
+    ],
+    "research/im01/implicit.py": [
+      "dataclasses",
+      "integrated_r314",
+      "internal_chart",
+      "irc_r314",
+      "numpy",
+      "optts_r314",
+      "stiff"
+    ],
+    "research/im01/periodic.py": [
+      "numpy",
+      "optts_metric_r314",
+      "optts_r314"
+    ],
+    "research/im01/qualification.py": [
+      "dataclasses",
+      "freq_r314",
+      "integrated_r314",
+      "irc_r314",
+      "numpy",
+      "optts_r314"
+    ],
+    "research/im01/run.py": [
+      "argparse",
+      "engine_r28",
+      "frame_sc01",
+      "input_r27",
+      "inspect",
+      "integrated_r314",
+      "json",
+      "numpy",
+      "pathlib",
+      "portfolio",
+      "resource",
+      "run_r314",
+      "sc02_profile",
+      "shutil",
+      "syntax",
+      "sys",
+      "time",
+      "traceback",
+      "workflow"
+    ],
+    "research/im01/run315.py": [
+      "run",
+      "sys"
+    ],
+    "research/im01/sc02_profile.py": [
+      "basis_r7",
+      "numpy",
+      "oracle_r312",
+      "run_sc01",
+      "solv_sc02"
+    ],
+    "research/im01/stiff.py": [
+      "numpy"
+    ],
+    "research/im01/syntax.py": [
+      "pathlib",
+      "shlex"
+    ],
+    "research/im01/workflow.py": [
+      "curved",
+      "freq_r314",
+      "hashlib",
+      "implicit",
+      "integrated_r314",
+      "internal_chart",
+      "json",
+      "molecular",
+      "numpy",
+      "optts_r314",
+      "periodic",
+      "qualification"
+    ],
+    "research/q021/curved.py": [
+      "freq_r314",
+      "integrated_r314",
+      "internal_chart",
+      "molecular",
+      "numpy",
+      "optts_metric_r314",
+      "optts_r314"
+    ],
+    "research/q021/internal_chart.py": [
+      "numpy",
+      "optts_metric_r314"
+    ],
+    "research/q021/molecular.py": [
+      "dataclasses",
+      "freq_r314",
+      "integrated_r314",
+      "numpy",
+      "optts_metric_r314",
+      "optts_r314"
+    ],
+    "research/q021/optts_metric_r314.py": [
+      "internals_r22",
+      "itertools",
+      "numpy",
+      "optts_r314",
+      "scipy"
+    ],
+    "research/r3153/advanced.py": [
+      "freq_r314",
+      "hess_r314",
+      "internal_chart",
+      "numpy",
+      "optts_r314"
+    ],
+    "research/r3153/generation.py": [
+      "advanced",
+      "freq_r314",
+      "integrated_r314",
+      "internal_chart",
+      "numpy",
+      "optts_r314"
+    ],
+    "research/r3153/portfolio.py": [
+      "advanced",
+      "bridge",
+      "freq_r314",
+      "generation",
+      "hess_r314",
+      "implicit",
+      "integrated_r314",
+      "internal_chart",
+      "json",
+      "numpy",
+      "optts_r314",
+      "pathlib",
+      "workflow"
+    ],
+    "research/r31531/bridge.py": [
+      "freq_r314",
+      "numpy",
+      "optts_r314",
+      "refinement"
+    ],
+    "research/r31531/coordinates.py": [
+      "numpy",
+      "refinement"
+    ],
+    "research/r31531/reduced.py": [
+      "numpy",
+      "refinement"
+    ],
+    "research/r31531/refinement.py": [
+      "advanced",
+      "dataclasses",
+      "numpy",
+      "optts_r314"
+    ]
+  },
+  "excluded": [
+    "engine/ADTS_ERI_R19.md",
+    "engine/ADTS_ERI_R20.md",
+    "engine/ADTS_MATH_R21.md",
+    "engine/ADTS_MATH_R22.md",
+    "engine/ADTS_Motor_Integrado_v0.18/ADTS_Motor_Independente_v0.17/adaptive_nh3.py",
+    "engine/ADTS_Motor_Integrado_v0.18/ADTS_Motor_Independente_v0.17/additional_r4.py",
+    "engine/ADTS_Motor_Integrado_v0.18/ADTS_Motor_Independente_v0.17/adts_r4.py",
+    "engine/ADTS_Motor_Integrado_v0.18/ADTS_Motor_Independente_v0.17/adts_r5.py",
+    "engine/ADTS_Motor_Integrado_v0.18/ADTS_Motor_Independente_v0.17/benchmark_R5.py",
+    "engine/ADTS_Motor_Integrado_v0.18/ADTS_Motor_Independente_v0.17/choltest.py",
+    "engine/ADTS_Motor_Integrado_v0.18/ADTS_Motor_Independente_v0.17/cp_R5.py",
+    "engine/ADTS_Motor_Integrado_v0.18/ADTS_Motor_Independente_v0.17/delta_model_r4.py",
+    "engine/ADTS_Motor_Integrado_v0.18/ADTS_Motor_Independente_v0.17/derivatives_r5.py",
+    "engine/ADTS_Motor_Integrado_v0.18/ADTS_Motor_Independente_v0.17/engine_r4.py",
+    "engine/ADTS_Motor_Integrado_v0.18/ADTS_Motor_Independente_v0.17/engine_r5.py",
+    "engine/ADTS_Motor_Integrado_v0.18/ADTS_Motor_Independente_v0.17/extra.py",
+    "engine/ADTS_Motor_Integrado_v0.18/ADTS_Motor_Independente_v0.17/fci_recheck_R5.py",
+    "engine/ADTS_Motor_Integrado_v0.18/ADTS_Motor_Independente_v0.17/final_R5.py",
+    "engine/ADTS_Motor_Integrado_v0.18/ADTS_Motor_Independente_v0.17/final_audit_r4.py",
+    "engine/ADTS_Motor_Integrado_v0.18/ADTS_Motor_Independente_v0.17/gp_reference.py",
+    "engine/ADTS_Motor_Integrado_v0.18/ADTS_Motor_Independente_v0.17/gradtest.py",
+    "engine/ADTS_Motor_Integrado_v0.18/ADTS_Motor_Independente_v0.17/grid_gradient_r5.py",
+    "engine/ADTS_Motor_Integrado_v0.18/ADTS_Motor_Independente_v0.17/polar.py",
+    "engine/ADTS_Motor_Integrado_v0.18/ADTS_Motor_Independente_v0.17/r2_reference.py",
+    "engine/ADTS_Motor_Integrado_v0.18/ADTS_Motor_Independente_v0.17/real.py",
+    "engine/ADTS_Motor_Integrado_v0.18/ADTS_Motor_Independente_v0.17/real_pbe.py",
+    "engine/ADTS_Motor_Integrado_v0.18/ADTS_Motor_Independente_v0.17/regress.py",
+    "engine/ADTS_Motor_Integrado_v0.18/ADTS_Motor_Independente_v0.17/semiempirical_r4.py",
+    "engine/ADTS_Motor_Integrado_v0.18/ADTS_Motor_Independente_v0.17/smoke.py",
+    "engine/ADTS_Motor_Integrado_v0.18/ADTS_Motor_Independente_v0.17/solvent_derivative_r4.py",
+    "engine/ADTS_Motor_Integrado_v0.18/ADTS_Motor_Independente_v0.17/solvent_test.py",
+    "engine/ADTS_Motor_Integrado_v0.18/ADTS_Motor_Independente_v0.17/solvent_test_R5.py",
+    "engine/ADTS_Motor_Integrado_v0.18/ADTS_Motor_Independente_v0.17/spin_grad_R5.py",
+    "engine/ADTS_Motor_Integrado_v0.18/ADTS_Motor_Independente_v0.17/spin_test_R5.py",
+    "engine/ADTS_Motor_Integrado_v0.18/ADTS_Motor_Independente_v0.17/stability_r4.py",
+    "engine/ADTS_Motor_Integrado_v0.18/ADTS_Motor_Independente_v0.17/stability_r5.py",
+    "engine/ADTS_Motor_Integrado_v0.18/ADTS_Motor_Independente_v0.17/state_tools_r4.py",
+    "engine/ADTS_Motor_Integrado_v0.18/ADTS_Motor_Independente_v0.17/test_R5.py",
+    "engine/ADTS_Motor_Integrado_v0.18/ADTS_Motor_Independente_v0.17/test_deriv_R5.py",
+    "engine/ADTS_Motor_Integrado_v0.18/ADTS_Motor_Independente_v0.17/test_r4.py",
+    "engine/ADTS_Motor_Integrado_v0.18/ADTS_Motor_Independente_v0.17/tests_final_r4.py",
+    "engine/ADTS_Motor_Integrado_v0.18/ADTS_Motor_Independente_v0.17/tests_finish_r4.py",
+    "engine/ADTS_Motor_Integrado_v0.18/ADTS_Motor_Independente_v0.17/validate.py",
+    "engine/ADTS_Motor_Integrado_v0.18/audit_r6.py",
+    "engine/ADTS_Motor_Integrado_v0.18/discovery_r6.py",
+    "engine/ADTS_Motor_Integrado_v0.18/diversity_r6.py",
+    "engine/ADTS_Motor_Integrado_v0.18/endpoint_scan.py",
+    "engine/ADTS_Motor_Integrado_v0.18/fast_eri.py",
+    "engine/ADTS_Motor_Integrado_v0.18/fast_run.py",
+    "engine/ADTS_Motor_Integrado_v0.18/portfolio_r6.py",
+    "engine/ADTS_Motor_Integrado_v0.18/reevaluate_r6.py",
+    "engine/ADTS_Motor_Integrado_v0.18/replay_r6.py",
+    "engine/ADTS_Motor_Integrado_v0.18/run_routes.py",
+    "engine/ADTS_Motor_Integrado_v0.18/screen_cli_r6.py",
+    "engine/ADTS_Motor_Integrado_v0.18/semi_gradient_r6.py",
+    "engine/ADTS_Motor_Integrado_v0.18/test_routes_r6.py",
+    "engine/ADTS_Motor_Integrado_v0.18/test_semi.py",
+    "engine/ADTS_Motor_Integrado_v0.18/valence_r6.py",
+    "engine/ADTS_SCF_R17.md",
+    "engine/ADTS_SCF_R18.md",
+    "engine/ADTS_SOLV_R15.md",
+    "engine/ADTS_SOLV_R16.md",
+    "engine/LEIA_R15.md",
+    "engine/LEIA_R16.md",
+    "engine/LEIA_R17.md",
+    "engine/LEIA_R18.md",
+    "engine/LEIA_R19.md",
+    "engine/LEIA_R20.md",
+    "engine/LEIA_R21.md",
+    "engine/LEIA_R22.md",
+    "engine/LEIA_R27_STANDARD.md",
+    "engine/PYTHON_R22_SHA256SUMS",
+    "engine/R10/archived_mesh_r10.py",
+    "engine/R10/branch_r10.py",
+    "engine/R10/molecular_r10.py",
+    "engine/R10/pes_r10.py",
+    "engine/R10/real_mesh_r10.py",
+    "engine/R10/search_r10.py",
+    "engine/R10/test_hf_start.py",
+    "engine/R10/test_network_r10.py",
+    "engine/R10/test_nh3_connect_r10.py",
+    "engine/R10/test_nh3_connect_tight_r10.py",
+    "engine/R10/test_nh3_r10.py",
+    "engine/R10/test_pes_r10.py",
+    "engine/R10/vibrations_r10.py",
+    "engine/R11/engine_r11.py",
+    "engine/R11/exploration_r11.py",
+    "engine/R11/gradient_r11.py",
+    "engine/R11/historical_fci_r1.py",
+    "engine/R11/input_r11.py",
+    "engine/R11/mesh_r11.py",
+    "engine/R11/molecular_r11.py",
+    "engine/R11/optimize_r11.py",
+    "engine/R11/oracle_r11.py",
+    "engine/R11/run_r11.py",
+    "engine/R11/solvent_derivative_r11.py",
+    "engine/R11/solvent_r11.py",
+    "engine/R11/test_exploration_r11.py",
+    "engine/R11/test_fci_r11.py",
+    "engine/R11/test_lebedev_r11.py",
+    "engine/R11/test_mesh_r11.py",
+    "engine/R11/test_network_r11.py",
+    "engine/R11/test_optimize_r11.py",
+    "engine/R11/test_quantum_initial_failure.py",
+    "engine/R11/test_quantum_r11.py",
+    "engine/R11/test_real_r11.py",
+    "engine/R11/test_silicon_r11.py",
+    "engine/R11/test_surface_r11.py",
+    "engine/R12/ae_r27.py",
+    "engine/R12/audit_r29.py",
+    "engine/R12/audit_r30.py",
+    "engine/R12/audit_r312.py",
+    "engine/R12/benchmark_eri_r19.py",
+    "engine/R12/benchmark_eri_r20.py",
+    "engine/R12/benchmark_r312.py",
+    "engine/R12/benchmark_xc_r18.py",
+    "engine/R12/branch_r12.py",
+    "engine/R12/branch_r21.py",
+    "engine/R12/derivative_audit_r19.py",
+    "engine/R12/doctor_r14.py",
+    "engine/R12/doctor_r15.py",
+    "engine/R12/doctor_r16.py",
+    "engine/R12/doctor_r17.py",
+    "engine/R12/doctor_r18.py",
+    "engine/R12/doctor_r19.py",
+    "engine/R12/doctor_r20.py",
+    "engine/R12/doctor_r21.py",
+    "engine/R12/doctor_r28.py",
+    "engine/R12/doctor_r30.py",
+    "engine/R12/doctor_r312.py",
+    "engine/R12/energy_r312.py",
+    "engine/R12/engine_r12.py",
+    "engine/R12/engine_r15.py",
+    "engine/R12/engine_r16.py",
+    "engine/R12/engine_r17.py",
+    "engine/R12/engine_r18.py",
+    "engine/R12/engine_r19.py",
+    "engine/R12/engine_r25.py",
+    "engine/R12/engine_r29_lc.py",
+    "engine/R12/equivalence_r27.py",
+    "engine/R12/exploration_r12.py",
+    "engine/R12/exploration_r21.py",
+    "engine/R12/exploration_r22.py",
+    "engine/R12/fit_nonpolar_r16.py",
+    "engine/R12/gradient_r12.py",
+    "engine/R12/gradient_r14.py",
+    "engine/R12/gradient_r15.py",
+    "engine/R12/gradient_r16.py",
+    "engine/R12/gradient_r17.py",
+    "engine/R12/gradient_r18.py",
+    "engine/R12/gradient_r19.py",
+    "engine/R12/gradient_r25.py",
+    "engine/R12/gradient_r29_lc.py",
+    "engine/R12/graph_r22.py",
+    "engine/R12/grid_derivative_r17.py",
+    "engine/R12/input_r12.py",
+    "engine/R12/input_r15.py",
+    "engine/R12/input_r16.py",
+    "engine/R12/input_r17.py",
+    "engine/R12/input_r18.py",
+    "engine/R12/input_r20.py",
+    "engine/R12/input_r21.py",
+    "engine/R12/input_r24.py",
+    "engine/R12/lr_cholesky_r29.py",
+    "engine/R12/molecular_r12.py",
+    "engine/R12/molecular_r21.py",
+    "engine/R12/molecular_r22.py",
+    "engine/R12/optimize_r12.py",
+    "engine/R12/oracle_r12.py",
+    "engine/R12/oracle_r13.py",
+    "engine/R12/oracle_r14.py",
+    "engine/R12/oracle_r15.py",
+    "engine/R12/oracle_r16.py",
+    "engine/R12/oracle_r17.py",
+    "engine/R12/oracle_r18.py",
+    "engine/R12/oracle_r19.py",
+    "engine/R12/oracle_r20.py",
+    "engine/R12/oracle_r21.py",
+    "engine/R12/oracle_r23.py",
+    "engine/R12/oracle_r24.py",
+    "engine/R12/oracle_r28.py",
+    "engine/R12/packed_eri_r19.py",
+    "engine/R12/qualify_r24.py",
+    "engine/R12/qualify_r27.py",
+    "engine/R12/qualify_r28.py",
+    "engine/R12/qualify_r29.py",
+    "engine/R12/qualify_r30.py",
+    "engine/R12/qualify_r312.py",
+    "engine/R12/qualify_standard_r27.py",
+    "engine/R12/reference_h2_r30.py",
+    "engine/R12/report_r12.py",
+    "engine/R12/report_r14.py",
+    "engine/R12/report_r15.py",
+    "engine/R12/report_r16.py",
+    "engine/R12/report_r17.py",
+    "engine/R12/report_r18.py",
+    "engine/R12/report_r19.py",
+    "engine/R12/report_r20.py",
+    "engine/R12/report_r21.py",
+    "engine/R12/report_r22.py",
+    "engine/R12/report_r23.py",
+    "engine/R12/report_r24.py",
+    "engine/R12/run_r12.py",
+    "engine/R12/run_r13.py",
+    "engine/R12/run_r14.py",
+    "engine/R12/run_r15.py",
+    "engine/R12/run_r16.py",
+    "engine/R12/run_r17.py",
+    "engine/R12/run_r18.py",
+    "engine/R12/run_r19.py",
+    "engine/R12/run_r20.py",
+    "engine/R12/run_r21.py",
+    "engine/R12/run_r22.py",
+    "engine/R12/run_r23.py",
+    "engine/R12/run_r24.py",
+    "engine/R12/run_r27.py",
+    "engine/R12/run_r27_standard.py",
+    "engine/R12/run_r28.py",
+    "engine/R12/run_r313.py",
+    "engine/R12/sequence_r18.py",
+    "engine/R12/solvent_r12.py",
+    "engine/R12/solvent_r15.py",
+    "engine/R12/study_grid_rotation_r17.py",
+    "engine/R12/study_nonpolar_r16.py",
+    "engine/R12/study_solv_r16.py",
+    "engine/R12/test_adjoint_r12.py",
+    "engine/R12/test_adjoint_r19.py",
+    "engine/R12/test_contract_r30.py",
+    "engine/R12/test_difficult_r18.py",
+    "engine/R12/test_dispersion_r24.py",
+    "engine/R12/test_energy_r23.py",
+    "engine/R12/test_eri_kernel_r19.py",
+    "engine/R12/test_eri_r20.py",
+    "engine/R12/test_final_r18.py",
+    "engine/R12/test_frame_r313.py",
+    "engine/R12/test_gradient_r17.py",
+    "engine/R12/test_grid_contract_r18.py",
+    "engine/R12/test_grid_r17.py",
+    "engine/R12/test_integrated_r19.py",
+    "engine/R12/test_interface_r12.py",
+    "engine/R12/test_interface_r17.py",
+    "engine/R12/test_math_r21.py",
+    "engine/R12/test_math_r22.py",
+    "engine/R12/test_modes_r17.py",
+    "engine/R12/test_native_r13.py",
+    "engine/R12/test_network_r12.py",
+    "engine/R12/test_network_r21.py",
+    "engine/R12/test_network_r22.py",
+    "engine/R12/test_qualify_r29.py",
+    "engine/R12/test_quality_r19.py",
+    "engine/R12/test_quantum_r12.py",
+    "engine/R12/test_r18.py",
+    "engine/R12/test_r312.py",
+    "engine/R12/test_replay_r12.py",
+    "engine/R12/test_report_r14.py",
+    "engine/R12/test_scf_r17.py",
+    "engine/R12/test_solv_r15.py",
+    "engine/R12/test_solv_r16.py",
+    "engine/R12/test_solv_r16_d.py",
+    "engine/R12/test_stability_recovery_r18.py",
+    "engine/R12/test_standard_r27.py",
+    "engine/R12/test_xc_gradient_r17.py",
+    "engine/R12/test_xc_r18.py",
+    "engine/R12/validate_geometry_r22.py",
+    "engine/R12/validate_real_r20.py",
+    "engine/R12/validate_transport_r18.py",
+    "engine/R12/vibrations_r12.py",
+    "engine/R7_base/adts.py",
+    "engine/R7_base/audit_network_r7.py",
+    "engine/R7_base/basis_fixture.json",
+    "engine/R7_base/cavity_scale_6800.py",
+    "engine/R7_base/cavity_scale_r7.py",
+    "engine/R7_base/elements_r7.py",
+    "engine/R7_base/engine_r7.py",
+    "engine/R7_base/grid_r7.py",
+    "engine/R7_base/network_r7.py",
+    "engine/R7_base/packed_eri_r7.py",
+    "engine/R7_base/prepare_r7.py",
+    "engine/R7_base/route_solvent_probe.py",
+    "engine/R7_base/smoke_r7.py",
+    "engine/R7_base/solvent_r7.py",
+    "engine/R7_base/test_io_r7.py",
+    "engine/R7_base/test_io_r7_final.py",
+    "engine/R7_base/validate_r7.py",
+    "engine/R9/experimental/fast_sp_final_unreleased.py",
+    "engine/R9/experimental/fast_sp_r9.py",
+    "engine/R9/experimental/search_before_adaptive_step.py",
+    "engine/R9/experimental/test_nh3_fast_incomplete.py",
+    "engine/R9/export_network_r9.py",
+    "engine/R9/native_r9.py",
+    "engine/R9/real_diagnostic_r9.py",
+    "engine/R9/real_r9.py",
+    "engine/R9/test_gradient_r9.py",
+    "engine/R9/test_graph_r9.py",
+    "engine/R9/test_multi_r9.py",
+    "engine/R9/test_workflow_r9.py",
+    "engine/adts",
+    "engine/adts-r15",
+    "engine/adts-r16",
+    "engine/adts-r17",
+    "engine/adts-r18",
+    "engine/adts-r19",
+    "engine/adts-r20",
+    "engine/adts-r21",
+    "engine/adts-r22",
+    "engine/adts-r23",
+    "engine/adts-r24",
+    "engine/adts-r27",
+    "engine/adts-r27-standard",
+    "engine/adts-r27.1",
+    "engine/adts-r28",
+    "engine/adts-r29",
+    "engine/adts-r312",
+    "engine/examples/H2/H2.inp",
+    "engine/examples/NH3_TS.inp",
+    "engine/examples/R15_SOLV/H2O.inp",
+    "engine/examples/R16_SOLV/H2O_GC2.inp",
+    "engine/examples/R16_SOLV/SASA_regression_ONLY.json",
+    "engine/examples/R17_SCF/H2O.inp",
+    "engine/examples/R21_MATH/H2_OPT.inp",
+    "engine/examples/R21_MATH/NH3_CONN.inp",
+    "engine/examples/R21_MATH/NH3_TS.inp",
+    "engine/examples/R22_MATH/H2_OPT.inp",
+    "engine/examples/R22_MATH/NH3_CONN.inp",
+    "engine/examples/R22_MATH/NH3_TS.inp",
+    "engine/examples/R24_DISP/hf_candidate.xyz",
+    "engine/examples/R24_DISP/nh3_pbe_d2.inp",
+    "engine/examples/R24_DISP/nh3_ts.inp",
+    "engine/examples/R24_DISP/water_d2.inp",
+    "engine/examples/R27_ENERGY/lc_silicic.inp",
+    "engine/examples/R27_ENERGY/lc_water.inp",
+    "engine/examples/R27_ENERGY/nh3_r27.inp",
+    "engine/examples/R27_ENERGY/water_preflight.inp",
+    "engine/examples/R27_STANDARD/LC_H2O_ENGRAD.inp",
+    "engine/examples/R27_STANDARD/NH3_CONNECT.inp",
+    "engine/examples/R27_STANDARD/NH3_OPTTS.inp",
+    "engine/examples/R29_AUDIT/h2.inp",
+    "engine/examples/R29_AUDIT/h2_d3bj.inp",
+    "engine/examples/R29_AUDIT/oh.inp",
+    "engine/examples/R29_AUDIT/water.inp",
+    "engine/examples/R29_AUDIT/water_gc2_974.inp",
+    "engine/examples/R30_RC1/H2_grid.inp",
+    "engine/examples/R30_RC1/H2_opt.inp",
+    "engine/examples/R30_RC1/NH3.inp",
+    "engine/examples/R30_RC1/NH3_limit.inp",
+    "engine/examples/R30_RC1/README.md",
+    "engine/examples/R30_RC1/water_d2.inp",
+    "engine/examples/R30_RC1/water_gc2.inp",
+    "engine/examples/R30_RC1/water_lc.inp",
+    "engine/instalar.sh",
+    "engine/requirements.txt",
+    "research/ADTS_BFE.md",
+    "research/im01/launch.py",
+    "research/sc02/pcg.py",
+    "research/stage5/extended_qualification.py",
+    "research/stage5/r23_range_reference.py",
+    "research/stage5/r27/angular_audit.py",
+    "research/stage5/r27/cli_driver.py",
+    "research/stage5/r27/test_ae.py",
+    "research/stage5/r27/test_lc.py",
+    "research/stage5/r27/test_lr_chol.py",
+    "research/stage5/r27/test_silicic_fd.py",
+    "research/stage5/r27/test_transfer.py",
+    "research/stage5/r28/audit_water.py",
+    "research/stage5/r28/run_suite.py",
+    "research/stage5/r28/solvent_compare.py",
+    "research/stage5/r28/test_contract_r28.py",
+    "research/stage5/r30/energy_suite.py",
+    "research/stage5/r30/native_suite.py",
+    "research/stage5/range_eri_r25.py",
+    "research/stage5/test_lc_anchor_r29.py",
+    "research/stage5/test_range_eri_r25.py"
+  ],
+  "external": [
+    "dftd3",
+    "numba",
+    "numpy",
+    "scipy",
+    "threadpoolctl"
+  ],
+  "included": {
+    "engine/ADTS_Motor_Integrado_v0.18/ADTS_Motor_Independente_v0.17/adts_el.py": "9958d5baf6ac353806d420cf6842808e9a5d32dac54d056dd4c7badec7dd7ced",
+    "engine/ADTS_Motor_Integrado_v0.18/ADTS_Motor_Independente_v0.17/basis_data.py": "bd59394c75e15eb0e3e498cd466fe40845ace74d78fa10b810502e1681fc3973",
+    "engine/ADTS_Motor_Integrado_v0.18/ADTS_Motor_Independente_v0.17/cholesky.py": "b93a0a2a138bffb06821dc27b3d8c4be485436054803299ed51bf4df193fc832",
+    "engine/ADTS_Motor_Integrado_v0.18/ADTS_Motor_Independente_v0.17/dispersion_r5.py": "df8951a2b627acdab8b72d3ecfea9e5b6a0712272c07c623e8ae03f75598c587",
+    "engine/ADTS_Motor_Integrado_v0.18/ADTS_Motor_Independente_v0.17/engine.py": "1c6ab40636d21db3e76d6f108f461809d85ac55a7ec37f4ee70833013ea5ef89",
+    "engine/ADTS_Motor_Integrado_v0.18/ADTS_Motor_Independente_v0.17/gaussian.py": "8177d7083facb5f9bb4e1e0fd45a3a1f992d6137d23ba0a08d3609b4d2c10e28",
+    "engine/ADTS_Motor_Integrado_v0.18/ADTS_Motor_Independente_v0.17/gaussian_r5.py": "e064369253dd7f965946b39f78707ef5e83b46506d1c9ae8fec1635b8f3a8684",
+    "engine/ADTS_Motor_Integrado_v0.18/ADTS_Motor_Independente_v0.17/gradient_integrals_r5.py": "78078a33e18e81faa2c2c3b90152170823add7d5e16905cf987997756cd9d9d3",
+    "engine/ADTS_Motor_Integrado_v0.18/ADTS_Motor_Independente_v0.17/hf_gradient.py": "525ca6730a7f8e26467428370fcd48f5215e2467b3e62df1bc4bebb200a69a7f",
+    "engine/ADTS_Motor_Integrado_v0.18/ADTS_Motor_Independente_v0.17/lda.py": "dec213d1f190ecf5ea923b9ff03721cd2d1acfef71c76bb81565419b89163c83",
+    "engine/ADTS_Motor_Integrado_v0.18/ADTS_Motor_Independente_v0.17/saddle_reference.py": "97c1dc8312164aa7d47234afd9a58800068daf372575dbb796d25ab4c1752b70",
+    "engine/ADTS_Motor_Integrado_v0.18/ADTS_Motor_Independente_v0.17/smooth_solvent_r4.py": "f95a3ebfca0177da352dbd423da30b4eca7cb16adeb9138e6ed7d194365a4773",
+    "engine/ADTS_Motor_Integrado_v0.18/ADTS_Motor_Independente_v0.17/solvent.py": "6be191bb1eb7c10308ebc99580fb3271a743d58096dc0b9492e7bb70a4d3ad3e",
+    "engine/ADTS_Motor_Integrado_v0.18/ADTS_Motor_Independente_v0.17/solvent_gradient_r5.py": "4e060c3bcda482e3436fae34a00838ef9bcb06bf11c003c830a5e08c25f96cf9",
+    "engine/ADTS_Motor_Integrado_v0.18/ADTS_Motor_Independente_v0.17/spin_xc_r5.py": "af043c7f7f28b2b1dd5d7d25ce8dd88f7dca2d8131370569df193d82880dd9c6",
+    "engine/ADTS_Motor_Integrado_v0.18/ADTS_Motor_Independente_v0.17/xc_r5.py": "a26891e8b9b78ad5f461b7618d766fbed9fc9769afd51637e88e03b22c7e1c73",
+    "engine/R10/bootstrap_r10.py": "569c2980c669f2e1ec2a9839bf5c6665fe0ef2c374aa8c00392316867027ec1b",
+    "engine/R11/bootstrap_r11.py": "41cc291ded33d5a758db98b303b7964cc50a597ee5b8481a64489b91a70c68eb",
+    "engine/R11/surface_r11.py": "8831352d686940cd4426907c5c833c4cf7f051be21dc8dc22f160f309988907d",
+    "engine/R12/adjoint_r12.py": "fd4e6ff978bec69eebf6024a2e64bbfefa6a27c1418c4c90485ef17a601f2a4d",
+    "engine/R12/adjoint_r19.py": "abe8431c1d625f9b4e9cac79d73b9833a9eb37428811cc4b9f90b46d65105277",
+    "engine/R12/adjoint_r20.py": "56594214c0f0a7c8cffd255ea97a0950503bfae2fdecf5142eb624fb2aa2c2d3",
+    "engine/R12/atlas_sc02.py": "d98f4f7eb0b132e47617725e2d7db39cdb0321b9df212838151ebe16e1ee7082",
+    "engine/R12/bootstrap_r12.py": "c8746f1b6a50b29efb6cf12c4c3a629f07267ddb14b45506ad1f95972b1bc806",
+    "engine/R12/branch_heun_r21.py": "ce5a64c8287b947fd24963cb09e929656c22710aed79fe4e494b91532627df75",
+    "engine/R12/branch_r22.py": "b7efc0e2d89ca667797cb0e56e364e9bf4f0d26af006b8f985ac9ced296cee66",
+    "engine/R12/cavity_r16.py": "b961d30f218435340f739bcd0c8f19d955b8a7eea2ed0536a6d2eb559bba868c",
+    "engine/R12/contract_r28.py": "a29a90276bcf5100fe4fa1b8e3014697916d403ef41eee737cd051cae5b00e2f",
+    "engine/R12/contract_r30.py": "718978c7b9df7bd2bef53bea40518df1dec1f713ee82ea6f536f2b1505da03ae",
+    "engine/R12/core_r315.py": "82916ea6aab6650f8fd45adb2ffabc79874cbd01d726469b894ba2e3677e26f1",
+    "engine/R12/dispersion_r24.py": "021526be1bcbc0ee06a53bb3e1254f2ff1655cd036013fa3d641015f3c16313b",
+    "engine/R12/doctor_r22.py": "a6023d0fd1e422a1ac2787c4d4865855246e9a80219fae91ad32165885c3089b",
+    "engine/R12/energy_r23.py": "6b188712bc816dc434d5d409bbed41250761dcd85acf1f329643104172f48551",
+    "engine/R12/energy_r27.py": "0c7552426a55d6a43d2e7146df6675612b9447921746af9d133d8368935d43b9",
+    "engine/R12/energy_r28.py": "5f9887f6527b55adb78ba87a1ca8ad4d89d6fca956619a17e77e013651ff65d0",
+    "engine/R12/engine_r20.py": "d8d6d6c5a856d2ad9ecba7ee9b68a09731c0ca067d38dc523ff8e33c71d6c788",
+    "engine/R12/engine_r23.py": "f2d3777f3ceacc8e033d9a12770337fefed71dcc23ee7a1930810f30b9a2c7d8",
+    "engine/R12/engine_r24.py": "4be5ad6a9ef01e82cdf6e7c97850f44c3ae7c600501dd03861c89566f9256381",
+    "engine/R12/engine_r26.py": "9a268626b7487963b1f2b567860710283854ca8902c324c3f331b918f52a3f9a",
+    "engine/R12/engine_r28.py": "8757323cf69ec9e35313351d8db29e1822c6a1aaae4c7779a2e83ad8f1f690b3",
+    "engine/R12/eri_control_r20.py": "2e3a5a6115b7792f3fc9ec7656f10a284f35c7a7da475136aee62401a9bc401b",
+    "engine/R12/eri_control_r312.py": "c665fbdb3530f845cc9c4a5e72768c613281eea864b34b18e3de9a74a582c655",
+    "engine/R12/eri_kernel_r19.py": "f3f77d90a9921ce31ef07da8225ff94aef59cde94ae75747294083a79d1b5e99",
+    "engine/R12/eri_kernel_r312.py": "f1e7c190915626e69853628cc0492d8eda2daf468d502b3b120596fb6b1c6df2",
+    "engine/R12/frame_r313.py": "a1cc3ceffcfee9f369d5fac0c389aad6c1790cf8ac2634e88178a561570b43f3",
+    "engine/R12/frame_sc01.py": "adcb8bb2b0919200e947efad320f07fcb2ecca9965948b750ec1e95cbe578f2f",
+    "engine/R12/freq_r314.py": "4f5ad8f136ab4e2c97f2ea077ccd24014290047a7a892a060e8c51a9f1be0378",
+    "engine/R12/gradient_r20.py": "af84213a1681899271e3355c53738c4d5648e9e51f9bf6901b6231335543805b",
+    "engine/R12/gradient_r23.py": "76cae89ac1ac119f4886bc0f1716c5d9776949a7bde823891cb382ccfc8a3362",
+    "engine/R12/gradient_r24.py": "83304596d094621d76b2b48c144d9529b707842a3aaaaa1a292d31725db7daad",
+    "engine/R12/gradient_r26.py": "34823b2fcd49403decf6b35313e5ae572d80bb0b91ef6c9f183126780dfedb11",
+    "engine/R12/gradient_r28.py": "406221a017c2fecf7d2ee75f3b27598456f89a92dd4f04654885a22e1fee5db6",
+    "engine/R12/grid_derivative_r18.py": "56fd121a0b17ef0ad65b009109531670e77032a6a4a07823f6d8273b029eec1c",
+    "engine/R12/grid_kernel_r17.py": "c136739bfe349279ffbcf34878123f6011f94bb14737868fd57f692dd2a1206f",
+    "engine/R12/grid_r17.py": "10b77559dd5cbeac847e86eae44df82508c18d94171996ac86e6b222adda02ec",
+    "engine/R12/grid_r18.py": "f48d66eb2ae204d20f0e99b69f7e40aa72edc7aef4fbdeca27fc2adff37b65a6",
+    "engine/R12/hess_r314.py": "00b9fb66e70388853fb83541a43060aa819260abacaf14a9fc836c763289a6dc",
+    "engine/R12/identity_r22.py": "c26684e729eb10cef71d5f06692e6b2b055e795e041a277ad6507c99aa0aee0f",
+    "engine/R12/input_r13.py": "0b4b584b0e5cda035b12c05507c27d2c5ee2114a32d0a31ee67e054623746b3f",
+    "engine/R12/input_r27.py": "62bec09a8ea4595333df2f2f4bffafaab4f8247d226fb5c93bc2660bbfa92f23",
+    "engine/R12/integrated_r314.py": "e1577ae2d63469796b4a5dd4c9249aaf7dea72a831e9aa6aaa6bad4f0d53ab17",
+    "engine/R12/internals_r22.py": "159f4f0a5e3a2dac28a3151a536e7cfd9ca20b855327ea85415291be019ad03a",
+    "engine/R12/irc_r314.py": "bae5556662cde9c0d24145a83b88a71aae1ab8354b711339b83f6cac622f789a",
+    "engine/R12/lr_cholesky_r26.py": "962ec3e331ffb1d003d8c5882abbc2df7999084e0b3bb13338507a2655a985d6",
+    "engine/R12/lr_exchange_r25.py": "c7d26fc1147c19dea42a4dcb93f051341210dc96f4e92e7774aa33b43732e50d",
+    "engine/R12/memory_r18.py": "e3729f3a969637fc83952cee61b68461332cd1b5006ddc3102f96aa26b1d01a6",
+    "engine/R12/molecular_math_r21.py": "443b5ef942664959bf13dd1989e41ca4c2f5467215c1088dd4dbff4bfb5ff7f1",
+    "engine/R12/molecular_math_r22.py": "2e55a9bca0fdfcc80d48375b7f3ee447f01a3ba6e5c27cb74c7f44cef637908d",
+    "engine/R12/native_dispatch_r314.py": "228ba4f84f3de3a2298a50e22292565d566c02c19889fbf00436636173d6a023",
+    "engine/R12/nonpolar_r16.py": "a25cc06b75438351c07388e3c6932dca33819c04feb525309aff2d7d0f743b7e",
+    "engine/R12/optts_r314.py": "034eab91292ba3edf43f833a1bbeb9cfa3a2b13407d3fc95c95b135bc1903ad6",
+    "engine/R12/oracle_r27.py": "41e4c44ed4e432b9d17f9e214e980fbf936398e6d0c938f22249c14537b3dcf1",
+    "engine/R12/oracle_r30.py": "512009c2a6b4355207a4e63bb10be1f4bd9fddd08d9c03517d44089dbf572f7e",
+    "engine/R12/oracle_r312.py": "01b2f0a3d480e852e15d8e7ba2d806ea7a5ba5eede7ffe57c9162825d698e7e7",
+    "engine/R12/oracle_r313.py": "a9d2c9a34e34359c3fa2585319a51152382d27793a1109256e94e726aabe2404",
+    "engine/R12/orbital_r18.py": "654ad513fc4a91ebe91e36da2c1a2511b454fe2dacaa9d9f5736362082c4e267",
+    "engine/R12/packed_eri_r12.py": "1c94921548123c5f57970981395110a952ba5ad501486bcc9c7429e15dc7addb",
+    "engine/R12/packed_eri_r20.py": "617c02d7a0bd1a19c63bbea2adb47c1e5c4e235a973b0962cda7fdb2e968775c",
+    "engine/R12/pes_r12.py": "324e79663209436db951122c18c50aee16beebb8e7bcc6ef9f6dba16584c42c9",
+    "engine/R12/pivots_r20.py": "88d0d97b588802e1a750364e9475c432effcdcaa7c2dfe4f111b169e72f67a39",
+    "engine/R12/r22_local_reference.py": "af197f24905a214ec01d8c608f12bf41401f907a1dce9c9cfdcbb7a0592e157b",
+    "engine/R12/range_kernel_r25.py": "a689bcff0f60051137ba4700ad928f8c69d95efacc22ff5b39941313643ff77b",
+    "engine/R12/report_r13.py": "9bc68ec845ee52f22406f59a9c8c3257d9a9812d8c8b88cf78df95dd00225ff3",
+    "engine/R12/report_r27.py": "5bba9b14348a76c98f5ca3a47743cec6e4bcaa9d3f9cd798d4ed4c254b79f2e9",
+    "engine/R12/resources_r12.py": "a4a472aa8ee7f4b7fb06a0bc22701ce05d24d020ff23ebf8a98e5d41f1b58174",
+    "engine/R12/response_sc02.py": "02faa382074758d402203305e5475dd9464bab2c01ef6204d08ec6997d9aaa4f",
+    "engine/R12/run_r30.py": "775ddf3b8010ed537fc12f9cc9dcd9edbf59cd0e6b959f63132ed277a59d5ecc",
+    "engine/R12/run_r312.py": "1ff953729e4be3ecb7329ad0c887d60ef947844f03bb5c37c27eee1d968d42ba",
+    "engine/R12/run_r314.py": "1908c4d3b0597643303e46abf9264e469c96e611073fe7ee11676f8252f71fe2",
+    "engine/R12/run_r314_driver.py": "21f2561aa2967525a6d570ab744c6382fe0060bb205dfdc335efcc93cd66e3b3",
+    "engine/R12/run_sc01.py": "e03034cd16673772be31ccd1f788ba3a7b832aa7f65c03e454164525ec463e8c",
+    "engine/R12/scf_control_r17.py": "0373bdfadae74a98184cfc963a67a86901cbdcebd2980da4f05e7e6ea69f8d03",
+    "engine/R12/solv_kernel_r15.py": "d5e1eb1f100f951337bc0ed82c5f24f2c5b3ea4097087afd6c192d8a515a7539",
+    "engine/R12/solv_sc02.py": "b1feaba11e3e896d2748179cf37d5030475413fc3ebba6441f3f25ea1334abfe",
+    "engine/R12/solvent_r16.py": "46b53edd7c8d668c2386db56ae5acd87ad2f92a677ca1b2bf1921eeb9a3cb841",
+    "engine/R12/solvent_r28.py": "0a63ac9b13044813f4eaebfa460daa4585af089ce9ed592bf5ef006a600d1723",
+    "engine/R12/standard_r27.py": "6a57a9167cbcd8b88f5a6c6c1d4f580a4b3745bd0da42c704fb6ece3d426f188",
+    "engine/R12/surface_r16.py": "3c3605211c95fb6970c2d4fc62f8d1f2560ae0373bdca28b51ab9fd4cb3c3bc2",
+    "engine/R12/surface_sc01.py": "20f0e9c99bc1af1df29d78b4d2dd89305f40eafb3e87e86e24c8046c6ad3ce5d",
+    "engine/R12/surrogate_r21.py": "f8f116f0b8a0549fab6c449f7c33632426fd711ef2e53a51726a2a3a2d24ece6",
+    "engine/R12/surrogate_r22.py": "7240f0856e590108419b3aad17ada1dfb6963f408bc4ebaea744aaab41cefb8f",
+    "engine/R12/transport_r18.py": "43d788cba65630cf82a9a2211a5dcd4aeecb25b7a96781b85c67ed06cc2bd5d9",
+    "engine/R12/vibrations_r21.py": "45ea96154ae10b49f670cf8e16a6f8a3d06787298cbf9fc8c36f09569bcdb035",
+    "engine/R12/vibrations_r22.py": "a3d3933dbe51a657f6e84e1c232aae439f97fb9e3e1623caf6c18decc871fc96",
+    "engine/R7_base/basis_r7.py": "7ec17fcd96884cb223e5fd1b43a461eb087da33e0de5d0cf0b1679808372fbc0",
+    "engine/R7_base/gaussian_general_r7.py": "a6d5efda0923649001bc39e243a51935d0c7a7e95d71292ae32a01dffe1ff253",
+    "engine/R7_base/input_r7.py": "7470198114ef384ac46984ed8ac0f103f3b7aae3f2284c22ecf676f910ee5b21",
+    "engine/R7_base/paths_r7.py": "d8abac654d29331084ea7b39e20ffe6ecd443d4820d1719f665cd7d05b58f9c2",
+    "engine/R7_base/resources_r7.py": "ee9998bce33a7cf03cc2340723907a827656ef119d103b5d9ea2f459516adf2e",
+    "engine/R9/bootstrap.py": "3f8bd0d689ae663ade66acafdba65b4d1424c8720c18bcf2eb33ec97e23b859e",
+    "engine/R9/chol_adjoint_r9.py": "547b715befc2ef7e077c19300be09ddb8d8ed48d83ee925abae8f99fdff1c766",
+    "engine/R9/engine_r9.py": "4e218668728588ec92ffaa39134b3a6e4a0435a7650a51e959ac90304e22f5e3",
+    "engine/R9/gradient_r9.py": "e0bcb50b138f805d373b100233876d957397d9bc122d1dbe86f88ac409ab3d0f",
+    "engine/R9/grid_derivative_r9.py": "975bde51367812b6c48edfedc97dd85cf21e9fc4a0d04187a68be6578099ca95",
+    "engine/R9/grid_r9.py": "ad70da1d58b5b952fd941efcbdea39f6867a9ea50e3a2323dd4c4cc09e986939",
+    "engine/R9/idpp_r9.py": "37dda8bfefc3748167927f254a633990c195c83036719b5af2dbc819a890338d",
+    "engine/R9/packed_eri_r9.py": "499950a58cb867a43102dd8446e22638d748016f3dd7d60d7f20da6ed8e514cf",
+    "engine/R9/search_r9.py": "f8be9a27d329dd306cc2ecbe9424759b6b49c2009143b4a390f253e4f047ba8f",
+    "engine/R9/solvent_derivative_r9.py": "fa992678bb68469b7d1962d52bfa3c2dfab6e2fa426e7fd8edfb452929123114",
+    "engine/R9/solvent_r9.py": "242bae72a1ebdfd76f88243ca89482befc91ed02309eb1a697890035bfadacb7",
+    "research/im01/implicit.py": "caf2e98e8a707b83b3d1963b274f06902d659ad7b8edbb746b493e865bd6b93e",
+    "research/im01/periodic.py": "18423986d5f02e4c221e2a094500182da5f0dfbffcadacab1ccdafbdd498f6d8",
+    "research/im01/qualification.py": "00bb7cca10976578c855a87ed0a9963726dc5f41faa6d1b59e3b32f76cc0ccbc",
+    "research/im01/run.py": "20ba91bcbf29fc07d8940d43bbacfb034c7a09bc8b5285b8dfb2757f132fdf5a",
+    "research/im01/run315.py": "ac1acab7a3476d9592fb29eef2d12f666d71dd413899f055a9ad7770a39e5685",
+    "research/im01/sc02_profile.py": "ce6b864c45cb8565e96812d7cb269d0e12a35f52ffb79678615c610a2a4a6339",
+    "research/im01/stiff.py": "db6280e7c852fa4de30e627c9966c2e4852a1d18dc178a7eaed549d4e9be64e2",
+    "research/im01/syntax.py": "5d2a905930e039f909f16f352c61d4f96042538f2790d73424687e8668aa87fd",
+    "research/im01/workflow.py": "22a181250f22e22c8e87f03731441a49d263d2047fbc2dd60656cd0274d8d3f1",
+    "research/q021/curved.py": "d8efdb3a8b372165bfad5319e190d96e5fd1cfa21a7ffc4b06ee4b40517ef74e",
+    "research/q021/internal_chart.py": "3df77d83dccee186295ca1cf3c5ad749d84c3cf994dc68c3445bc36e9bfb1e88",
+    "research/q021/molecular.py": "1deb82478e7917aa0d65efd216726ff66dd650e153c2f98485ffca1c7bca8929",
+    "research/q021/optts_metric_r314.py": "c91e3d031e792d461cffef539868f3565038df586c9e455d46b16e7fcc802938",
+    "research/r3153/advanced.py": "b82a74f7b32f50ca138ab470ac1ddc2dbeda2e7cc9acf785dd011ce100d93011",
+    "research/r3153/generation.py": "1631f444cc5e266ee8c1359a69f092cf53122a84220aa2a79436d9293c5b97db",
+    "research/r3153/portfolio.py": "8edc516a90fb92c306dc1324c1f5d717c2465bf4da2bc67b12d216c81cd88220",
+    "research/r31531/bridge.py": "7cd408f8cf4a1b6a98bccb6262b5a22cf915a65d89144a6c018ec137526b159b",
+    "research/r31531/coordinates.py": "d20cbe3a95b511b3820fff57a6b823724d87be39a68e9f5810d69cef04a1df76",
+    "research/r31531/reduced.py": "1eb9b05e4967fff00e054abba963b8df495a7dd9e9f99c729f29a48abacd0b36",
+    "research/r31531/refinement.py": "1c290aa236a5988986b4bc235586eaf3c13d0a6e5864f356db6bafec11a791e7"
+  },
+  "source_bytes": 17973401,
+  "source_files": 1371
+}
