@@ -24,7 +24,7 @@ def manifest(path,els,d,task):
     if (m.get('charge'),m.get('multiplicity'))!=(d['charge'],d['mult']):raise ValueError('charge or spin mismatch')
     if type(m.get('budget'))!=int or m['budget']!=d['budget'] or m['budget']<=0:raise ValueError('budget mismatch')
     if m.get('source') not in ('guess','reactant','pair'):raise ValueError('source')
-    if m.get('variant','combined') not in ('combined','fifo','memory','recovery','rechart'):raise ValueError('variant')
+    if m.get('variant','combined') not in ('combined','fifo','memory','recovery','rechart','refined'):raise ValueError('variant')
     atoms=m.get('atoms',[])
     if not isinstance(atoms,list) or len(atoms)!=len(els) or any(not isinstance(a,dict) or set(a)!={'id','element'} for a in atoms):
         raise ValueError('atom map')
@@ -117,9 +117,13 @@ def run(s,x,task,m,folder):
                 return report
             try:
                 epoch_start=len(rec)
-                r=local(red,np.zeros(Q.shape[1]),rec,prior=v,variant=variant,verify=verify,
-                        limit=limit,retract=retract,gtol=pol.gtol,h=pol.h,ctol=pol.ctol,maxiter=min(28,pol.maxiter))
-                y=red.unpack(r['z'])
+                if variant=='refined':
+                    from bridge import optimize
+                    r,y=optimize(s,o,y,Q,v,rec)
+                else:
+                    r=local(red,np.zeros(Q.shape[1]),rec,prior=v,variant=variant,verify=verify,
+                            limit=limit,retract=retract,gtol=pol.gtol,h=pol.h,ctol=pol.ctol,maxiter=min(28,pol.maxiter))
+                    y=red.unpack(r['z'])
                 # Post-hoc opt-in repair. A finite chart boundary is not SCF failure.
                 # Only rebase at the accepted iterate, never at a rejected trial.
                 events=rec[epoch_start:]
@@ -140,7 +144,7 @@ def run(s,x,task,m,folder):
                         y=red.unpack(r['z'])
                 a['termination']=r['status']
                 if r['status']!='index1':
-                    if i==0 and s.budget-s.calls>=6*Q.shape[1]+18:
+                    if variant!='refined' and i==0 and s.budget-s.calls>=6*Q.shape[1]+18:
                         rec.append(dict(action='fresh_chart_Q02',cause=r['status'],calls=s.calls))
                         fallback=workflow(s,y,'optts','Q02')
                         if fallback['local']:y=fallback['x']

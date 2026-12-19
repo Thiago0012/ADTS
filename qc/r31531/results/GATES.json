@@ -1,0 +1,272 @@
+{
+  "release": "R31.5.3.1",
+  "base": "e5337268ae31c9f0cc804d23f4cd84bf957b3d1f",
+  "decision": "EXPERIMENTAL_LOCAL_ONLY",
+  "default": false,
+  "regression_tests": 16,
+  "reserved": {
+    "Q02": {
+      "success": 16,
+      "N": 42,
+      "false": 0,
+      "calls": 4331,
+      "censored": 1
+    },
+    "AB": {
+      "success": 17,
+      "N": 42,
+      "false": 0,
+      "calls": 3444,
+      "censored": 2
+    },
+    "3153": {
+      "success": 17,
+      "N": 42,
+      "false": 0,
+      "calls": 3415,
+      "censored": 1
+    },
+    "full": {
+      "success": 23,
+      "N": 42,
+      "false": 0,
+      "calls": 3448,
+      "censored": 1
+    },
+    "central": {
+      "success": 21,
+      "N": 42,
+      "false": 0,
+      "calls": 3692,
+      "censored": 3
+    },
+    "no_memory": {
+      "success": 20,
+      "N": 42,
+      "false": 0,
+      "calls": 3141,
+      "censored": 1
+    },
+    "no_probe": {
+      "success": 20,
+      "N": 42,
+      "false": 0,
+      "calls": 3097,
+      "censored": 1
+    },
+    "no_normal": {
+      "success": 17,
+      "N": 42,
+      "false": 0,
+      "calls": 2782,
+      "censored": 1
+    },
+    "accepted_only": {
+      "success": 20,
+      "N": 42,
+      "false": 0,
+      "calls": 3121,
+      "censored": 1
+    }
+  },
+  "reserved_MR": {
+    "rejected": 66,
+    "probes": 33,
+    "corrections": 161,
+    "improved": 157,
+    "escape": 3
+  },
+  "benchmarks": {
+    "SC02": {
+      "Q02": {
+        "Eg": 145,
+        "cpu_s": 487.76058038200006,
+        "wall_sum_s": 578.5799644310027,
+        "peak_KiB": 661852,
+        "successes": 1,
+        "MR_reduction_pct_Eg": 45.51724137931035,
+        "MR_reduction_pct_cpu_s": 38.32331571169711,
+        "MR_reduction_pct_peak_KiB": -0.0682932135885439
+      },
+      "AB": {
+        "Eg": 93,
+        "cpu_s": null,
+        "wall_sum_s": null,
+        "peak_KiB": null,
+        "successes": 2,
+        "MR_reduction_pct_Eg": 15.053763440860212
+      },
+      "3153": {
+        "Eg": 128,
+        "cpu_s": 461.73266570400006,
+        "wall_sum_s": 550.2947167609818,
+        "peak_KiB": 661860,
+        "successes": 2,
+        "MR_reduction_pct_Eg": 38.28125,
+        "MR_reduction_pct_cpu_s": 34.84659509928326,
+        "MR_reduction_pct_peak_KiB": -0.06708367328438491
+      },
+      "full": {
+        "Eg": 79,
+        "cpu_s": 300.834553245,
+        "wall_sum_s": 411.238935640984,
+        "peak_KiB": 662304,
+        "successes": 2,
+        "MR_reduction_pct_Eg": 0.0,
+        "MR_reduction_pct_cpu_s": 0.0,
+        "MR_reduction_pct_peak_KiB": 0.0
+      }
+    },
+    "gas": {
+      "Q02": {
+        "Eg": 73,
+        "cpu_s": 41.628172097,
+        "wall_sum_s": 62.315513617009856,
+        "peak_KiB": 383208,
+        "successes": 2,
+        "MR_reduction_pct_Eg": 13.698630136986301,
+        "MR_reduction_pct_cpu_s": 3.7350625349991007,
+        "MR_reduction_pct_peak_KiB": -0.05636625540177409
+      },
+      "AB": {
+        "Eg": 73,
+        "cpu_s": 41.235546684,
+        "wall_sum_s": 52.006142472004285,
+        "peak_KiB": 383392,
+        "successes": 2,
+        "MR_reduction_pct_Eg": 13.698630136986301,
+        "MR_reduction_pct_cpu_s": 2.818473235983443,
+        "MR_reduction_pct_peak_KiB": -0.008346548702120593
+      },
+      "3153": {
+        "Eg": 72,
+        "cpu_s": 41.103372761,
+        "wall_sum_s": 51.701340692001395,
+        "peak_KiB": 382356,
+        "successes": 2,
+        "MR_reduction_pct_Eg": 12.5,
+        "MR_reduction_pct_cpu_s": 2.5059717848198826,
+        "MR_reduction_pct_peak_KiB": -0.27932084235633425
+      },
+      "full": {
+        "Eg": 63,
+        "cpu_s": 40.073333837,
+        "wall_sum_s": 50.3938277559937,
+        "peak_KiB": 383424,
+        "successes": 2,
+        "MR_reduction_pct_Eg": 0.0,
+        "MR_reduction_pct_cpu_s": 0.0,
+        "MR_reduction_pct_peak_KiB": 0.0
+      }
+    },
+    "all": {
+      "Q02": {
+        "Eg": 218,
+        "cpu_s": 529.388752479,
+        "wall_sum_s": 640.8954780480126,
+        "peak_KiB": 661852,
+        "successes": 3,
+        "MR_reduction_pct_Eg": 34.862385321100916,
+        "MR_reduction_pct_cpu_s": 35.60348883771888,
+        "MR_reduction_pct_peak_KiB": -0.0682932135885439
+      },
+      "AB": {
+        "Eg": 166,
+        "cpu_s": null,
+        "wall_sum_s": null,
+        "peak_KiB": null,
+        "successes": 4,
+        "MR_reduction_pct_Eg": 14.457831325301207
+      },
+      "3153": {
+        "Eg": 200,
+        "cpu_s": 502.836038465,
+        "wall_sum_s": 601.9960574529832,
+        "peak_KiB": 661860,
+        "successes": 4,
+        "MR_reduction_pct_Eg": 29.000000000000004,
+        "MR_reduction_pct_cpu_s": 32.20297253898421,
+        "MR_reduction_pct_peak_KiB": -0.06708367328438491
+      },
+      "full": {
+        "Eg": 142,
+        "cpu_s": 340.907887082,
+        "wall_sum_s": 461.6327633969777,
+        "peak_KiB": 662304,
+        "successes": 4,
+        "MR_reduction_pct_Eg": 0.0,
+        "MR_reduction_pct_cpu_s": 0.0,
+        "MR_reduction_pct_peak_KiB": 0.0
+      }
+    }
+  },
+  "censored_cases": [
+    [
+      "trans",
+      "Q02",
+      "budget_exhausted"
+    ]
+  ],
+  "certified_max": {
+    "grad": 4.096758443985543e-06,
+    "MW": 2.600224311937511e-05,
+    "dE_Eh": 1.1965539670200087e-11,
+    "max_delta_cm1": 0.01616293449751538
+  },
+  "min_overlap": 0.9999999999451442,
+  "replay_verified": [
+    "HCN_AB",
+    "HCN_ADV",
+    "HCN_MR",
+    "HCN_Q02",
+    "NH3_AB",
+    "NH3_ADV",
+    "NH3_MR",
+    "NH3_Q02",
+    "cis_AB",
+    "cis_ADV",
+    "cis_MR",
+    "cis_Q02",
+    "trans_AB",
+    "trans_ADV",
+    "trans_MR",
+    "trans_Q02"
+  ],
+  "transfer": {
+    "SiOH4_590": {
+      "status": "DIRECTIONAL_ONLY",
+      "grid": 350,
+      "rank": 6,
+      "dimension": 21,
+      "projected_gradient_decrease_pct": 79.26965872415327
+    },
+    "SiOAl": {
+      "status": "DIRECTIONAL_ONLY",
+      "grid": 350,
+      "rank": 1,
+      "dimension": 42,
+      "projected_gradient_decrease_pct": 17.343168244425843
+    },
+    "SiOSi": {
+      "status": "DIRECTIONAL_ONLY",
+      "grid": 350,
+      "rank": 1,
+      "dimension": 48,
+      "projected_gradient_decrease_pct": 16.00330253543698
+    }
+  },
+  "budget": {
+    "limit": 1800,
+    "completed_new_Eg": 745,
+    "interrupted_in_flight": 3,
+    "archived_centres": 3,
+    "resume_imports_already_counted": 26
+  },
+  "open": [
+    "Global convergence and unresolved soft modes",
+    "Full SC02 TS recovery in Si systems",
+    "SC02 590 memory refusal in transfer cases",
+    "No IRC or mechanism claim",
+    "No demonstrated reduction in process peak memory"
+  ]
+}

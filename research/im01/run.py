@@ -103,6 +103,7 @@ def main(r315=False):
         if extra or args.from_ts or ab or args.optimizer!='Q02' or args.integrator!='bdf2' or args.overlap_driver!='evd':
             parser.error('Advanced requires a single input, EVD and default controls')
         sys.path.insert(0,str(root/'research/r3153'))
+        sys.path.insert(0,str(root/'research/r31531'))
         from portfolio import manifest,run as advanced_run
         spec=manifest(args.advanced,els,d,task)
         save_json(folder/'manifest.json',spec)

@@ -1,0 +1,11 @@
+72 matrices. Maximum residual 5.477757280996289e-14 near-duplicate rank 1
+Q02 42 16 4331 0
+AB 42 17 3444 0
+3153 42 17 3415 0
+full 42 23 3448 0
+[('quartic_2', 'iteration_limit'), ('residual_2', 'iteration_limit'), ('soft_2', 'unresolved'), ('alias_2', 'unresolved'), ('doublezero_2', 'unresolved'), ('quartic_7', 'iteration_limit'), ('residual_7', 'iteration_limit'), ('soft_7', 'unresolved'), ('alias_7', 'unresolved'), ('doublezero_7', 'unresolved'), ('quartic_17', 'iteration_limit'), ('residual_17', 'iteration_limit'), ('soft_17', 'unresolved'), ('alias_17', 'unresolved'), ('doublezero_17', 'unresolved'), ('trough_6_0.51', 'iteration_limit'), ('trough_21_0.51', 'iteration_limit'), ('trough_45_0.51', 'iteration_limit'), ('valley_45', 'budget')]
+central 42 21 3692 0
+no_memory 42 20 3141 0
+no_probe 42 20 3097 0
+no_normal 42 17 2782 0
+accepted_only 42 20 3121 0

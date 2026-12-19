@@ -1,0 +1,36 @@
+# Escopo, braços e reprodução
+
+Base R31.5.3 e5337268ae31c9f0cc804d23f4cd84bf957b3d1f. O perfil HF/STO-3G avalia o otimizador numa superfície fixa. O candidato não substitui o padrão. Na versão experimental, conservar a sintaxe de OptTS e alternar apenas o campo variant do manifesto ADTS-Advanced/1 para refined. Por exemplo, na raiz do checkout com Python e dependências nativas do ADTS, usando um diretório de saída novo
+
+    ./adts-r315 qc/r31531/inputs/cis/job.inp --advanced qc/r31531/inputs/cis/MR.json --out cis_mr
+
+O fluxo legado permanece acessível sem manifesto, com --optimizer Q02 ou --optimizer AB. O arquivo ADV.json seleciona a combinação R31.5.3 sem a extensão retrospectiva rechart. A opção refined reaproveita a geração anterior e o contrato de certificação. Para isolar o refinamento, as entradas desta campanha são do tipo guess. Não há busca de redes ou nova campanha de IRC. As trajetórias aquosas ativam explicitamente o SC02-G a 590 pontos, EVD, TightSCF, AdaptiveSCF, solver denso, sem alternar solvente. A representação matemática usa bohr, u, Eh, Eh/bohr e passo em bohr√u. O input XYZ usa Å.
+
+## Testes matemáticos e reserva
+
+O arquivo PLAN.md precede o desenvolvimento. O treino usou 3153101. Os dois protótipos descartados, v1 e v2, ficam com os resultados em history e raw. Treino e reserva têm o mesmo desenho, parâmetros e orientações amostrados separadamente. O arquivo FROZEN.sha256 fixa núcleo e gerador antes da reserva 3153107. O ensaio secundário stress.py é separado. Os hashes foram conferidos novamente ao fim.
+
+* mathsuite.py extrai por AST somente os geradores de qc/r3153/analytic.py e qc/q021/bench.py. O conjunto inclui as doze ravinas e vales históricos sob novas bases, sem fornecer a Hessiana exata a nenhum braço. A dimensão vai de 2 a 45. Nos demais casos, a Hessiana da solução é verificada por diferenças centrais adicionais de 10⁻⁶, fora da cota do otimizador, em todos os braços. Cada caso com alvo explícito requer também distância ≤0,002. A contagem de êxitos inclui no denominador doze controles sem sela resolvida. A verificação numérica em resolução distinta é uma salvaguarda, não uma demonstração para funções arbitrárias.
+* A etiqueta quartic da amostra congelada usa acoplamento k não nulo. O ponto inicial (1,0) é deslocado do vale e não constitui um mínimo exato. A reserva não foi alterada. O teste adicional stress.py usa k=0 para o mínimo exato e inclui anel pelos dois sentidos, índice dois degenerado, curvatura nula, limiar abaixo de ctol e pequena ondulação determinística. As rotações de um mesmo sistema não são amostras químicas independentes.
+* Cada braço analítico recebe 300 E/g e 36 iterações nominais. Q02 usa refine, AB o núcleo de Q02.1 com Hessiana central cobrada, 3153 a busca local anterior e full o candidato. Os quatro recebem a mesma informação de eixo. Não há gerador de candidatos nas comparações de núcleo. As quatro ablações retiram o ajuste multissecante em favor de Bofill, a correção de rigidez, as sondas seletivas e o uso de passos recusados. Uma quinta força o estêncil inicial central. Os arquivos completos incluem estados e razões de rejeição. A métrica de custo por êxito cobra também falhas. Wilson 95% é descritivo. Não se inferem populações químicas dos intervalos.
+* coordinates.py é uma API separada para transformar modelos e secantes entre carta afim e interna. O teste transport_test.py usa gradientes SC02 arquivados, Hessianas sintéticas e diferenças de gradiente em coordenadas internas. O teste de época móvel usa uma função quadrática manufaturada em carta de quatro átomos. Os dados desta etapa não contam como comprovação de Hessianas moleculares completas. O primeiro adaptador de teste não expôs o atributo calls. O erro e o controle corrigido foram preservados.
+
+## Pares moleculares
+
+Os mesmos pontos perturbados em 0,085 bohr√u foram usados nos quatro braços, com pesos congelados por semente 3153108 em inputs/*/ref.json. Os centros de referência são de qc/r315/results e qc/r3153/reference_data. A numeração de átomos é fixa. Orçamento lógico 100 E/g por caso, uma thread por execução, processos distintos, sem reaproveitar energia entre braços. Incluem-se os estênceis Q01 na cota. Os algoritmos retêm suas regras internas originais de iteração e reserva de orçamento, inclusive a reserva do Q02, e o novo braço não recorre a outro otimizador em caso de falha. Assim medimos custo do fluxo e também dos núcleos separadamente.
+
+A aprovação molecular exige certificado nativo Q01, um modo negativo resolvido e nenhum incerto, gradiente cartesiano ≤10⁻⁵, componente rígida ≤10⁻⁷ na métrica, ctol 10⁻⁶ e validação de centro IM01. audit.py usa o verificador de evidências IM01 para checar cada estêncil, projeção, métrica e frequências contra os registros. A mesma sela requer rotação própria, dMW ≤0,002, |ΔE| ≤10⁻⁶ Eh e overlap absoluto ≥0,99 para o modo isolado. Não se usa frequência imaginária isoladamente como prova. A energia eletrônica não é uma energia livre experimental.
+
+Cada tabela de desempenho contém tempo de parede, tempo de CPU em segundos, pico de RSS do processo em KiB e contagens. Houve concorrência por duas CPUs e JIT em processo novo. O tempo de CPU é a comparação menos sensível à concorrência, ainda dependente das condições da máquina. O processo cis AB foi interrompido após 26 E/g completas. A retomada importou exatamente os 26 registros do mesmo protocolo e executou mais 19. O custo lógico desse braço é 45. Tempos e memória do segmento retomado são parciais e excluídos de ganhos frente aos outros braços. As horas perdidas em avaliações interrompidas não foram estimadas. A análise separa chamadas completas de tentativas interrompidas.
+
+## Transferência e reprodução
+
+A prova de transferência é direcional. O planejamento de recursos do motor rejeitou 590 pontos para os três desafios. As avaliações separadas a 350 usam exclusivamente o SC02. Os centros da R31.5.2 foram validados pela chave de points.py, parâmetros, hash do motor e dados eletrônicos completos. SiOH4_590 é o nome da geometria histórica, não a malha efetiva desta etapa. O script lê a malha do registro. Doze avaliações centrais mais um passo externo em Si(OH)₄, duas mais um passo em cada ponte. Os passos são escolhidos sem usar o gradiente final. Não são comparações moleculares de certificação e não demonstram conectividade, mecanismo ou convergência do otimizador em moléculas grandes. Não é lícito comparar quantitativamente o ensaio anterior de dez avaliações em SC01 como se fosse a mesma superfície.
+
+Para conferir as evidências sem executar o motor eletrônico, extraia raw.tar.xz em uma pasta vazia ou use o diretório descompactado do ZIP. Aponte FAST e LAB para a pasta que contém raw. Use o mesmo ambiente Python do ADTS e fixe OPENBLAS_NUM_THREADS=1, MKL_NUM_THREADS=1, OMP_NUM_THREADS=1 e NUMBA_NUM_THREADS=2. No checkout experimental, confira FROZEN.sha256 a partir da raiz. Em uma cópia de trabalho execute
+
+    python qc/r31531/audit.py --final
+    python qc/r31531/directional.py
+    python qc/r31531/checkpoints.py
+
+O último comando permite apenas replay. transfer.py e molecules.py são executores de produção e podem gerar custos eletrônicos. Não são necessários para conferir dados. O repositório não contém credenciais da campanha.
