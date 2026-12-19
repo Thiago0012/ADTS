@@ -1,0 +1,8 @@
+seed,status,logical,matched,physical
+G2s_0_NH3,index1,45,True,0
+G2s_1_NH3,index1,46,True,0
+G2s_2_NH3,index1,48,True,0
+G2s_3_NH3,index1,47,True,0
+G2s_4_HCN,index1,26,True,0
+G2s_5_trans,budget_exhausted,64,False,0
+G2s_6_cis,index1,54,True,0

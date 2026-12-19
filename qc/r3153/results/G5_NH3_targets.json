@@ -1,0 +1,78 @@
+{
+  "mapped": {
+    "match": true,
+    "trials": [
+      {
+        "match": true,
+        "R": 5.589181624706228e-06,
+        "P": 5.5733611236757015e-06,
+        "relative_errors": []
+      },
+      {
+        "match": false,
+        "R": 2.538624370602988,
+        "P": 2.538624355790466,
+        "relative_errors": []
+      }
+    ]
+  },
+  "correct": {
+    "match": true,
+    "trials": [
+      {
+        "match": true,
+        "R": 5.589181624706228e-06,
+        "P": 5.5733611236757015e-06,
+        "relative_errors": [
+          -1.7142997477723289e-07
+        ]
+      },
+      {
+        "match": false,
+        "R": 2.538624370602988,
+        "P": 2.538624355790466,
+        "relative_errors": [
+          -1.6917021355420855e-07
+        ]
+      }
+    ]
+  },
+  "same_side": {
+    "match": false,
+    "trials": [
+      {
+        "match": false,
+        "R": 5.589181624706228e-06,
+        "P": 2.538624370602988,
+        "relative_errors": []
+      },
+      {
+        "match": false,
+        "R": 2.538624370602988,
+        "P": 5.589181624706228e-06,
+        "relative_errors": []
+      }
+    ]
+  },
+  "wrong_goal": {
+    "match": false,
+    "trials": [
+      {
+        "match": false,
+        "R": 5.589181624706228e-06,
+        "P": 5.5733611236757015e-06,
+        "relative_errors": [
+          -0.7561021431744896
+        ]
+      },
+      {
+        "match": false,
+        "R": 2.538624370602988,
+        "P": 2.538624355790466,
+        "relative_errors": [
+          -0.7561021426233385
+        ]
+      }
+    ]
+  }
+}

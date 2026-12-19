@@ -1,0 +1,74 @@
+index1 0 new E/g, 17 imported
+PASS G2_HCN_ADV exact replay
+index1 0 new E/g, 31 imported
+PASS G2_NH3_ADV exact replay
+index1 0 new E/g, 29 imported
+PASS G2_cisW_ADV exact replay
+index1 0 new E/g, 29 imported
+PASS G2_cis_ADV exact replay
+index1 0 new E/g, 29 imported
+PASS G2_trans_ADV exact replay
+index1 0 new E/g, 31 imported
+PASS G2_water_ADV exact replay
+index1 0 new E/g, 45 imported
+PASS G2p_0_NH3_ADV exact replay
+index1 0 new E/g, 45 imported
+PASS G2p_1_NH3_ADV exact replay
+index1 0 new E/g, 48 imported
+PASS G2p_2_NH3_ADV exact replay
+index1 0 new E/g, 46 imported
+PASS G2p_3_NH3_ADV exact replay
+index1 0 new E/g, 26 imported
+PASS G2p_4_HCN_ADV exact replay
+index1 0 new E/g, 44 imported
+PASS G2p_5_trans_ADV exact replay
+index1 0 new E/g, 54 imported
+PASS G2p_6_cis_ADV exact replay
+index1 0 new E/g, 45 imported
+PASS G2s_0_NH3_ADV exact replay
+index1 0 new E/g, 45 imported
+PASS G2s_1_NH3_ADV exact replay
+index1 0 new E/g, 48 imported
+PASS G2s_2_NH3_ADV exact replay
+index1 0 new E/g, 46 imported
+PASS G2s_3_NH3_ADV exact replay
+index1 0 new E/g, 26 imported
+PASS G2s_4_HCN_ADV exact replay
+index1 0 new E/g, 44 imported
+PASS G2s_5_trans_ADV exact replay
+index1 0 new E/g, 54 imported
+PASS G2s_6_cis_ADV exact replay
+index1 0 new E/g, 54 imported
+PASS G2w_cisW_ADV exact replay
+index1 0 new E/g, 47 imported
+PASS G2w_water_ADV exact replay
+index1 0 new E/g, 17 imported
+PASS G3_AlOH_ADV exact replay
+inconclusive 0 new E/g, 53 imported
+PASS G3_SN2_ADV exact replay
+index1 0 new E/g, 137 imported
+PASS G3_SN2_rechart_ADV exact replay
+index1 0 new E/g, 29 imported
+PASS G3_SiH2O_ADV exact replay
+insufficient_for_certificate 0 new E/g, 10 imported
+PASS G3_SiOH4W_ADV exact replay
+index1 0 new E/g, 89 imported
+PASS G3_SiOH4_ADV exact replay
+index1 0 new E/g, 29 imported
+PASS G3_sc02_cis_ADV exact replay
+index1 0 new E/g, 29 imported
+PASS G3_sc02_trans_ADV exact replay
+index1 0 new E/g, 63 imported
+PASS G4_NH3_ADV exact replay
+index1 0 new E/g, 51 imported
+PASS G4_cartesian_ADV exact replay
+index1 0 new E/g, 31 imported
+PASS G4_goal_ADV exact replay
+index1 0 new E/g, 50 imported
+PASS G4_long_ADV exact replay
+index1 0 new E/g, 48 imported
+PASS G4_short_ADV exact replay
+connected 0 new E/g, 555 imported
+PASS G5_NH3_ADV exact replay
+connected 0 new E/g, 1059 imported
+PASS G5_long_ADV exact replay

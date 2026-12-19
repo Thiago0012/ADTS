@@ -1,0 +1,83 @@
+05a73a57496baa67077cd266d1b7715c10585c57
+b1afd76f5016759c9e23fa39ceac013d590e3e73
+ancestry_OK
+7a74f033ee055f3e0b292225fd62d4c60c451635	refs/heads/main
+b1afd76f5016759c9e23fa39ceac013d590e3e73	refs/heads/research/r315-core
+05a73a57496baa67077cd266d1b7715c10585c57	refs/heads/research/r315-solv
+7b945375e1684d78424156085fdb0c500b2acdce2c6ada35052817013f515231  ADTS_R3153_OPTTS_ADVANCED.zip
+./ACERVO.md: OK
+./EXECUTION.md: OK
+./MASTER.md: OK
+./README.md: OK
+./TEST_RESULTS.txt: OK
+./historical/ADTS_R314_Q021_ACERVO.md: OK
+./historical/ADTS_R314_Q021_EXECUTION_GATES.md: OK
+./historical/ADTS_R314_Q021_OPTTS_MASTER.md: OK
+./historical/ADTS_R314_Q02_EXECUTION_GATES.md: OK
+./historical/ADTS_R314_Q02_OPTTS_IRC_MASTER.md: OK
+./historical/ADTS_R315_CORE_SOLV_MASTER.md: OK
+./historical/ADTS_R315_GEMINI_REVIEW_ADDENDUM.md: OK
+./historical/README.md: OK
+./reference.py: OK
+PASS: 100 random trust/secant cases, singular mode, directed step. No molecular tests.
+h2_opt smoke minimum_nuclear 300
+nh3_ts smoke index1_nuclear 300
+nh3_budget smoke incomplete 300
+water_d2 electronic gradient_computed 900
+water_gc2 electronic gradient_computed 900
+water_d3zero electronic gradient_computed 900
+water_d3bj electronic gradient_computed 900
+water_lc electronic gradient_computed 900
+sn2_hf sn2 gradient_computed 1800
+sn2_hf_ts sn2 gradient_computed 1800
+sn2_pbe0 sn2 gradient_computed 1800
+sn2_d3bj sn2 gradient_computed 1800
+sn2_search reactive index1_nuclear 14400
+sn2_hf_hess reactive index1_nuclear 14400
+sn2_sol0 angular gradient_computed 3600
+sn2_sol37 angular gradient_computed 3600
+sn2_sol71 angular gradient_computed 3600
+sn2_gas37 angular gradient_computed 3600
+sn2_gas71 angular gradient_computed 3600
+sn2_gas0 angular gradient_computed 1800
+test_budget_violation (__main__.TestQC.test_budget_violation) ... ok
+test_catalog (__main__.TestQC.test_catalog) ... ok
+test_energy (__main__.TestQC.test_energy) ... ok
+test_exit (__main__.TestQC.test_exit) ... ok
+test_expected_failure (__main__.TestQC.test_expected_failure) ... ok
+test_false_saddle (__main__.TestQC.test_false_saddle) ... ok
+test_gradient (__main__.TestQC.test_gradient) ... ok
+test_hessian (__main__.TestQC.test_hessian) ... ok
+test_missing_gradient (__main__.TestQC.test_missing_gradient) ... ok
+test_nonfinite (__main__.TestQC.test_nonfinite) ... ok
+test_rotation (__main__.TestQC.test_rotation) ... ok
+test_spectrum (__main__.TestQC.test_spectrum) ... ok
+test_summary_exit (__main__.TestQC.test_summary_exit) ... ok
+test_timeout (__main__.TestQC.test_timeout) ... ok
+test_valid (__main__.TestQC.test_valid) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.035s
+
+OK
+....
+----------------------------------------------------------------------
+Ran 4 tests in 0.018s
+
+OK
+.....
+----------------------------------------------------------------------
+Ran 5 tests in 0.014s
+
+OK
+...
+----------------------------------------------------------------------
+Ran 3 tests in 0.003s
+
+OK
+....
+----------------------------------------------------------------------
+Ran 4 tests in 6.925s
+
+OK
+full Q02 1 seed(s), plan passed

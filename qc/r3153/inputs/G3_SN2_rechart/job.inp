@@ -1,0 +1,26 @@
+! HF STO-3G OptTS AdaptiveSCF GridLebedev TightSCF
+%pal
+ nprocs 1
+end
+%maxcore 1800
+%resources
+ block 128
+ budget 175
+end
+%scf
+ chol_tol 1e-10
+end
+%geom
+ trust_radius 0.2
+ gtol 1e-5
+ hess_step 0.003
+ geom_maxiter 60
+end
+* xyz -1 1
+C 0 0 0
+H 1.0649999999999997 0 0
+H -0.53249999999999986 0.92231705503000005 0
+H -0.53249999999999986 -0.92231705503000005 0
+Cl 0 0 -2.3199999999999998
+Cl 0 0 2.3199999999999998
+*

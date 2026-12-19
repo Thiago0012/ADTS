@@ -1,0 +1,30 @@
+{
+  "ADV": {
+    "N": 2,
+    "success": 2,
+    "Wilson95": [
+      0.34238022750665303,
+      1.0
+    ],
+    "calls": 101,
+    "cost_success": 50.5,
+    "win": 2,
+    "loss": 0,
+    "censored": 0,
+    "unique": 2
+  },
+  "Q02": {
+    "N": 2,
+    "success": 0,
+    "Wilson95": [
+      0.0,
+      0.6576197724933469
+    ],
+    "calls": 128,
+    "cost_success": null,
+    "win": 0,
+    "loss": 0,
+    "censored": 2,
+    "unique": 0
+  }
+}

@@ -1,0 +1,27 @@
+! HF STO-3G OptTS AdaptiveSCF GridLebedev TightSCF ADTS-SOLV(Water-GC2)
+%pal
+ nprocs 1
+end
+%maxcore 1800
+%resources
+ block 128
+ budget 56
+end
+%scf
+ chol_tol 1e-10
+end
+%geom
+ trust_radius 0.2
+ gtol 1e-5
+ hess_step 0.003
+ geom_maxiter 60
+end
+%solvent
+ surface_n 590
+end
+* xyz 0 1
+O -0.70117535755240457 -1.1913503803830454e-05 -0.0037643708671741393
+O 0.70117535755019655 -0.00040533214058981247 0.0037425039494858084
+H -0.95990865136752157 0.9609508120700716 0.045208509505347105
+H 0.95990865140256432 0.96041219901592589 0.0554858591030431
+*

@@ -69,6 +69,7 @@ def main(r315=False):
     parser.add_argument('--replay-only',action='store_true')
     parser.add_argument('--plan',action='store_true')
     if r315:
+        parser.add_argument('--advanced',type=Path,help='ADTS-Advanced/1 experimental search manifest')
         parser.add_argument('--sc02',action='store_true',help='experimental Water SC02-G, dense HF/STO-3G TightSCF only')
         parser.add_argument('--overlap-driver',choices=('evd','ev','evr'),default='evd')
     args=parser.parse_args()
@@ -97,6 +98,15 @@ def main(r315=False):
         save_json(folder/'water.json',dict(profile=d['solvation'],nodes=d['surface_n'],epsilon=d['dielectric']))
     if d['gtol']>1e-5 or d['ctol']!=1e-6 or d['hess_step']!=.003:parser.error('invalid Q01 tolerances')
     x=np.array(d['geometry']);els=d['elements'];m=np.array(d['masses'] or [native.driver.MASS[e] for e in els])
+    spec=None
+    if r315 and args.advanced:
+        if extra or args.from_ts or ab or args.optimizer!='Q02' or args.integrator!='bdf2' or args.overlap_driver!='evd':
+            parser.error('Advanced requires a single input, EVD and default controls')
+        sys.path.insert(0,str(root/'research/r3153'))
+        from portfolio import manifest,run as advanced_run
+        spec=manifest(args.advanced,els,d,task)
+        save_json(folder/'manifest.json',spec)
+        args.optimizer='Advanced'
     seeds=[x]
     if extra and (args.from_ts or task not in ('optts','full')):parser.error('Seed requires OptTS')
     if len(extra)>=12:parser.error('at most 12 seeds')
@@ -144,7 +154,9 @@ def main(r315=False):
             (folder/'restart.json').write_bytes(data)
         with native.driver.threadpool_limits(limits=d['threads']):
             interval=ctrl.get('recalc_hess')
-            if task=='engrad':
+            if spec is not None:
+                r=advanced_run(s,x,task,spec,folder)
+            elif task=='engrad':
                 e,g=s.eg(x)
                 r.update(status='gradient',x=x,E=e,g=g,protocol=s.pid,accounting=s.accounting())
             elif extra:r=multi(s,seeds,task,args.optimizer,args.integrator,folder,interval)

@@ -1,0 +1,26 @@
+{
+  "retrospective": true,
+  "budget": 140,
+  "physical": 0,
+  "prefix_equal": true,
+  "costs": [
+    53,
+    137
+  ],
+  "decisions": [
+    "INCONCLUSIVE",
+    "LOCAL_INDEX1"
+  ],
+  "E_Eh": -948.1969766089858,
+  "freq_cm1": -562.0578293311783,
+  "grad_Eh_bohr": 6.418968528751053e-08,
+  "r_CCl_angstrom": [
+    2.1887084292066996,
+    2.1887084291906413
+  ],
+  "d_r_CCl_dq": [
+    -0.3112813360761635,
+    0.3112813203820508
+  ],
+  "min_singular": 0.9999940517947266
+}

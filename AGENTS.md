@@ -11,3 +11,8 @@ ADTS é um motor próprio de estrutura eletrônica e busca de selas. O alvo é l
 - Usar `qc/README.md`, `qc/catalog.json` e `qc/run.py` como contrato de qualificação. Preservar tolerâncias e registrar justificativas para qualquer revisão. Não promover `PASS_SELECTED` a aprovação geral. Não anunciar ganho de tempo sem benchmark controlado.
 - Codex: executar protocolos congelados, coletar inputs, outputs, logs, versões, RSS, tempos e contagem E/g; não modificar motor científico sem tarefa explícita. ChatGPT: formular, implementar, auditar e analisar; validação independente com PySCF/ORCA/Gaussian quando aplicável. Não usar referência externa como backend silencioso.
 - Não publicar release estável antes de aprovar perfil anunciado; documentar recursos experimentais e não suportados. D3 requer dependência explícita; jamais fallback silencioso. Não compartilhar geometrias inéditas fora do repositório autorizado.
+
+## Prioridade científica após R31.5.3
+- Priorizar a qualificação molecular em água, especialmente com SC02. Manter a fase gasosa como controle de regressão matemática e eletrônica.
+- Para Si–O–Al e demais sistemas incompatíveis com SC01, avaliar primeiro SC02 dentro do domínio e do orçamento. Ver qc/r3153/PRIORIDADES.md. O ensaio aquoso de Si(OH)₄ com dez avaliações é inconclusivo quanto à recuperação do OPTTS Advanced.
+- Aguardar nova especificação científica antes de iniciar R31.5.4.

@@ -1,0 +1,129 @@
+{
+  "schema": "ADTS-Advanced/1",
+  "source": "guess",
+  "charge": 0,
+  "multiplicity": 1,
+  "budget": 100,
+  "atoms": [
+    {
+      "id": "1",
+      "element": "Si"
+    },
+    {
+      "id": "2",
+      "element": "O"
+    },
+    {
+      "id": "3",
+      "element": "H"
+    },
+    {
+      "id": "4",
+      "element": "O"
+    },
+    {
+      "id": "5",
+      "element": "H"
+    },
+    {
+      "id": "6",
+      "element": "O"
+    },
+    {
+      "id": "7",
+      "element": "H"
+    },
+    {
+      "id": "8",
+      "element": "O"
+    },
+    {
+      "id": "9",
+      "element": "H"
+    },
+    {
+      "id": "10",
+      "element": "Al"
+    },
+    {
+      "id": "11",
+      "element": "O"
+    },
+    {
+      "id": "12",
+      "element": "H"
+    },
+    {
+      "id": "13",
+      "element": "O"
+    },
+    {
+      "id": "14",
+      "element": "H"
+    },
+    {
+      "id": "15",
+      "element": "O"
+    },
+    {
+      "id": "16",
+      "element": "H"
+    }
+  ],
+  "goals": [
+    {
+      "pair": [
+        "2",
+        "10"
+      ],
+      "r_bohr": 3.2,
+      "weight": 1.0
+    },
+    {
+      "pair": [
+        "10",
+        "11"
+      ],
+      "r_bohr": 4.4,
+      "weight": 1.0
+    },
+    {
+      "pair": [
+        "2",
+        "3"
+      ],
+      "r_bohr": 3.0,
+      "weight": 1.0
+    },
+    {
+      "pair": [
+        "3",
+        "11"
+      ],
+      "r_bohr": 1.82,
+      "weight": 1.0
+    }
+  ],
+  "fragments": [
+    [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9"
+    ],
+    [
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16"
+    ]
+  ]
+}

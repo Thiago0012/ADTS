@@ -1,0 +1,10 @@
+b82a74f7b32f50ca138ab470ac1ddc2dbeda2e7cc9acf785dd011ce100d93011  research/r3153/advanced.py
+a1fa688803e014a66fb7e243399affb425666b2059dd5f96638078ef72b7a290  qc/r3153/analytic.py
+ccd1b37e6bde08613daf5c6d4986f6e2ccd8d6960f899f699cb4a8b1c8a7633a  qc/r3153/freeze.py
+PASS 100 equivalence checks and controlled SCF rejection
+holdout Q02 64 33 0 1517
+holdout memory 64 21 0 1043
+holdout recovery 64 33 0 1687
+holdout generation 64 33 0 1689
+holdout combined 64 33 0 2256
+holdout fifo 64 33 0 2228

@@ -1,0 +1,25 @@
+{
+  "schema": "ADTS-Advanced/1",
+  "source": "guess",
+  "charge": 0,
+  "multiplicity": 1,
+  "budget": 56,
+  "atoms": [
+    {
+      "id": "1",
+      "element": "N"
+    },
+    {
+      "id": "2",
+      "element": "H"
+    },
+    {
+      "id": "3",
+      "element": "H"
+    },
+    {
+      "id": "4",
+      "element": "H"
+    }
+  ]
+}

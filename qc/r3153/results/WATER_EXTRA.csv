@@ -1,0 +1,5 @@
+set,arm,case,status,success,cluster,calls,censored
+G2w,ADV,G2w_cisW,index1,True,cisW,54,False
+G2w,Q02,G2w_cisW,budget_exhausted,False,,64,True
+G2w,ADV,G2w_water,index1,True,water,47,False
+G2w,Q02,G2w_water,budget_exhausted,False,,64,True

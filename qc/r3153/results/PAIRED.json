@@ -1,0 +1,322 @@
+{
+  "train": {
+    "Q02": {
+      "N": 24,
+      "success": 14,
+      "Wilson95": [
+        0.3883466586522875,
+        0.7553239739018824
+      ],
+      "calls": 586,
+      "cost_success": 41.857142857142854,
+      "win": 0,
+      "loss": 0,
+      "censored": 0,
+      "unique": 9
+    },
+    "memory": {
+      "N": 24,
+      "success": 9,
+      "Wilson95": [
+        0.21159367559548775,
+        0.5729003755732573
+      ],
+      "calls": 391,
+      "cost_success": 43.44444444444444,
+      "win": 0,
+      "loss": 5,
+      "censored": 0,
+      "unique": 7
+    },
+    "recovery": {
+      "N": 24,
+      "success": 14,
+      "Wilson95": [
+        0.3883466586522875,
+        0.7553239739018824
+      ],
+      "calls": 623,
+      "cost_success": 44.5,
+      "win": 0,
+      "loss": 0,
+      "censored": 0,
+      "unique": 9
+    },
+    "generation": {
+      "N": 24,
+      "success": 14,
+      "Wilson95": [
+        0.3883466586522875,
+        0.7553239739018824
+      ],
+      "calls": 643,
+      "cost_success": 45.92857142857143,
+      "win": 0,
+      "loss": 0,
+      "censored": 0,
+      "unique": 8
+    },
+    "combined": {
+      "N": 24,
+      "success": 14,
+      "Wilson95": [
+        0.3883466586522875,
+        0.7553239739018824
+      ],
+      "calls": 811,
+      "cost_success": 57.92857142857143,
+      "win": 0,
+      "loss": 0,
+      "censored": 0,
+      "unique": 8
+    },
+    "fifo": {
+      "N": 24,
+      "success": 14,
+      "Wilson95": [
+        0.3883466586522875,
+        0.7553239739018824
+      ],
+      "calls": 809,
+      "cost_success": 57.785714285714285,
+      "win": 0,
+      "loss": 0,
+      "censored": 0,
+      "unique": 9
+    }
+  },
+  "holdout": {
+    "Q02": {
+      "N": 64,
+      "success": 33,
+      "Wilson95": [
+        0.39581601478580125,
+        0.6336644833456737
+      ],
+      "calls": 1517,
+      "cost_success": 45.96969696969697,
+      "win": 0,
+      "loss": 0,
+      "censored": 0,
+      "unique": 13
+    },
+    "memory": {
+      "N": 64,
+      "success": 21,
+      "Wilson95": [
+        0.22570557904469185,
+        0.45000894150908505
+      ],
+      "calls": 1043,
+      "cost_success": 49.666666666666664,
+      "win": 0,
+      "loss": 12,
+      "censored": 0,
+      "unique": 11
+    },
+    "recovery": {
+      "N": 64,
+      "success": 33,
+      "Wilson95": [
+        0.39581601478580125,
+        0.6336644833456737
+      ],
+      "calls": 1687,
+      "cost_success": 51.121212121212125,
+      "win": 0,
+      "loss": 0,
+      "censored": 0,
+      "unique": 13
+    },
+    "generation": {
+      "N": 64,
+      "success": 33,
+      "Wilson95": [
+        0.39581601478580125,
+        0.6336644833456737
+      ],
+      "calls": 1689,
+      "cost_success": 51.18181818181818,
+      "win": 0,
+      "loss": 0,
+      "censored": 0,
+      "unique": 12
+    },
+    "combined": {
+      "N": 64,
+      "success": 33,
+      "Wilson95": [
+        0.39581601478580125,
+        0.6336644833456737
+      ],
+      "calls": 2256,
+      "cost_success": 68.36363636363636,
+      "win": 0,
+      "loss": 0,
+      "censored": 0,
+      "unique": 12
+    },
+    "fifo": {
+      "N": 64,
+      "success": 33,
+      "Wilson95": [
+        0.39581601478580125,
+        0.6336644833456737
+      ],
+      "calls": 2228,
+      "cost_success": 67.51515151515152,
+      "win": 0,
+      "loss": 0,
+      "censored": 0,
+      "unique": 13
+    }
+  },
+  "transfer021": {
+    "Q02": {
+      "N": 12,
+      "success": 2,
+      "Wilson95": [
+        0.04696514218385381,
+        0.4480308622529734
+      ],
+      "calls": 2329,
+      "cost_success": 1164.5,
+      "win": 0,
+      "loss": 0,
+      "censored": 0,
+      "unique": 2
+    },
+    "memory": {
+      "N": 12,
+      "success": 2,
+      "Wilson95": [
+        0.04696514218385381,
+        0.4480308622529734
+      ],
+      "calls": 1004,
+      "cost_success": 502.0,
+      "win": 0,
+      "loss": 0,
+      "censored": 0,
+      "unique": 2
+    },
+    "recovery": {
+      "N": 12,
+      "success": 2,
+      "Wilson95": [
+        0.04696514218385381,
+        0.4480308622529734
+      ],
+      "calls": 1417,
+      "cost_success": 708.5,
+      "win": 0,
+      "loss": 0,
+      "censored": 1,
+      "unique": 2
+    },
+    "combined": {
+      "N": 12,
+      "success": 2,
+      "Wilson95": [
+        0.04696514218385381,
+        0.4480308622529734
+      ],
+      "calls": 1386,
+      "cost_success": 693.0,
+      "win": 0,
+      "loss": 0,
+      "censored": 1,
+      "unique": 2
+    }
+  },
+  "G2": {
+    "ADV": {
+      "N": 6,
+      "success": 6,
+      "Wilson95": [
+        0.6096657120978346,
+        1.0
+      ],
+      "calls": 166,
+      "cost_success": 27.666666666666668,
+      "win": 0,
+      "loss": 0,
+      "censored": 0,
+      "unique": 6
+    },
+    "Q02": {
+      "N": 6,
+      "success": 6,
+      "Wilson95": [
+        0.6096657120978346,
+        1.0
+      ],
+      "calls": 166,
+      "cost_success": 27.666666666666668,
+      "win": 0,
+      "loss": 0,
+      "censored": 0,
+      "unique": 6
+    }
+  },
+  "G2p": {
+    "ADV": {
+      "N": 7,
+      "success": 7,
+      "Wilson95": [
+        0.6456695649333126,
+        1.0
+      ],
+      "calls": 308,
+      "cost_success": 44.0,
+      "win": 6,
+      "loss": 0,
+      "censored": 0,
+      "unique": 4
+    },
+    "Q02": {
+      "N": 7,
+      "success": 1,
+      "Wilson95": [
+        0.02567962434474358,
+        0.5131278292743189
+      ],
+      "calls": 410,
+      "cost_success": 410.0,
+      "win": 0,
+      "loss": 0,
+      "censored": 6,
+      "unique": 1
+    }
+  },
+  "G2s": {
+    "ADV": {
+      "N": 7,
+      "success": 7,
+      "Wilson95": [
+        0.6456695649333126,
+        1.0
+      ],
+      "calls": 308,
+      "cost_success": 44.0,
+      "win": 1,
+      "loss": 0,
+      "censored": 0,
+      "unique": 4
+    },
+    "Q02": {
+      "N": 7,
+      "success": 6,
+      "Wilson95": [
+        0.4868721707256811,
+        0.9743203756552565
+      ],
+      "calls": 362,
+      "cost_success": 60.333333333333336,
+      "win": 0,
+      "loss": 0,
+      "censored": 1,
+      "unique": 3
+    }
+  }
+}
