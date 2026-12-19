@@ -1,0 +1,26 @@
+! HF STO-3G ENGRAD AdaptiveSCF GridLebedev TightSCF ADTS-SOLV(Water-SC02)
+%pal
+ nprocs 1
+end
+%maxcore 1800
+%resources
+ block 128
+ budget 100
+end
+%scf
+ chol_tol 1e-10
+end
+%geom
+ trust_radius 0.2
+ gtol 1e-5
+ hess_step 0.003
+ geom_maxiter 60
+end
+%solvent
+ surface_n 350
+end
+* xyz 0 1
+O  0.0000 0 0.0000
+H  0.7572 0 0.5860
+H -0.7572 0 0.5860
+*

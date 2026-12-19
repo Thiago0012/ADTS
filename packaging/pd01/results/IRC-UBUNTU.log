@@ -1,0 +1,7 @@
+Connected true
+Accounting {"protocol": "444562233b2e4fe0bb89659c2018c01b171f62e52e6eb55bb962f86b8424b023", "budget": 1200, "attempted_new_Eg": 424, "requests": 437, "unique_successful_Eg": 424, "native_new_evaluations": 424, "geometry_refusals": 0, "occupations": [5, 5], "eri_ranks": [36]}
+IRC sign, level, status, points, endpoint, E (Eh) -1 0 stationary_zone 23 minimum -55.455419787472366
+IRC sign, level, status, points, endpoint, E (Eh) -1 1 stationary_zone 31 minimum -55.45541978738455
+IRC sign, level, status, points, endpoint, E (Eh) 1 0 stationary_zone 23 minimum -55.45541978747242
+IRC sign, level, status, points, endpoint, E (Eh) 1 1 stationary_zone 31 minimum -55.45541978738454
+Exit 0 seconds 30.8756 results /work/validation/irc.124.0.adts

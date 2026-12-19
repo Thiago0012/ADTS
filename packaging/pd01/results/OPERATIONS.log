@@ -1,0 +1,14 @@
+help PASS 0
+integrity PASS 0
+USR1 PASS 138
+resume PASS 0
+imported after USR1 2
+replay PASS 0
+foreign PASS 1
+concurrency PASS
+occupied PASS 1
+corrupt PASS 1
+affinity PASS 1
+opt PASS 0
+opt-resume PASS 0
+ALL PASS

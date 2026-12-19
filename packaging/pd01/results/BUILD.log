@@ -1,0 +1,76 @@
+ADTS-31.5.3.1-Linux-x86_64 142
+llvmlite-0.47.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl: OK
+numba-0.65.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl: OK
+numpy-2.3.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl: OK
+pip-25.3-py3-none-any.whl: OK
+scipy-1.17.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl: OK
+threadpoolctl-3.6.0-py3-none-any.whl: OK
+ADTS-31.5.3.1-Linux-x86_64.tar.gz: OK
+ADTS-31.5.3.1-Linux-x86_64.zip: OK
+ADTS-deps-cp312-Linux-x86_64.tar.gz: OK
+INSTALL.md: OK
+LICENSES.md: OK
+MANUAL.md: OK
+npad.sbatch: OK
+reproducible
+Uninstalled 31.5.3.1
+Looking in links: /work/.pd01-5nxncs7s/wheels
+Processing /work/.pd01-5nxncs7s/wheels/numpy-2.3.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (from -r /work/.pd01-5nxncs7s/stage/requirements.txt (line 1))
+Processing /work/.pd01-5nxncs7s/wheels/scipy-1.17.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (from -r /work/.pd01-5nxncs7s/stage/requirements.txt (line 2))
+Processing /work/.pd01-5nxncs7s/wheels/numba-0.65.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (from -r /work/.pd01-5nxncs7s/stage/requirements.txt (line 3))
+Processing /work/.pd01-5nxncs7s/wheels/llvmlite-0.47.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (from -r /work/.pd01-5nxncs7s/stage/requirements.txt (line 4))
+Processing /work/.pd01-5nxncs7s/wheels/threadpoolctl-3.6.0-py3-none-any.whl (from -r /work/.pd01-5nxncs7s/stage/requirements.txt (line 5))
+Installing collected packages: threadpoolctl, scipy, numpy, numba, llvmlite
+
+Successfully installed llvmlite-0.47.0 numba-0.65.1 numpy-2.3.5 scipy-1.17.0 threadpoolctl-3.6.0
+numpy 2.3.5
+scipy 1.17.0
+numba 0.65.1
+llvmlite 0.47.0
+threadpoolctl 3.6.0
+OK ADTS 31.5.3.1 | PD01 experimental 3.12.3 x86_64 de9229def6f733a980565861ee2386c6d769adcd
+Installed /work/final-tested/bin/adts
+numpy 2.3.5
+scipy 1.17.0
+numba 0.65.1
+llvmlite 0.47.0
+threadpoolctl 3.6.0
+OK ADTS 31.5.3.1 | PD01 experimental 3.12.3 x86_64 de9229def6f733a980565861ee2386c6d769adcd
+ADTS 31.5.3.1 | PD01 experimental de9229def6f733a980565861ee2386c6d769adcd
+Results /tmp/tmp0g0p4q6s/self
+Scratch /tmp/adts-l90vjdj0
+Threads 1 Level standard
+! HF STO-3G ENGRAD AdaptiveSCF GridLebedev
+%pal
+ nprocs 1
+end
+%maxcore 1800
+%resources
+ block 128
+ budget 100
+end
+%scf
+ chol_tol 1e-10
+end
+%geom
+ trust_radius 0.2
+ gtol 1e-5
+ hess_step 0.003
+ geom_maxiter 60
+end
+* xyz 0 1
+H 0 0 -0.38
+H 0 0  0.38
+*
+
+gradient 1 new E/g, 0 imported
+
+RESULT gradient 49df4f66a916166a7aee090f0f023bd4d0e60b4e1b5d93be512c43ae219b6a4b
+Energy (Eh) -1.1153806594478652
+Gradient (Eh/bohr) [[0.0, 0.0, -0.04492880322031695], [0.0, 0.0, 0.04492880322031706]]
+Geometry (bohr) [[0.0, 0.0, -0.7180959273577927], [0.0, 0.0, 0.7180959273577927]]
+Connected false
+Accounting {"protocol": "49df4f66a916166a7aee090f0f023bd4d0e60b4e1b5d93be512c43ae219b6a4b", "budget": 100, "attempted_new_Eg": 1, "requests": 1, "unique_successful_Eg": 1, "native_new_evaluations": 1, "geometry_refusals": 0, "occupations": [1, 1], "eri_ranks": [3]}
+Exit 0 seconds 17.489 results /tmp/tmp0g0p4q6s/self
+SELF-TEST PASS
+Uninstalled 31.5.3.1

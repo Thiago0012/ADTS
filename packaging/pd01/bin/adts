@@ -1,0 +1,4 @@
+#!/bin/bash
+set -eu
+base=$(dirname "$(dirname "$(readlink -f "$0")")")
+exec "${ADTS_PYTHON:-python3.12}" -ISBu "$base/lib/cli.py" "$@"
